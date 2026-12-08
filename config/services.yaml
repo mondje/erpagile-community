@@ -1,0 +1,94 @@
+# This file is the entry point to configure your own services.
+# Files in the packages/ subdirectory configure your dependencies.
+
+# Put parameters here that don't need to change on each machine where the app is deployed
+# https://symfony.com/doc/current/best_practices.html#use-parameters-for-application-configuration
+parameters:
+    doctrine_behaviors_blameable_user_class: App\Entity\User
+    doctrine_behaviors_bserlameable_user_entity: App\Entity\User
+    app.modules_path: '%kernel.project_dir%/src/Modules'
+    # Fichiers déposés par les utilisateurs (sauvegardés par erpagile:backup).
+    app.uploads_path: '%kernel.project_dir%/public/uploads'
+    profile_photos_directory: '%app.uploads_path%/profile_photos'
+    # Sauvegardes : à copier hors du serveur (voir docs/SAUVEGARDE.md).
+    app.backups_path: '%env(default:app.default_backups_path:BACKUP_DIR)%'
+    app.default_backups_path: '%kernel.project_dir%/var/backups'
+services:
+    # default configuration for services in *this* file
+    _defaults:
+        autowire: true      # Automatically injects dependencies in your services.
+        autoconfigure: true # Automatically registers your services as commands, event subscribers, etc.
+
+    # makes classes in src/ available to be used as services
+    # this creates a service per class whose id is the fully-qualified class name
+    App\:
+        resource: '../src/'
+        exclude:
+            - '../src/DependencyInjection/'
+            - '../src/Entity/'
+            - '../src/Kernel.php'
+            - '../src/Modules/*/module.php'
+            - '../src/Modules/*/Migrations/'
+            - '../src/DataFixtures/*Seeder.php'
+            - '../src/Modules/*/Seed/*Seeder.php'
+
+    # Load module service configurations
+    App\Modules\:
+        resource: '../src/Modules/*/Resources/config/services.yaml'
+        exclude:
+            - '../src/Modules/*/Entity/'
+            - '../src/Modules/*/Doctrine/'
+
+    App\Command\SyncModulesCommand:
+        arguments:
+            $modulesPath: '%app.modules_path%'
+
+    App\Command\MigrateModuleCommand:
+        arguments:
+            $modulesPath: '%app.modules_path%'
+
+    # Marketplace : adresse, jeton et clés publiques de confiance dans
+    # l'environnement (MARKETPLACE_URL, MARKETPLACE_TOKEN, MARKETPLACE_PUBLIC_KEYS),
+    # voir App\Core\Module\Package\MarketplaceConfig et docs/DEPLOIEMENT.md.
+
+    App\Core\Module\ModuleDownloader:
+        arguments:
+            $modulesPath: '%app.modules_path%'
+
+    App\Core\Module\ModuleDiscovery:
+        public: true
+
+    App\Core\Module\ModuleInstaller:
+        arguments:
+            $modulesPath: '%app.modules_path%'
+
+    App\Core\Module\ModuleManager:
+        arguments:
+            $modulesPath: '%app.modules_path%'
+
+    Symfony\Contracts\Translation\TranslatorInterface: '@translator'
+    # add more service definitions when explicit configuration is needed
+    # please note that last definitions always *replace* previous ones
+    App\EventListener\JWTCreatedListener:
+        tags:
+        - { name: kernel.event_listener, event: lexik_jwt_authentication.on_jwt_created, method: onJWTCreated }
+    App\EventSubscriber\LocaleSubscriber:
+        tags:
+            - { name: kernel.event_subscriber }
+    # OpportunityStatusSubscriber et UserDepartmentSubscriber se déclarent
+    # désormais par l'attribut AsDoctrineListener : le bridge Symfony/Doctrine ne
+    # traite plus le tag doctrine.event_subscriber, qui laissait ces services
+    # supprimés du conteneur comme inutilisés.
+    #
+    # Gedmo\Blameable\BlameableListener n'est plus déclaré ici : le tag
+    # doctrine.event_subscriber le rendait tout aussi inerte, et
+    # stof_doctrine_extensions l'enregistre déjà (blameable: true dans
+    # config/packages/stof_doctrine_extensions.yaml). C'est lui qui renseigne
+    # createdBy et updatedBy.
+    App\Security\Voter\PermissionVoter:
+        tags:
+            - { name: security.voter }
+    App\Security\PermissionChecker:
+        arguments:
+            - '@security.token_storage'
+            - '@doctrine.orm.entity_manager'

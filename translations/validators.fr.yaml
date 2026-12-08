@@ -1,0 +1,407 @@
+user:
+  email:
+    already_used: 'Il existe déjà un compte avec cet email'
+    required: 'L''email est requis'
+    invalid: 'L''email est invalide'
+  phone:
+    already_used: 'Il existe déjà un compte avec cet numéro de téléphone'
+    required: 'Le numéro de téléphone est requis'
+  username:
+    already_used: 'Il existe déjà un compte avec cet nom d''utilisateur'
+    required: 'Le nom d''utilisateur est requis'
+  first_name:
+    required: 'Le prénom est requis'
+  last_name:
+    required: 'Le nom de famille est requis'
+  password:
+    required: 'Le mot de passe est requis'
+    weak: 'Le mot de passe est trop faible'
+    too_short: 'Le mot de passe doit contenir au moins 8 caractères'
+    too_long: 'Le mot de passe ne doit pas dépasser 100 caractères'
+  company:
+  country_code:
+    invalid: 'Code pays ISO inconnu (ex. CI, SN, FR).'
+  currency:
+    invalid: 'Code devise ISO 4217 inconnu (ex. XOF, EUR).'
+    at_least_one: 'Au moins une entreprise est requise'
+  default_company:
+    must_be_authorized: 'L''entreprise par défaut doit être autorisée'
+    must_be_part_of_authorized: 'L''entreprise par défaut doit faire partir de la liste des entréprises autorisées.'
+    required: 'L''entreprise par défaut est requise'
+  department_company_not_authorized: 'Le département "%department%" appartient à la compagnie "%company%", qui n’est pas autorisée pour cet utilisateur.'
+department:
+  name:
+    already_used: 'Il existe déjà un département avec ce nom'
+    required: 'Le nom est requis'
+  reference:
+    required: 'La référence est requise'
+  company_missing: "Le département n’est rattaché à aucune compagnie."
+  not_found: "Département avec l’identifiant \"%id%\" introuvable."
+company:
+  name:
+    already_used: 'Il existe déjà une entreprise avec ce nom'
+    required: 'Le nom est requis'
+  reference:
+    required: 'La référence de l''entreprise est requise'
+  format:
+    invalid: 'Format d''identifiant de la compagnie invalide.'
+contact:
+  email:
+    already_used: 'Il existe déjà un contact avec cet email'
+    required: 'L''email est requis'
+    invalid: 'L''email est invalide'
+  phone:
+    already_used: 'Il existe déjà un contact avec ce numéro de téléphone'
+    required: 'Le numéro de téléphone est requis'
+  first_name:
+    required: 'Le prénom est requis'
+  last_name:
+    required: 'Le nom de famille est requis'
+note:
+  related_entity_class:
+    required: 'La classe de l''entité associée est requise'
+  related_entity_id:
+    required: 'L''id de l''entité associée est requis'
+  content:
+    required: 'Le contenu est requis'
+customer:
+  name:
+    already_used: 'Il existe déjà un client avec ce nom'
+    required: 'Le nom est requis'
+  phone:
+    already_used: 'Le numéro de téléphone est déjà utilisé par un autre client'
+    required: 'Le numéro de téléphone est requis'
+  email:
+    required: 'L''email est requis'
+    invalid: 'L''email est invalide'
+    already_used: 'L''email est déjà utilisé par un autre client'
+  type:
+    required: 'type de client requise'
+    invalid: 'Le type de client est invalide'
+opportunity:
+  title:
+    already_used: 'Il existe déjà une opportunité avec ce nom'
+    required: 'Le titre est requis'
+  status:
+    invalid: 'Le statut de l''opportunité est invalide'
+    required: 'Le statut de l''opportunité est requis'
+  stage:
+    invalid: 'L''etape de l''opportunité est invalide'
+    required: 'L''etape de l''opportunité est requis'
+  contact:
+    required: 'Le contact est requis'
+  customer:
+    required: 'Le client est requis'
+activity:
+  title:
+    already_used: 'Il existe déjà une activité avec ce titre'
+    required: 'Le titre est requis'
+  type:
+    required: 'Le type est requis'
+  opportunity:
+    required: 'L''opportunité est requise'
+activity_type:
+  name:
+    already_used: 'Il existe déjà un type d''activité avec ce nom'
+    required: 'Le nom est requis'
+status_history:
+  status:
+    required: 'Le statut est requis'
+  opportunity:
+    required: 'L''opportunité est requise'
+# Contrat commun des ressources (App\Core\Crud\ResourceController)
+resource:
+  field:
+    positive: 'La valeur doit être positive.'
+    invalid: 'Valeur invalide.'
+    required: 'Ce champ est obligatoire.'
+    email: 'Adresse email invalide.'
+    too_long: 'Valeur trop longue.'
+    too_long_max: 'Trop long : {{ limit }} caractères au plus.'
+    range: 'Valeur hors des limites autorisées.'
+    between: 'Valeur attendue entre {{ min }} et {{ max }}.'
+    min: 'Valeur minimale : {{ limit }}.'
+    max: 'Valeur maximale : {{ limit }}.'
+  relation:
+    required: 'Ce champ est obligatoire.'
+    not_found: 'Enregistrement lié introuvable.'
+  enum:
+    invalid: 'Valeur « %value% » non reconnue.'
+  dates:
+    end_before_start: 'La date de fin précède la date de début.'
+  unique: 'Un enregistrement porte déjà cette valeur.'
+  db:
+    required: 'Un champ obligatoire n''est pas renseigné.'
+    too_long: 'Une valeur saisie est trop longue.'
+    invalid: 'Une valeur saisie n''a pas le bon format.'
+    in_use: 'Cet enregistrement est utilisé ailleurs : action impossible.'
+  locked: 'Cet enregistrement ne peut plus être modifié dans son état actuel.'
+  invalid_transition: 'Action impossible dans l''état actuel.'
+
+hr:
+  employee:
+    manager_self: 'Un employé ne peut pas être son propre manager.'
+  leave:
+    too_long: 'La durée dépasse le maximum autorisé pour ce type d''absence.'
+    overlap: 'Une autre demande couvre déjà tout ou partie de cette période.'
+    no_working_day: 'La période ne contient aucun jour ouvré.'
+    locked: 'Une demande décidée ne peut plus être modifiée.'
+    invalid_transition: 'Action impossible dans l''état actuel de la demande.'
+  job:
+    salary_range: 'Le salaire maximum doit être supérieur au minimum.'
+  applicant:
+    use_hire: 'Utilisez l''action « Embaucher » pour créer le dossier employé.'
+    invalid_transition: 'Action impossible à cette étape de la candidature.'
+  expense:
+    locked: 'Une note de frais soumise ne peut plus être modifiée.'
+    invalid_transition: 'Action impossible dans l''état actuel de la note de frais.'
+  attendance:
+    out_before_in: 'L''heure de départ précède l''heure d''arrivée.'
+inventory:
+  move:
+    quantity_positive: 'La quantité doit être positive.'
+    quantity_zero: 'Un ajustement ne peut pas être nul.'
+    same_warehouse: 'L''entrepôt de destination doit être différent.'
+    insufficient_stock: 'Stock insuffisant pour ce mouvement.'
+    locked: 'Un mouvement validé ne peut plus être modifié.'
+    invalid_transition: 'Action impossible dans l''état actuel du mouvement.'
+  delivery:
+    invalid_status: 'Seule une commande confirmée ou en préparation s''expédie.'
+    no_warehouse: 'Aucun entrepôt d''expédition disponible.'
+    insufficient: 'Stock insuffisant pour « %product% » : %available% disponible(s), %required% demandé(s).'
+purchase:
+  order:
+    lots_required: 'Cette commande contient des médicaments : réceptionnez-la depuis la pharmacie, lot par lot (numéro et date de péremption).'
+    locked: 'Une commande confirmée ne peut plus être modifiée.'
+    invalid_transition: 'Action impossible dans l''état actuel de la commande.'
+    no_warehouse: 'Aucun entrepôt de réception disponible.'
+    empty: 'La commande ne contient aucune ligne.'
+accounting:
+  analytic:
+    code_taken: 'Ce code est déjà utilisé par un autre compte analytique.'
+  budget:
+    period: 'La fin du budget doit venir après son début.'
+  bank:
+    account:
+      journal_type: 'Choisissez un journal de banque ou de caisse.'
+      no_ledger: 'Le journal choisi n''a pas de compte par défaut : renseignez-le dans Configuration › Journaux.'
+    line:
+      zero: 'Le montant ne peut pas être nul.'
+      already_matched: 'Cette ligne est déjà rapprochée ou écartée.'
+    statement:
+      closed: 'Ce relevé est clôturé : rouvrez-le pour le modifier.'
+      period: 'Le début de période doit précéder la date du relevé.'
+      empty: 'Le relevé ne contient aucune ligne.'
+      unmatched: 'Des lignes restent à rapprocher ou à écarter.'
+      unbalanced: 'Le solde de fin ne correspond pas au solde de départ plus les mouvements : vérifiez les lignes ou les soldes.'
+      delete_matched: 'Un relevé clôturé ou dont des lignes sont rapprochées ne se supprime pas.'
+    match:
+      empty: 'Cochez au moins une écriture.'
+      wrong_account: 'Écriture introuvable sur le compte de cette banque.'
+      not_posted: 'Seules les écritures validées se rapprochent.'
+      taken: 'Une de ces écritures est déjà rapprochée d''une autre ligne de relevé.'
+      amount: 'Le total des écritures cochées doit égaler le mouvement de la banque.'
+    entry:
+      counterpart: 'Choisissez un compte de contrepartie différent du compte de la banque.'
+    import:
+      columns: 'Colonnes du relevé non reconnues : il faut au moins une date et un montant (ou débit et crédit).'
+      empty: 'Aucun mouvement trouvé dans ce fichier.'
+      done: '%added% ligne(s) importée(s), %skipped% déjà présente(s), %matched% rapprochée(s) automatiquement.'
+    auto:
+      done: '%count% ligne(s) rapprochée(s) automatiquement.'
+  journal_missing: 'Journal comptable introuvable.'
+  account_missing: 'Compte comptable introuvable dans le plan.'
+  invoice:
+    invalid_transition: 'Action impossible dans l''état actuel de la facture.'
+    empty: 'La facture ne contient aucune ligne.'
+    locked: 'Une facture comptabilisée ne peut plus être modifiée.'
+    cancel_posted: 'Une facture comptabilisée s''annule par un avoir.'
+    partner_required: 'Le client ou le fournisseur est obligatoire.'
+    from_order_status: 'Seule une commande confirmée, expédiée ou livrée se facture.'
+    already_invoiced: 'Cette commande est déjà facturée (%number%).'
+    order_no_customer: 'La commande n''a pas de client : renseignez-le avant de facturer.'
+    draft_label: 'brouillon'
+    send_draft: 'Seule une facture comptabilisée s''envoie.'
+    send_no_email: 'Aucune adresse email valide : renseignez celle du client, ou saisissez-en une.'
+    remind_not_due: 'Seule une facture client comptabilisée avec un reste dû se relance.'
+    send_failed: 'L''envoi a échoué : vérifiez la configuration du serveur de messagerie.'
+  einvoice:
+    not_available: 'La certification électronique des factures n''est pas prévue pour le pays de cette société.'
+    not_configured: 'Certification électronique non configurée : activez-la et renseignez l''adresse, la clé API, le point de vente et l''établissement (Comptabilité › Configuration › Facturation électronique).'
+    enable_incomplete: 'Renseignez l''adresse de la plateforme, la clé API, le point de vente et l''établissement avant d''activer la certification.'
+    already: 'Cette facture est déjà certifiée.'
+    not_posted: 'Seule une facture comptabilisée se certifie.'
+    client_phone: 'Le téléphone du client est obligatoire pour certifier la facture : complétez sa fiche.'
+    client_email: 'L''adresse email du client est obligatoire pour certifier la facture : complétez sa fiche.'
+    currency: 'La devise %currency% n''est pas acceptée par la plateforme de certification.'
+    tax_rate: 'Taux de TVA de %rate% % inconnu de la plateforme de certification.'
+    refund_origin: 'Avoir : indiquez en référence le numéro de la facture d''origine, qui doit être certifiée.'
+    refund_line: 'Avoir : la ligne « %line% » ne correspond à aucune ligne de la facture d''origine.'
+    unreachable: 'Plateforme de certification injoignable : %detail%'
+    unauthorized: 'Clé API refusée par la plateforme de certification.'
+    refused: 'Certification refusée par la plateforme (%status%) : %detail%'
+  recurring:
+    period: 'Période du %from% au %to%.'
+    send_needs_post: 'L''envoi automatique demande la comptabilisation automatique.'
+    ended: 'Ce contrat est terminé : il ne se modifie plus.'
+    schedule_locked: 'Des factures ont déjà été émises : la date de départ et le rythme ne changent plus. Terminez ce contrat et créez-en un nouveau.'
+    invalid_transition: 'Action impossible dans l''état actuel du contrat.'
+    empty: 'Ajoutez au moins une ligne avec un montant avant d''activer le contrat.'
+    past_end: 'La date de fin du contrat est passée : plus aucune échéance à facturer.'
+    not_active: 'Activez le contrat avant de facturer.'
+    generated: '{1} Facture émise.|]1,Inf[ %count% factures émises.'
+    post_failed: 'Facture laissée en brouillon : %reason%'
+    delete_issued: 'Ce contrat a déjà émis des factures : terminez-le plutôt que de le supprimer.'
+    send_failed: 'Facture non envoyée : %reason%'
+  payment:
+    invoice_not_posted: 'La facture doit être comptabilisée avant règlement.'
+    exceeds_due: 'Le montant dépasse le reste dû.'
+    immutable: 'Un règlement ne se modifie pas : supprimez-le puis ressaisissez-le.'
+  entry:
+    unbalanced: 'L''écriture n''est pas équilibrée (débit ≠ crédit).'
+    locked: 'Une écriture comptabilisée ne peut plus être modifiée.'
+    debit_or_credit: 'Une ligne porte soit un débit, soit un crédit.'
+  fx:
+    rate_missing: 'Aucun cours de change pour cette devise à cette date : saisissez-le dans Comptabilité › Configuration › Taux de change.'
+    rate_positive: 'Le cours doit être positif.'
+    currency_invalid: 'Code de devise inconnu (ISO 4217, par exemple USD).'
+    same_currency: 'La devise de la société n''a pas de cours : choisissez une devise étrangère.'
+  period:
+    closed: 'Cette date appartient à un exercice clôturé : aucune écriture ne peut y être passée.'
+    locked: 'Cette période est verrouillée : aucune écriture ne peut plus y être passée.'
+  fiscal_year:
+    already_closed: 'Cet exercice est déjà clôturé.'
+    not_ended: 'Un exercice ne se clôture qu''après son dernier jour.'
+    previous_open: 'Clôturez d''abord les exercices antérieurs.'
+    drafts: 'Des écritures en brouillon restent à valider ou à supprimer sur cette période.'
+    end_before_start: 'La fin de l''exercice doit suivre son début.'
+    lock_outside: 'La date de verrouillage doit se situer dans l''exercice.'
+    overlap: 'Cet exercice chevauche un exercice existant.'
+    lock_permission: 'Verrouiller ou déverrouiller une période relève de l''administration de la comptabilité.'
+    closed_locked: 'Un exercice clôturé ne se modifie plus.'
+  reconcile:
+    too_few: 'Sélectionnez au moins deux lignes à lettrer.'
+    not_posted: 'Seules les écritures validées se lettrent.'
+    not_reconcilable: 'Ce compte n''est pas lettrable.'
+    mixed_accounts: 'Les lignes à lettrer doivent porter sur un même compte.'
+    already: 'Une des lignes est déjà lettrée.'
+    unbalanced: 'Les lignes sélectionnées ne se soldent pas (débit ≠ crédit).'
+    not_found: 'Une des lignes est introuvable.'
+module:
+  core_locked: 'Ce module fait partie du socle et ne peut pas être désinstallé.'
+  required_by: 'Désinstallez d''abord les modules qui en dépendent : %modules%.'
+
+crm:
+  sales_order:
+    invalid_transition: 'Action impossible dans l''état actuel de la commande.'
+    empty: 'La commande ne contient aucune ligne.'
+    locked: 'Une commande confirmée ne se modifie plus : repassez-la en brouillon (après annulation) pour changer ses lignes.'
+upload:
+  image:
+    invalid: 'Image non reconnue : déposez un fichier PNG ou JPEG.'
+    too_large: 'Image trop lourde (2 Mo au plus).'
+    not_writable: "Le serveur ne peut pas enregistrer l'image : le dossier public/uploads n'est pas accessible en écriture. Votre administrateur doit le corriger (voir le guide de déploiement)."
+
+marketplace:
+  disabled: "Ce module n'est pas présent sur le serveur et le Marketplace n'est pas configuré (MARKETPLACE_URL)."
+  invalid_code: 'Code de module invalide : « %code% ».'
+  module_not_found: 'Le Marketplace ne propose pas de module « %code% ».'
+  unavailable: 'Le Marketplace a répondu par une erreur (HTTP %status%). Réessayez plus tard.'
+  unreachable: "Le Marketplace est injoignable. Vérifiez l'accès du serveur à Internet, puis réessayez."
+  subscription_required: "Le module « %code% » demande un abonnement en cours pour être téléchargé ou mis à jour : souscrivez-le depuis votre espace client du Marketplace."
+  maintenance_required: "Le module « %code% » a une version publiée après la fin de votre maintenance : renouvelez la maintenance depuis votre espace client du Marketplace pour la recevoir."
+  token_refused: "Le Marketplace refuse le jeton de cette installation (MARKETPLACE_TOKEN) : vérifiez-le dans votre espace client."
+  not_configured: "Le Marketplace n'est pas configuré (MARKETPLACE_URL, MARKETPLACE_TOKEN, MARKETPLACE_PUBLIC_KEYS)."
+  not_installed: "Le module « %code% » n'est pas installé."
+  update_failed: "La mise à jour du module « %code% » a échoué : l'ancienne version a été remise en place. Détail dans le journal du serveur."
+  install:
+    restart: "Module téléchargé et vérifié : l'installation se termine…"
+  config:
+    no_key: "Aucune clé publique de confiance n'est configurée (MARKETPLACE_PUBLIC_KEYS) : aucun module ne peut être authentifié, le téléchargement est refusé."
+    invalid_key: 'Une clé de MARKETPLACE_PUBLIC_KEYS est mal formée : le téléchargement est refusé tant qu''elle n''est pas corrigée.'
+    insecure_url: "L'adresse du Marketplace doit être en HTTPS."
+  package:
+    unsigned: "L'archive reçue n'est pas signée : elle est refusée."
+    tampered: "L'archive reçue ne correspond pas à son empreinte : elle a été altérée en chemin. Elle est refusée."
+    bad_signature: "La signature de l'archive n'est pas reconnue : elle ne vient pas du Marketplace de confiance. Elle est refusée."
+    manifest_mismatch: "L'archive ne contient pas le module « %code% » annoncé : elle est refusée."
+    unsafe_path: "L'archive contient un chemin interdit (« %path% ») : elle est refusée."
+    several_roots: "L'archive doit contenir un seul dossier de module : elle est refusée."
+    too_many_entries: "L'archive contient trop de fichiers (%max% au plus) : elle est refusée."
+    too_large: "L'archive est trop volumineuse : elle est refusée."
+    unreadable: "L'archive est illisible : elle est refusée."
+    already_present: 'Le module « %code% » est déjà présent sur le serveur : il ne sera pas écrasé.'
+    not_newer: 'La version publiée de « %code% » (%version%) n''est pas plus récente que celle installée.'
+    install_failed: "Le module n'a pas pu être déposé sur le serveur : vérifiez que le dossier des modules est accessible en écriture."
+
+license:
+  malformed: "Cette clé de licence est illisible : copiez-la en entier, de « EAL1. » jusqu'au dernier caractère."
+  no_key: "Aucune clé publique de confiance n'est configurée (MARKETPLACE_PUBLIC_KEYS) : la licence ne peut pas être vérifiée."
+  bad_signature: "Cette clé de licence n'est pas signée par l'éditeur : elle est refusée."
+  other_instance: "Cette licence a été émise pour une autre installation. Communiquez à l'éditeur l'identifiant affiché dans Applications."
+  already_active: 'Cette licence est déjà active : rien à changer.'
+  older: 'Une licence plus longue est déjà active pour ces modules.'
+  read_only_missing: "Ce module n'a pas de licence active : il est en lecture seule. Vos données restent consultables et exportables. Un administrateur peut activer la licence dans Administration › Applications."
+  read_only_trial_ended: "L'essai gratuit de ce module s'est terminé le %date% : il est en lecture seule. Vos données restent consultables et exportables. Souscrivez un abonnement, puis activez la clé dans Administration › Applications."
+  read_only_expired: "La licence de ce module a expiré (délai de grâce terminé le %date%) : il est en lecture seule. Vos données restent consultables et exportables. Renouvelez la licence, puis activez la nouvelle clé dans Administration › Applications."
+  read_only_premium_app: "« %app% » fait partie de l'offre Premium de ce module : sans abonnement actif, elle est en lecture seule (vos données restent consultables et exportables). Les autres applications du module restent gratuites. Souscrivez depuis Administration › Applications."
+product:
+  unit:
+    invalid: 'Unité de vente inconnue.'
+  plu:
+    invalid: 'Le code PLU ne contient que des chiffres (10 au plus).'
+import:
+  file:
+    missing: 'Choisissez un fichier CSV ou Excel (.xlsx).'
+    too_large: 'Fichier trop volumineux (10 Mo au plus).'
+    unsupported: 'Format non pris en charge : utilisez un fichier CSV ou Excel (.xlsx). Un ancien classeur .xls s''enregistre en .xlsx depuis Excel.'
+    unreadable: 'Fichier illisible : est-ce bien un classeur Excel (.xlsx) ou un CSV ?'
+    empty: 'Le fichier ne contient aucune ligne.'
+    too_many_rows: 'Trop de lignes : %max% au plus par import. Découpez le fichier.'
+  request:
+    invalid: 'Demande d''import incomplète.'
+  target:
+    unknown: 'Cet import n''existe pas ou vous n''avez pas le droit d''écrire dans ce module.'
+  template:
+    group: 'N° de document *'
+  field:
+    unmapped: '« %field% » est obligatoire : choisissez sa colonne ou donnez une valeur pour toutes les lignes.'
+  group:
+    missing: 'Indiquez la colonne qui regroupe les lignes d''un même document.'
+  value:
+    required: 'Valeur obligatoire.'
+    number: '« %value% » n''est pas un nombre.'
+    date: '« %value% » n''est pas une date (JJ/MM/AAAA ou AAAA-MM-JJ).'
+    time: '« %value% » n''est pas une heure (HH:MM).'
+    month: '« %value% » n''est pas un mois (AAAA-MM ou MM/AAAA).'
+    boolean: '« %value% » : répondez oui ou non.'
+    option: '« %value% » ne fait pas partie des choix proposés.'
+    weekdays: '« %value% » : jours attendus de 1 (lundi) à 7 (dimanche), ou leurs noms.'
+  relation:
+    not_found: '« %value% » est introuvable.'
+    ambiguous: '« %value% » désigne plusieurs enregistrements : précisez (code, référence…).'
+  match:
+    ambiguous: '« %value% » désigne plusieurs enregistrements existants : impossible de savoir lequel mettre à jour.'
+  row:
+    refused: 'Ligne refusée (erreur %status%).'
+  stopped: 'Import arrêté à cette ligne : %message% Les lignes suivantes n''ont pas été vérifiées.'
+chatter:
+  record:
+    not_found: 'Fiche introuvable, ou vous n''avez pas le droit de la consulter.'
+  message:
+    empty: 'Écrivez une note ou joignez un fichier.'
+    too_long: 'Note trop longue (10 000 caractères au plus).'
+    not_yours: 'Seul l''auteur d''une note la modifie ou la supprime.'
+  file:
+    too_large: 'Fichier trop volumineux (25 Mo au plus).'
+    invalid: 'Fichier illisible ou vide.'
+    too_many: '%max% fichiers au plus par note.'
+  activity:
+    kind: 'Type d''activité inconnu.'
+    date: 'Date d''échéance invalide.'
+    assignee: 'Cette personne ne peut pas recevoir l''activité (compte inactif ou autre société).'
+    not_yours: 'Seuls l''auteur et la personne chargée de l''activité la modifient.'
+    done: 'Cette activité est déjà faite.'
+  notify:
+    mention: '📌 Vous êtes mentionné sur « %record% » : %excerpt%'
+    activity: '🗓️ Activité pour vous sur « %record% » : %excerpt%'

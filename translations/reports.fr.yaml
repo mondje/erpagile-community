@@ -1,0 +1,103 @@
+period:
+  range: 'Du %from% au %to%'
+  at: 'Au %date%'
+col:
+  ref: Réf.
+  label: Libellé
+  current: Exercice N
+  previous: Exercice N-1
+  date: Date
+  journal: Journal
+  reference: Pièce
+  debit: Débit
+  credit: Crédit
+  balance: Solde
+check:
+  no_statements: 'Le référentiel comptable « %framework% » ne décrit pas cet état.'
+  result_matches: Le résultat net égale produits − charges
+  balanced: Total actif = total passif
+  all_classified: Tous les comptes de bilan sont classés
+  debit_credit: Total des débits = total des crédits
+  vat_collected: TVA collectée rapprochée du compte 443
+  vat_deductible: TVA déductible rapprochée du compte 445
+income_statement:
+  operating_result: 'Résultat d''exploitation'
+  title: Compte de résultat
+  revenue: Chiffre d'affaires
+  value_added: Valeur ajoutée
+  ebitda: Excédent brut d'exploitation
+  net_result: Résultat net
+balance_sheet:
+  title: Bilan
+  assets: Actif
+  liabilities: Passif
+  total: Total du bilan
+  net_cash: Trésorerie nette
+  group:
+    assets_fixed: Actif immobilisé
+    assets_current: Actif circulant
+    assets_cash: Trésorerie-actif
+    equity: Capitaux propres et ressources assimilées
+    financial_debts: Dettes financières et ressources assimilées
+    current_liabilities: Passif circulant
+    cash_liabilities: Trésorerie-passif
+ledger:
+  title: Grand livre
+  accounts: 'comptes %prefix%…'
+  opening: Solde à nouveau
+  account_total: 'Total compte %code%'
+  total: Total général
+  accounts_count: Comptes mouvementés
+vat:
+  title: Déclaration de TVA
+  collected: TVA collectée (ventes)
+  deductible: TVA déductible (achats)
+  summary: Synthèse
+  base: Base HT
+  tax: TVA
+  amount: Montant
+  rate: 'Taux de %rate% %'
+  other: 'Ventes de caisse et autres écritures (TVA %rate% %)'
+  exempt: Opérations exonérées (0 %)
+  none: Aucune opération sur la période.
+  total_collected: Total TVA collectée
+  total_deductible: Total TVA déductible
+  payable: TVA nette à payer
+  credit: Crédit de TVA à reporter
+
+analytic:
+  title: Résultat analytique
+  col:
+    code: Code
+    account: Compte analytique
+    income: Produits
+    expense: Charges
+    margin: Marge
+  unallocated: Sans compte analytique
+  unallocated_section: Non ventilé
+  total: Total de l'axe
+  figure:
+    income: Produits
+    expense: Charges
+    margin: Résultat
+  check:
+    allocated: Tous les produits et charges sont ventilés
+    share: '%share% % ventilé'
+budget:
+  title: 'Budgets : prévu et réalisé'
+  period: 'du %from% au %to%'
+  col:
+    account: Compte
+    label: Intitulé
+    planned: Prévu
+    actual: Réalisé
+    remaining: Reste
+    rate: Consommé
+  total: Total du budget
+  none: Aucun budget en cours à cette date
+  figure:
+    planned: Prévu
+    actual: Réalisé
+    remaining: Reste disponible
+  check:
+    within: Aucune charge ne dépasse son budget

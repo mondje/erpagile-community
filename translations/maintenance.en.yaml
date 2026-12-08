@@ -1,0 +1,48 @@
+# Administration › Maintenance screen (maintenance operations as buttons).
+maintenance:
+  action:
+    update_server: 'Update ERP Agile'
+    update_source: 'Update from the repository'
+    migrate: 'Apply migrations'
+    sync_modules: 'Synchronise modules'
+    module_migrate: 'Migrate a module'
+    reseed_ui: 'Replay screens and menus'
+    cache_clear: 'Clear the cache'
+    backup: 'Back up now'
+    license_sync: 'Fetch licences'
+    demo_load: 'Load the demo company'
+  step:
+    upgrade: 'Database and modules upgrade (migrations, updated modules, screens)'
+    migrate_core: 'Core migrations'
+    sync_modules: 'Module synchronisation (disk → database)'
+    migrate_modules: 'Migrations of all installed modules'
+    migrate_module: 'Migrations of module %module%'
+    reseed_module: 'Screens and menus of module %module%'
+    cache_clear: 'Cache rebuild'
+    backup: 'Database and files backup'
+    license_sync: 'Licences from the Marketplace'
+    demo_load: 'Loading the demo'
+    git_pull: 'Fetching the code (git pull --rebase)'
+    composer: 'PHP dependencies (composer install)'
+  hint:
+    git_pull: "If access to the repository is denied (private repository, no credentials inside the container) or local changes get in the way, run the update on the computer that holds the code: bin/erp update."
+    composer: "Check the server's Internet connection, then try again. On the computer that holds the code: bin/erp update."
+  log:
+    done: 'Done'
+    failed: 'Failed'
+  reason:
+    source_install: 'Installed from the repository: use "Update from the repository".'
+    image_install: 'Installed from Docker images: use "Update ERP Agile".'
+    no_updater: 'The update container is not running on this server: update from the "ERP Agile Server" app, or on the server with "sh erpagile.sh update".'
+    no_git: 'This folder is not a git repository (or git is missing on the server).'
+    code_readonly: "The server is not allowed to change the code folder (it belongs to the computer's account, which is normal for development). Update on the computer that holds the code with the command bin/erp update: it pulls the code, installs dependencies and upgrades the database."
+    no_composer: 'Composer is missing on the server.'
+  unknown_action: 'Unknown operation.'
+  unknown_module: 'This module is not installed.'
+  unknown_country: 'No demo for this country.'
+  company_name_too_long: 'The company name must not exceed 100 characters.'
+  busy: 'An operation is already running: wait for it to finish.'
+  backup_downloaded: 'Backup downloaded'
+  updater:
+    busy: 'An update is already running.'
+    bad_version: 'Invalid requested version.'

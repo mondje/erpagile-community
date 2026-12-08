@@ -1,0 +1,12 @@
+portal:
+  email_invalid: 'Enter a valid email address.'
+  link_sent: 'If this address has access to a customer space, a sign-in link has just been sent to it. Check your spam folder.'
+  link_invalid: 'This link is no longer valid (already used or expired). Request a new one.'
+  session_expired: 'Your session has expired: sign in again.'
+  not_found: 'Document not found.'
+  action_unknown: 'Action not possible.'
+  quote_closed: 'This quote no longer awaits an answer (already handled or expired).'
+  ticket_required: 'Enter the subject and description of your request.'
+  read_only: 'This service is temporarily read-only. Contact the company.'
+  access_disabled: 'This access is closed: open it before inviting.'
+  send_failed: 'Sending failed: check the mail server configuration.'

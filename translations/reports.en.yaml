@@ -1,0 +1,103 @@
+period:
+  range: 'From %from% to %to%'
+  at: 'As at %date%'
+col:
+  ref: Ref.
+  label: Item
+  current: Year N
+  previous: Year N-1
+  date: Date
+  journal: Journal
+  reference: Entry
+  debit: Debit
+  credit: Credit
+  balance: Balance
+check:
+  no_statements: 'The “%framework%” accounting framework does not describe this statement.'
+  result_matches: Net result equals income − expenses
+  balanced: Total assets = total equity and liabilities
+  all_classified: Every balance sheet account is classified
+  debit_credit: Total debits = total credits
+  vat_collected: Output VAT reconciled with account 443
+  vat_deductible: Input VAT reconciled with account 445
+income_statement:
+  operating_result: 'Operating result'
+  title: Income statement
+  revenue: Revenue
+  value_added: Value added
+  ebitda: Gross operating surplus
+  net_result: Net result
+balance_sheet:
+  title: Balance sheet
+  assets: Assets
+  liabilities: Equity and liabilities
+  total: Balance sheet total
+  net_cash: Net cash
+  group:
+    assets_fixed: Fixed assets
+    assets_current: Current assets
+    assets_cash: Cash assets
+    equity: Equity and similar resources
+    financial_debts: Financial debts and similar resources
+    current_liabilities: Current liabilities
+    cash_liabilities: Cash liabilities
+ledger:
+  title: General ledger
+  accounts: 'accounts %prefix%…'
+  opening: Opening balance
+  account_total: 'Account %code% total'
+  total: Grand total
+  accounts_count: Accounts with entries
+vat:
+  title: VAT return
+  collected: Output VAT (sales)
+  deductible: Input VAT (purchases)
+  summary: Summary
+  base: Taxable base
+  tax: VAT
+  amount: Amount
+  rate: '%rate% % rate'
+  other: 'Till sales and other entries (VAT %rate%%)'
+  exempt: Exempt transactions (0 %)
+  none: No transactions in this period.
+  total_collected: Total output VAT
+  total_deductible: Total input VAT
+  payable: Net VAT payable
+  credit: VAT credit carried forward
+
+analytic:
+  title: Analytic result
+  col:
+    code: Code
+    account: Analytic account
+    income: Income
+    expense: Expenses
+    margin: Margin
+  unallocated: No analytic account
+  unallocated_section: Not allocated
+  total: Plan total
+  figure:
+    income: Income
+    expense: Expenses
+    margin: Result
+  check:
+    allocated: All income and expenses are allocated
+    share: '%share% % allocated'
+budget:
+  title: 'Budgets: planned and actual'
+  period: 'from %from% to %to%'
+  col:
+    account: Account
+    label: Name
+    planned: Planned
+    actual: Actual
+    remaining: Remaining
+    rate: Used
+  total: Budget total
+  none: No budget running on this date
+  figure:
+    planned: Planned
+    actual: Actual
+    remaining: Still available
+  check:
+    within: No expense exceeds its budget

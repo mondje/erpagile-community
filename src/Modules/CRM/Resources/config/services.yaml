@@ -1,0 +1,9 @@
+# CRM Module Service Configuration
+# Add your service definitions here, e.g.:
+#
+# App\Modules\CRM\Application\Service\ContactService:
+#     arguments:
+#         $entityManager: '@doctrine.orm.entity_manager'
+#
+# Services in this file are automatically loaded thanks to the
+# resource import in config/services.yaml

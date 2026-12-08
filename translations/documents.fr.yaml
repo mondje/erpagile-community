@@ -1,0 +1,121 @@
+printed: 'Édité le %date%'
+title:
+  hotel_folio: Facture de séjour
+  hotel_confirmation: Confirmation de réservation
+  invoice: Facture
+  refund: Avoir
+  supplier_bill: Facture fournisseur
+  supplier_refund: Avoir fournisseur
+  quote: Devis
+  sales_order: Bon de commande client
+  purchase_order: Bon de commande
+number: N°
+page: Page
+subject: Objet
+no_lines: Aucune ligne.
+notes: Notes et conditions
+bank_details: Coordonnées bancaires
+contact:
+  phone: Tél.
+meta:
+  arrival: Arrivée
+  departure: Départ
+  nights: Nuits
+  room: Chambre
+  occupants: Occupants
+  date: Date
+  due_date: Échéance
+  valid_until: Valable jusqu'au
+  delivery_date: Livraison prévue
+  expected_date: Livraison attendue
+  reference: Référence
+  supplier_reference: Réf. fournisseur
+  status: Statut
+partner:
+  guest: Client
+  bill_to: Facturé à
+  customer: Client
+  supplier: Fournisseur
+col:
+  amount: Montant
+  description: Désignation
+  quantity: Qté
+  unit_price: P.U. HT
+  discount: Remise
+  tax: TVA
+  total: Total HT
+total:
+  total_plain: Total
+  subtotal: Total HT
+  tax: TVA
+  total: Total TTC
+  paid: Déjà réglé
+  due: Reste à payer
+amount_sentence:
+  stay: Montant du séjour arrêté à la somme de
+  invoice: Arrêtée la présente facture à la somme de
+  refund: Arrêté le présent avoir à la somme de
+  quote: Arrêté le présent devis à la somme de
+  order: Arrêté le présent bon de commande à la somme de
+stamp:
+  option: Option
+  draft: Brouillon
+  cancelled: Annulé
+  paid: Payée
+legal:
+  trade_register: Registre du commerce
+  tax_id: Identifiant fiscal
+  tax_regime: Régime
+currency:
+  XOF: '{0,1}franc CFA|]1,Inf[francs CFA'
+  XAF: '{0,1}franc CFA|]1,Inf[francs CFA'
+  EUR: '{0,1}euro|]1,Inf[euros'
+  USD: '{0,1}dollar|]1,Inf[dollars'
+  GNF: '{0,1}franc guinéen|]1,Inf[francs guinéens'
+  MAD: '{0,1}dirham|]1,Inf[dirhams'
+and: et
+cents: '{0,1}centime|]1,Inf[centimes'
+ticket:
+  number: 'Ticket n°'
+  receipt: 'Ticket de caisse'
+  refund: 'Ticket de remboursement'
+  x_report: 'Rapport X (lecture)'
+  z_report: 'Rapport Z (clôture)'
+  register: 'Caisse'
+  cashier: 'Caissier'
+  origin: 'Pièce'
+  reference: 'Référence'
+  refund_of: 'Remboursement du ticket'
+  net: 'Montant HT'
+  tax: 'TVA'
+  total: 'Total TTC'
+  refunded: 'Remboursé'
+  change: 'Monnaie rendue'
+  thanks: 'Merci de votre visite !'
+  opened_at: 'Ouverture'
+  closed_at: 'Fermeture'
+  closed_by: 'Fermée par'
+  journal: 'Écriture'
+  sales: 'Ventes'
+  payments_count: 'Encaissements'
+  gross_sales: 'Ventes encaissées'
+  refunds: 'Remboursements'
+  net_sales: 'Ventes nettes'
+  of_which_tax: 'Dont TVA'
+  average_ticket: 'Ticket moyen'
+  by_method: 'Par mode d''encaissement'
+  cash_drawer: 'Tiroir-caisse'
+  opening_float: 'Fond de caisse'
+  cash_sales: 'Espèces encaissées'
+  cash_in: 'Apports'
+  cash_out: 'Retraits et dépenses'
+  expected_cash: 'Espèces attendues'
+  counted_cash: 'Espèces comptées'
+  difference: 'Écart'
+  movements: 'Mouvements d''espèces'
+  notes: 'Notes'
+certification:
+  title: 'Facture certifiée — %provider%'
+  reference: 'Numéro de certification'
+  date: 'Certifiée le'
+  verify: 'Scannez le QR code pour vérifier l''authenticité de la facture.'

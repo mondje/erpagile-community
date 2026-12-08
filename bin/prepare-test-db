@@ -1,0 +1,22 @@
+#!/usr/bin/env bash
+# Prépare la base de test : schéma neuf, modules installés, données de référence.
+#
+# Le schéma est créé depuis le mapping Doctrine (et non rejoué depuis les
+# migrations) : les migrations des modules vivent dans src/Modules/*/Migrations
+# et ne sont jouées qu'à l'installation, ce qui laisserait les tables crm_*
+# absentes. Créer depuis le mapping garantit un schéma cohérent avec les entités.
+#
+# Usage : bin/prepare-test-db        (dans le conteneur php, ou via docker exec)
+set -euo pipefail
+
+cd "$(dirname "$0")/.."
+
+echo "→ Base de test : recréation"
+php bin/console --env=test doctrine:database:drop --force --if-exists >/dev/null
+php bin/console --env=test doctrine:database:create >/dev/null
+php bin/console --env=test doctrine:schema:create >/dev/null
+
+echo "→ Modules : découverte et installation"
+php bin/console --env=test erpagile:modules:sync >/dev/null
+
+echo "→ Prêt"

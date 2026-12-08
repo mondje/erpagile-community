@@ -1,0 +1,484 @@
+# Libellés des énumérations métier, servis dans les descripteurs de vues.
+#
+# Le moteur frontend n'affiche que ce que le serveur décrit : sans ces libellés,
+# il rendait la valeur brute rendue lisible tant bien que mal ('prospecting' →
+# 'Prospecting'). La clé reprend le nom de l'énumération en snake_case, puis la
+# valeur.
+campaign_status:
+    draft: Brouillon
+    active: Active
+    paused: En pause
+    completed: Terminée
+
+customer_type:
+    company: Entreprise
+    individual: Particulier
+
+gender_type:
+    female: Féminin
+    male: Masculin
+
+interaction_type:
+    call: Appel
+    email: Email
+    meeting: Réunion
+    note: Note
+    task: Tâche
+
+lead_status:
+    new: Nouveau
+    contacted: Contacté
+    qualified: Qualifié
+    unqualified: Non qualifié
+    converted: Converti
+
+opportunity_stage:
+    prospecting: Prospection
+    qualification: Qualification
+    proposal: Proposition
+    negotiation: Négociation
+    won: Gagnée
+    lost: Perdue
+
+opportunity_status:
+    open: Ouverte
+    won: Gagnée
+    lost: Perdue
+
+quote_status:
+    draft: Brouillon
+    sent: Envoyé
+    accepted: Accepté
+    rejected: Refusé
+    expired: Expiré
+
+sales_order_status:
+    draft: Brouillon
+    confirmed: Confirmée
+    processing: En préparation
+    shipped: Expédiée
+    delivered: Livrée
+    cancelled: Annulée
+
+user_type:
+    admin: Administrateur
+    user: Utilisateur
+    guest: Invité
+
+hr_contract_type:
+    permanent: CDI
+    fixed_term: CDD
+    internship: Stage
+    apprenticeship: Alternance
+    freelance: Prestataire
+
+hr_employee_status:
+    active: En poste
+    on_leave: En congé
+    suspended: Suspendu
+    terminated: Sorti
+
+hr_leave_status:
+    draft: Brouillon
+    submitted: À valider
+    approved: Approuvée
+    refused: Refusée
+    cancelled: Annulée
+
+hr_job_status:
+    open: Ouvert
+    on_hold: En pause
+    closed: Pourvu / clos
+
+hr_applicant_stage:
+    new: Nouvelle
+    screening: Présélection
+    interview: Entretien
+    offer: Proposition
+    hired: Embauché
+    refused: Refusée
+
+hr_expense_status:
+    draft: Brouillon
+    submitted: À valider
+    approved: Approuvée
+    refused: Refusée
+    paid: Remboursée
+
+hr_expense_category:
+    travel: Déplacement
+    meals: Repas
+    accommodation: Hébergement
+    transport: Transport
+    supplies: Fournitures
+    training: Formation
+    other: Autre
+inventory_move_type:
+  receipt: 'Réception'
+  delivery: 'Livraison'
+  internal: 'Transfert interne'
+  adjustment: 'Ajustement'
+inventory_move_status:
+  draft: 'Brouillon'
+  done: 'Validé'
+  cancelled: 'Annulé'
+purchase_order_status:
+  draft: 'Brouillon'
+  sent: 'Envoyée'
+  confirmed: 'Confirmée'
+  received: 'Reçue'
+  cancelled: 'Annulée'
+accounting_account_type:
+  asset: 'Actif'
+  liability: 'Passif'
+  equity: 'Capitaux propres'
+  income: 'Produit'
+  expense: 'Charge'
+accounting_journal_type:
+  sale: 'Ventes'
+  purchase: 'Achats'
+  bank: 'Banque'
+  cash: 'Caisse'
+  general: 'Opérations diverses'
+accounting_invoice_type:
+  customer_invoice: 'Facture client'
+  supplier_bill: 'Facture fournisseur'
+  customer_refund: 'Avoir client'
+  supplier_refund: 'Avoir fournisseur'
+accounting_invoice_status:
+  draft: 'Brouillon'
+  posted: 'Comptabilisée'
+  paid: 'Payée'
+  cancelled: 'Annulée'
+chatter_activity_kind:
+  todo: À faire
+  call: Appel
+  meeting: Réunion
+  email: Email
+  deadline: Échéance
+audit_action:
+  create: Création
+  update: Modification
+  delete: Suppression
+  login: Connexion
+  login_failed: Connexion refusée
+  backup: Sauvegarde
+  restore: Restauration
+  maintenance: Maintenance
+  import: Import de données
+accounting_fiscal_year_status:
+  open: Ouvert
+  closed: Clôturé
+accounting_bank_statement_status:
+  open: Ouvert
+  closed: Clôturé
+accounting_recurring_frequency:
+  monthly: Mensuel
+  quarterly: Trimestriel
+  semiannual: Semestriel
+  yearly: Annuel
+accounting_recurring_status:
+  draft: Brouillon
+  active: Actif
+  paused: Suspendu
+  ended: Terminé
+accounting_bank_line_status:
+  unmatched: À rapprocher
+  matched: Rapprochée
+  ignored: Écartée
+accounting_entry_status:
+  draft: 'Brouillon'
+  posted: 'Comptabilisée'
+accounting_payment_method:
+  cash: 'Espèces'
+  bank_transfer: 'Virement'
+  check: 'Chèque'
+  mobile_money: 'Mobile Money'
+  card: 'Carte bancaire'
+accounting_tax_scope:
+  sale: 'Ventes'
+  purchase: 'Achats'
+  both: 'Ventes et achats'
+project_status:
+  planned: 'Planifié'
+  active: 'En cours'
+  on_hold: 'En pause'
+  completed: 'Terminé'
+  cancelled: 'Annulé'
+project_task_stage:
+  todo: 'À faire'
+  in_progress: 'En cours'
+  review: 'En revue'
+  done: 'Terminée'
+project_task_priority:
+  low: 'Basse'
+  normal: 'Normale'
+  high: 'Haute'
+  urgent: 'Urgente'
+payroll_marital_status:
+  single: 'Célibataire'
+  married: 'Marié(e)'
+  divorced: 'Divorcé(e)'
+  widowed: 'Veuf / veuve'
+payroll_pay_method:
+  bank_transfer: 'Virement'
+  mobile_money: 'Mobile money'
+  cash: 'Espèces'
+  cheque: 'Chèque'
+payroll_exit_reason:
+  dismissal: 'Licenciement'
+  resignation: 'Démission'
+  end_of_contract: 'Fin de contrat à durée déterminée'
+  retirement: 'Départ à la retraite'
+  gross_misconduct: 'Licenciement pour faute lourde'
+  other: 'Autre motif'
+payroll_run_status:
+  draft: 'Brouillon'
+  validated: 'Validée'
+  paid: 'Payée'
+  cancelled: 'Annulée'
+payroll_line_kind:
+  earning: 'Gain'
+  deduction: 'Retenue'
+  employer: 'Charge patronale'
+  info: 'Valeur intermédiaire'
+payroll_rule_method:
+  input: 'Saisie sur le bulletin'
+  fixed: 'Montant'
+  rate: 'Base × taux'
+  scale: 'Barème progressif'
+  formula: 'Formule'
+payroll_rule_category:
+  tax: 'Impôt'
+  social: 'Cotisation sociale'
+  other: 'Autre'
+hotel_reservation_status:
+  tentative: 'Option'
+  confirmed: 'Confirmée'
+  checked_in: 'En séjour'
+  checked_out: 'Partie'
+  cancelled: 'Annulée'
+  no_show: 'Non présentée'
+hotel_booking_source:
+  direct: 'Direct'
+  phone: 'Téléphone'
+  email: 'Email'
+  website: 'Site de l''hôtel'
+  online_agency: 'Agence en ligne'
+  travel_agency: 'Agence de voyages'
+  corporate: 'Entreprise'
+  walk_in: 'Client de passage'
+hotel_housekeeping_status:
+  clean: 'Propre'
+  dirty: 'À nettoyer'
+  in_progress: 'Ménage en cours'
+  inspected: 'Contrôlée'
+  out_of_order: 'Hors service'
+hotel_charge_category:
+  restaurant: 'Restaurant'
+  bar: 'Bar'
+  minibar: 'Minibar'
+  laundry: 'Blanchisserie'
+  telephone: 'Téléphone'
+  transport: 'Transfert'
+  spa: 'Spa et bien-être'
+  extra_bed: 'Lit d''appoint'
+  meeting_room: 'Salle de réunion'
+  leisure: 'Loisirs'
+  other: 'Autre'
+hotel_payment_method:
+  cash: 'Espèces'
+  card: 'Carte bancaire'
+  mobile_money: 'Mobile money'
+  bank_transfer: 'Virement'
+  cheque: 'Chèque'
+  company_account: 'Compte entreprise'
+hotel_task_type:
+  departure_cleaning: 'Ménage de départ'
+  stayover_cleaning: 'Ménage de recouche'
+  inspection: 'Contrôle'
+  maintenance: 'Maintenance'
+  turndown: 'Couverture du soir'
+hotel_task_status:
+  todo: 'À faire'
+  in_progress: 'En cours'
+  done: 'Terminée'
+hotel_task_priority:
+  low: 'Basse'
+  normal: 'Normale'
+  high: 'Haute'
+  urgent: 'Urgente'
+pos_session_status:
+  open: 'Ouverte'
+  closed: 'Fermée'
+  posted: 'Comptabilisée'
+pos_payment_method:
+  cash: 'Espèces'
+  card: 'Carte bancaire'
+  mobile_money: 'Mobile Money'
+  cheque: 'Chèque'
+  voucher: 'Bon d''achat'
+  bank_transfer: 'Virement'
+pos_payment_kind:
+  sale: 'Vente'
+  refund: 'Remboursement'
+pos_movement_type:
+  deposit: 'Apport'
+  withdrawal: 'Retrait'
+  expense: 'Dépense'
+pos_payment_source:
+  pos: 'Comptoir'
+  restaurant: 'Restaurant'
+  hotel: 'Hôtel'
+  ticketing: 'Billetterie'
+  retail: 'Point de vente'
+restaurant_order_type:
+  dine_in: 'Sur place'
+  takeaway: 'À emporter'
+  delivery: 'Livraison'
+  room_service: 'Service en chambre'
+restaurant_order_status:
+  open: 'En cours'
+  billed: 'Addition remise'
+  paid: 'Réglée'
+  charged: 'Portée sur la chambre'
+  cancelled: 'Annulée'
+restaurant_line_status:
+  pending: 'À envoyer'
+  sent: 'À préparer'
+  preparing: 'En préparation'
+  ready: 'Prêt'
+  served: 'Servi'
+  cancelled: 'Annulé'
+restaurant_station:
+  kitchen: 'Cuisine'
+  bar: 'Bar'
+  pastry: 'Pâtisserie'
+restaurant_table_shape:
+  square: 'Carrée'
+  round: 'Ronde'
+  rectangle: 'Rectangulaire'
+restaurant_booking_status:
+  requested: 'Demandée'
+  confirmed: 'Confirmée'
+  seated: 'Installée'
+  completed: 'Terminée'
+  cancelled: 'Annulée'
+  no_show: 'Non venue'
+restaurant_table_status:
+  free: 'Libre'
+  occupied: 'Occupée'
+  billed: 'Addition remise'
+product_unit:
+  unit: 'Pièce'
+  kg: 'Kilogramme'
+  g: 'Gramme'
+  l: 'Litre'
+  m: 'Mètre'
+  m2: 'Mètre carré'
+  box: 'Carton'
+  pack: 'Lot'
+retail_sale_status:
+  open: 'En cours'
+  held: 'En attente'
+  paid: 'Réglé'
+  cancelled: 'Annulé'
+retail_scale_value:
+  weight: 'Poids'
+  price: 'Prix'
+ticketing_attraction_category:
+  pool: 'Piscine'
+  ride: 'Manège'
+  attraction: 'Attraction'
+  playground: 'Aire de jeux'
+  spa: 'Spa et bien-être'
+  sport: 'Sport'
+  show: 'Spectacle'
+  other: 'Autre'
+ticketing_offer_kind:
+  single: 'Entrée'
+  day_pass: 'Forfait journée'
+  multi: 'Carnet de passages'
+  credit: 'Carte à crédit'
+  subscription: 'Abonnement'
+ticketing_order_status:
+  open: 'En cours'
+  paid: 'Réglée'
+  charged: 'Portée sur la chambre'
+  cancelled: 'Annulée'
+  refunded: 'Remboursée'
+ticketing_ticket_status:
+  valid: 'Valable'
+  used: 'Utilisé'
+  cancelled: 'Annulé'
+ticketing_ticket_state:
+  valid: 'Valable'
+  upcoming: 'À venir'
+  used: 'Utilisé'
+  expired: 'Expiré'
+  cancelled: 'Annulé'
+ticketing_scan_result:
+  accepted: 'Entrée'
+  refused: 'Refusé'
+ticketing_booking_status:
+  requested: 'Demandée'
+  confirmed: 'Confirmée'
+  arrived: 'Arrivé'
+  completed: 'Terminée'
+  cancelled: 'Annulée'
+ticketing_refusal:
+  unknown: 'Billet inconnu'
+  attraction_closed: 'Attraction fermée'
+  cancelled: 'Billet annulé'
+  not_yet: 'Pas encore valable'
+  expired: 'Expiré'
+  wrong_attraction: 'Autre attraction'
+  wrong_slot: 'Autre créneau'
+  already_used: 'Déjà utilisé'
+  no_uses_left: 'Plus de passage'
+  insufficient_credit: 'Crédit insuffisant'
+  passback: 'Anti-retour'
+pharmacy_dosage_form:
+  tablet: 'Comprimé'
+  capsule: 'Gélule'
+  syrup: 'Sirop'
+  suspension: 'Suspension buvable'
+  solution: 'Solution buvable'
+  injection: 'Injectable'
+  infusion: 'Perfusion'
+  cream: 'Crème'
+  ointment: 'Pommade'
+  gel: 'Gel'
+  drops: 'Gouttes'
+  eye_drops: 'Collyre'
+  suppository: 'Suppositoire'
+  sachet: 'Sachet'
+  inhaler: 'Inhalateur'
+  spray: 'Spray'
+  patch: 'Patch'
+  device: 'Dispositif médical'
+  other: 'Autre'
+pharmacy_schedule:
+  otc: 'Vente libre'
+  list_ii: 'Liste II'
+  list_i: 'Liste I'
+  narcotic: 'Stupéfiant'
+pharmacy_sale_status:
+  open: 'En cours'
+  paid: 'Réglée'
+  cancelled: 'Annulée'
+pharmacy_prescription_status:
+  pending: 'À délivrer'
+  partial: 'Délivrée en partie'
+  dispensed: 'Délivrée'
+  cancelled: 'Annulée'
+pharmacy_claim_status:
+  pending: 'À transmettre'
+  submitted: 'Transmise'
+  paid: 'Payée'
+  rejected: 'Rejetée'
+pharmacy_lot_state:
+  ok: 'En stock'
+  near_expiry: 'Péremption proche'
+  expired: 'Périmé'
+  depleted: 'Épuisé'

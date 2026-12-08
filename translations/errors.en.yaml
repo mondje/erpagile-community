@@ -1,0 +1,40 @@
+http_error:
+    bad_request: 'The parameters supplied for the query are not valid.'
+    forbidden: 'You do not have the rights to access this resource.'
+    not_found: 'The requested resource could not be found from the identifier "%id%" provided.'
+    initial_user_already_exist: 'An initial user already exists, you cannot create a new one.'
+    unexpected_error: 'An unexpected error occurred while processing the request.'
+    service_unavailable: 'The request could not be processed due to a system problem.'
+    request_cannot_be_processed: 'The request cannot be processed in the current state, check that the resource with the identifier "%id%" is not linked to any other resources.'
+    request_cannot_be_processed_with_status: 'The request cannot be processed in the current state, check that the resource with the identifier "%id%" is not linked to any other resources and that its status is "%status%".'
+    request_cannot_be_processed_with_status_and_position: 'The request cannot be processed in the current state, check that the resource with the identifier "%id%" is not linked to any other resources and that its status is "%status%" and its position is "%position%".'
+    unauthorized: 'You are not authorized to access this resource.'
+    default_company_process: 'Default company must be set before assigning module access.'
+    access_denied_creation: 'Access Denied: You do not have the right of creation for this module.'
+    access_denied_company: 'You are not authorized to access this company.'
+    company_required: 'company id is required.'
+    company_not_found: 'Company with ''%id%'' not found.'
+security:
+  too_many_attempts: 'Too many login attempts. Try again in %minutes% minutes.'
+  account_disabled: 'This account is disabled. Contact your administrator.'
+  current_password: 'The current password is incorrect.'
+password_reset:
+  invalid_token: 'This reset link is invalid or has expired. Request a new one.'
+access:
+  self: 'You cannot change your own access rights.'
+  invalid_level: 'Unknown access level: %level%.'
+  unknown_module: 'Unknown or uninstalled module: %code%.'
+  above_own: 'You cannot grant on “%module%” a level higher than your own.'
+  grants_need_level: 'Grant at least read access on “%module%” first.'
+  unknown_permission: 'Unknown permission: %permission%.'
+  permission_above_own: 'You cannot grant a permission you do not have: %permission%.'
+  unknown_role: 'Unknown role: %role%.'
+two_factor:
+  invalid: 'Incorrect code. Enter the 6-digit code shown by your app, or a recovery code.'
+  expired: 'The verification has expired: sign in again with your password.'
+  locked: 'Too many incorrect codes: try again in 15 minutes.'
+  already_enabled: 'Two-factor authentication is already active on this account.'
+  wrong_password: 'Incorrect password.'
+  required_for_admins: 'Two-factor authentication is required for administrators: it cannot be turned off.'
+demo:
+  forbidden: "Demo instance: this action is disabled (accounts, server, sending emails, uploading files)."

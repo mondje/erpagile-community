@@ -1,0 +1,26 @@
+agenda:
+  busy: Occupé
+  event:
+    not_found: Événement introuvable.
+  title:
+    required: Donnez un titre à l'événement.
+  text:
+    too_long: Ce texte est trop long.
+  video:
+    invalid: Le lien de visioconférence doit être une adresse web (https://…).
+  period:
+    invalid: La fin doit venir après le début.
+    too_long: Un événement dure au plus %max% jours.
+  recurrence:
+    invalid: Répétition inconnue.
+    until: La fin de la répétition doit venir après le premier jour.
+  occurrence:
+    unknown: Cette occurrence n'existe pas.
+  response:
+    invalid: Réponse inconnue (accepter, peut-être ou refuser).
+  record:
+    not_found: Fiche introuvable ou inaccessible.
+  notify:
+    invited: "Je vous invite : %title%, le %when%."
+    moved: "Nouvel horaire pour « %title% » : %when%."
+    cancelled: "« %title% » (%when%) est annulé."

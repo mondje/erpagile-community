@@ -1,0 +1,18 @@
+job:
+  accounting:
+    invoice_reminders:
+      label: "Relance des factures impayées"
+      help: "Relance par e-mail les factures clients échues et impayées, PDF joint. Désactivée tant que vous ne l'activez pas : elle écrit à vos clients."
+      option:
+        afterDays: "Première relance (jours après l'échéance)"
+        everyDays: "Puis tous les (jours)"
+        maxReminders: "Relances au plus"
+    recurring_invoices:
+      label: "Factures récurrentes"
+      help: "Émet chaque matin les factures des contrats récurrents actifs arrivés à échéance, puis les comptabilise et les envoie si le contrat le prévoit."
+accounting:
+  recurring_issued: "%count% facture(s) émise(s) pour %contracts% contrat(s) ; %problems% incident(s) à voir sur les contrats."
+  recurring_none: "Aucune facture récurrente à émettre."
+  reminders_sent: "%count% relance(s) envoyée(s) ; %missing% client(s) sans e-mail."
+  reminders_none: "Aucune facture à relancer."
+  reminders_no_email: "Factures à relancer, mais %missing% client(s) sans e-mail."

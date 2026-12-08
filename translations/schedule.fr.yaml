@@ -1,0 +1,54 @@
+job:
+  notifications:
+    purge:
+      label: "Ménage des notifications"
+      help: "Supprime les notifications plus anciennes que la durée choisie."
+      option:
+        days: "Conservation (jours)"
+  license:
+    sync:
+      label: "Récupération de la licence"
+      help: "Récupère la licence auprès du Marketplace : un renouvellement payé en ligne s'applique tout seul."
+  backup:
+    daily:
+      label: "Sauvegarde quotidienne"
+      help: "Sauvegarde complète de la base et des fichiers. Copiez régulièrement les sauvegardes hors du serveur."
+      option:
+        keep: "Sauvegardes conservées"
+  audit:
+    purge:
+      label: "Purge du journal d'audit"
+      help: "Supprime les entrées du journal d'audit plus anciennes que la durée de conservation choisie."
+      option:
+        days: "Conservation (jours)"
+  demo:
+    reset:
+      label: "Remise à zéro de la démonstration"
+      help: "Instance de démonstration publique seulement (DEMO_MODE) : restaure l'installation de base et recharge la société de démonstration, datée du jour. Toutes les saisies des visiteurs disparaissent."
+  unknown: "Tâche inconnue."
+run:
+  error: "Erreur pendant l'exécution."
+  locked: "Une autre exécution est en cours : réessayez dans un instant."
+  module_missing: "Module « %module% » non installé : tâche sautée."
+  read_only: "Module « %module% » en lecture seule (licence) : tâche sautée."
+license:
+  not_configured: "Marketplace non configuré : rien à récupérer."
+  updated: "Licence mise à jour (%modules%)."
+  unchanged: "Licence déjà à jour."
+  none: "Aucune licence publiée pour cette installation."
+backup:
+  created: "Sauvegarde %file% créée ; %removed% ancienne(s) supprimée(s)."
+audit:
+  purged: "%count% entrée(s) de plus de %days% jours supprimée(s)."
+  nothing: "Aucune entrée de plus de %days% jours."
+rule:
+  invalid: "Fréquence illisible."
+option:
+  unknown: "Réglage inconnu pour cette tâche."
+  range: "Valeur hors des bornes permises."
+notifications:
+  purged: "%count% notification(s) de plus de %days% jours supprimée(s)."
+  nothing: "Aucune notification de plus de %days% jours."
+demo:
+  started: "Remise à zéro lancée : la démonstration revient dans quelques minutes."
+  disabled: "Instance hors mode démonstration : rien à faire."

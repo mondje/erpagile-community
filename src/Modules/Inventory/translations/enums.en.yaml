@@ -1,0 +1,4 @@
+inventory_count_status:
+  draft: 'In progress'
+  validated: 'Validated'
+  cancelled: 'Cancelled'

@@ -1,0 +1,21 @@
+section:
+  quotes: 'Devis'
+  orders: 'Commandes'
+pending:
+  quotes: '{0} Aucun devis en attente|{1} 1 devis à accepter|]1,Inf[ %count% devis à accepter'
+  orders: ''
+field:
+  valid_until: 'Valable jusqu''au'
+  delivery: 'Livraison prévue'
+  due: 'Échéance'
+  next_invoice: 'Prochaine facture'
+  frequency: 'Rythme'
+  end: 'Fin du contrat'
+status:
+  overdue: 'En retard'
+action:
+  accept_quote: 'Accepter le devis'
+  accept_quote_confirm: 'Accepter ce devis ? L''entreprise en sera informée et pourra lancer la commande.'
+  reject_quote: 'Refuser'
+  reject_quote_confirm: 'Refuser ce devis ?'
+  rate_ticket: 'Noter le service'

@@ -1,0 +1,10 @@
+main:
+    resource: '../src/Controller/'
+    type: attribute
+
+# Contrôleurs de tous les modules métier (src/Modules/{NOM}/UI/Controller/).
+# Un glob plutôt qu'une entrée par module : un module ajouté depuis le
+# Marketplace expose ses routes sans modifier ce fichier.
+modules:
+    resource: '../src/Modules/*/UI/Controller/*Controller.php'
+    type: attribute

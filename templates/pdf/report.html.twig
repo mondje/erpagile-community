@@ -1,0 +1,130 @@
+{#
+  États financiers (bilan, compte de résultat, grand livre, TVA) en PDF.
+  Lit la structure Report::toArray() : sections → colonnes + lignes typées.
+#}
+{%- macro cell(value, type, decimals, dp, ts) -%}
+  {%- if value is null or value is same as('') -%}
+  {%- elseif type == 'currency' -%}{{ value == 0 ? '—' : value|number_format(decimals, dp, ts) }}
+  {%- elseif type == 'date' -%}{{ value|date('d/m/Y') }}
+  {%- else -%}{{ value }}{%- endif -%}
+{%- endmacro -%}
+{%- import _self as fmt -%}
+<!DOCTYPE html>
+<html lang="{{ locale }}">
+<head>
+<meta charset="UTF-8">
+<title>{{ report.title }}</title>
+<style>
+  @page { margin: 30px 34px 56px 34px; }
+  body { font-family: 'DejaVu Sans', sans-serif; font-size: 8.6px; color: #1F2937; line-height: 1.4; }
+  table { width: 100%; border-collapse: collapse; }
+  td, th { vertical-align: top; }
+  .head td { padding: 0; }
+  .company { font-size: 13px; font-weight: bold; color: #0F766E; }
+  .company-lines { font-size: 7.6px; color: #6B7280; }
+  .title { font-size: 17px; font-weight: bold; text-align: right; color: #111827; }
+  .subtitle { font-size: 9px; text-align: right; color: #0F766E; font-weight: bold; }
+  .printed { font-size: 7px; text-align: right; color: #9CA3AF; }
+  .band { height: 3px; background: #0F766E; margin: 10px 0 12px; }
+
+  .figures td { padding: 0 4px 0 0; width: 25%; }
+  .figure { border: 1px solid #E5E7EB; border-radius: 4px; padding: 6px 8px; }
+  .figure small { display: block; font-size: 6.8px; text-transform: uppercase; letter-spacing: .6px; color: #6B7280; }
+  .figure b { font-size: 11px; color: #111827; }
+  .figure.success b { color: #047857; }
+  .figure.danger b { color: #B91C1C; }
+  .figure.warning b { color: #B45309; }
+
+  h2 { font-size: 10px; text-transform: uppercase; letter-spacing: 1px; color: #0F766E; margin: 10px 0 4px; }
+  .grid th { background: #F3F4F6; color: #374151; font-size: 7px; text-transform: uppercase; letter-spacing: .4px; padding: 5px 5px; text-align: left; border-bottom: 1px solid #D1D5DB; }
+  .grid th.num, .grid td.num { text-align: right; white-space: nowrap; }
+  .grid td { padding: 2.4px 5px; border-bottom: 1px solid #F0F1F3; }
+  .grid td.ref { width: 26px; color: #6B7280; font-weight: bold; }
+  .grid tr.l1 td.label { padding-left: 14px; }
+  .grid tr.heading td { background: #FAFAFB; font-weight: bold; color: #374151; padding-top: 6px; border-bottom: 1px solid #E5E7EB; }
+  .grid tr.subtotal td { font-weight: bold; background: #F0FDFA; color: #134E4A; border-top: 1px solid #99F6E4; }
+  .grid tr.total td { font-weight: bold; background: #0F766E; color: #FFFFFF; font-size: 9px; }
+  .grid tr.total td.ref { color: #CCFBF1; }
+
+  .columns td.col { width: 50%; padding: 0 6px 0 0; }
+  .columns td.col + td.col { padding: 0 0 0 6px; }
+
+  .checks { margin-top: 12px; border-top: 1px solid #E5E7EB; padding-top: 6px; font-size: 7.6px; }
+  .ok { color: #047857; font-weight: bold; }
+  .ko { color: #B91C1C; font-weight: bold; }
+
+  .footer { position: fixed; bottom: -38px; left: 0; right: 0; border-top: 1px solid #E5E7EB; padding-top: 5px; font-size: 6.8px; color: #6B7280; text-align: center; }
+</style>
+</head>
+<body>
+<div class="footer">{% if company %}<b>{{ company.name }}</b>{% if legal %} · {{ legal|join(' · ') }}{% endif %} · {% endif %}{{ report.title }} — {{ report.subtitle }}</div>
+
+<table class="head">
+  <tr>
+    <td style="width: 50%;">
+      {% if company %}
+        {% if logo %}<img src="{{ logo }}" alt="" style="max-height: 40px; max-width: 160px; margin-bottom: 4px;"><br>{% endif %}
+        <div class="company">{{ company.name }}</div>
+        <div class="company-lines">
+          {{ [company.address, company.city, companyCountry]|filter(v => v)|join(' · ') }}
+          {% if legal %}<br>{{ legal|join(' · ') }}{% endif %}
+        </div>
+      {% endif %}
+    </td>
+    <td style="width: 50%;">
+      <div class="title">{{ report.title }}</div>
+      <div class="subtitle">{{ report.subtitle }}</div>
+      <div class="printed">{{ ('printed')|trans({'%date%': printedAt}, 'documents', locale) }}</div>
+    </td>
+  </tr>
+</table>
+<div class="band"></div>
+
+{% if report.summary %}
+<table class="figures"><tr>
+  {% for f in report.summary %}
+    <td><div class="figure {{ f.tone ?? '' }}"><small>{{ f.label }}</small><b>{{ f.value|number_format(f.value == f.value|round ? 0 : decimals, decimalPoint, thousandsSep) }}</b></div></td>
+  {% endfor %}
+</tr></table>
+{% endif %}
+
+{% macro section(s, decimals, dp, ts) %}
+  {%- import _self as fmt -%}
+  <h2>{{ s.title }}</h2>
+  <table class="grid">
+    <thead><tr>
+      {% for c in s.columns %}<th class="{{ c.type == 'currency' ? 'num' }}">{{ c.label }}</th>{% endfor %}
+    </tr></thead>
+    <tbody>
+      {% for r in s.rows %}
+        <tr class="{{ r.kind }} l{{ r.level }}">
+          {% if r.kind == 'heading' %}
+            <td colspan="{{ s.columns|length }}">{{ r.cells.label }}</td>
+          {% else %}
+            {% for c in s.columns %}
+              <td class="{{ c.key }}{{ c.type == 'currency' ? ' num' }}">{{ fmt.cell(r.cells[c.key] ?? null, c.type, decimals, dp, ts) }}</td>
+            {% endfor %}
+          {% endif %}
+        </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+{% endmacro %}
+
+{% if report.layout == 'columns' and report.sections|length == 2 %}
+  <table class="columns"><tr>
+    {% for s in report.sections %}<td class="col">{{ fmt.section(s, decimals, decimalPoint, thousandsSep) }}</td>{% endfor %}
+  </tr></table>
+{% else %}
+  {% for s in report.sections %}{{ fmt.section(s, decimals, decimalPoint, thousandsSep) }}{% endfor %}
+{% endif %}
+
+{% if report.checks %}
+<div class="checks">
+  {% for c in report.checks %}
+    <div><span class="{{ c.ok ? 'ok' : 'ko' }}">{{ c.ok ? '✓' : '✗' }}</span> {{ c.label }}{% if not c.ok and c.detail %} ({{ c.detail }}){% endif %}</div>
+  {% endfor %}
+</div>
+{% endif %}
+</body>
+</html>

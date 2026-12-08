@@ -1,0 +1,6 @@
+inventory:
+  count:
+    locked: 'Un inventaire validé ou annulé ne se modifie plus.'
+    duplicate: 'Cet article est déjà dans l''inventaire.'
+    lot_tracked: 'Ce médicament est suivi par lots : ajustez son stock depuis la Pharmacie (réception ou retrait d''un lot).'
+    nothing_counted: 'Saisissez au moins une quantité comptée avant de valider.'

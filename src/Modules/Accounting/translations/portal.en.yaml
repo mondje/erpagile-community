@@ -1,0 +1,6 @@
+section:
+  invoices: 'Invoices'
+  contracts: 'Contracts'
+pending:
+  invoices: '{0} No invoice to pay|{1} 1 invoice to pay|]1,Inf[ %count% invoices to pay'
+  contracts: ''

@@ -1,0 +1,75 @@
+# Intégration continue du backend : la suite PHPUnit complète contre un
+# PostgreSQL 16, comme en production (le modèle d'origine visait PHP 8.0 et
+# SQLite, que le projet n'utilise pas).
+
+name: Backend
+
+on:
+  push:
+    branches: [ "main" ]
+  pull_request:
+    branches: [ "main" ]
+
+permissions:
+  contents: read
+
+jobs:
+  tests:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+
+    services:
+      database:
+        image: postgres:16-alpine
+        env:
+          POSTGRES_USER: erp
+          POSTGRES_PASSWORD: secret
+          POSTGRES_DB: erpagile
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U erp"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+
+    env:
+      APP_ENV: test
+      DATABASE_URL: "postgresql://erp:secret@127.0.0.1:5432/erpagile?serverVersion=16&charset=utf8"
+      # Clés JWT de la CI uniquement, générées à la volée.
+      JWT_PASSPHRASE: ci-only-passphrase
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.4'
+          extensions: intl, pdo_pgsql, zip, mbstring, gd
+          coverage: none
+
+      # pg_dump / pg_restore de la version du serveur (tests de sauvegarde).
+      - name: Client PostgreSQL 16
+        run: sudo apt-get update -q && sudo apt-get install -yq postgresql-client-16
+
+      - name: Cache Composer
+        uses: actions/cache@v4
+        with:
+          path: vendor
+          key: ${{ runner.os }}-php84-${{ hashFiles('composer.lock') }}
+          restore-keys: ${{ runner.os }}-php84-
+
+      - name: Dépendances
+        run: composer install --no-interaction --no-progress --prefer-dist
+
+      - name: Coding standard (PHP CS Fixer)
+        run: vendor/bin/php-cs-fixer fix --dry-run --diff --show-progress=none
+
+      - name: Clés JWT
+        run: php bin/console lexik:jwt:generate-keypair --skip-if-exists
+
+      - name: Base de test
+        run: bin/prepare-test-db
+
+      - name: PHPUnit
+        run: php bin/phpunit

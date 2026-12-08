@@ -1,0 +1,114 @@
+{#- Billets sur rouleau : le gabarit du ticket, une page par billet. -#}
+{%- macro money(v, decimals, dp, ts) -%}{{ v|number_format(decimals, dp, ts) }}{%- endmacro -%}
+{%- import _self as fmt -%}
+{%- set narrow = receipts[0].receipt.width < 80 -%}
+<!DOCTYPE html>
+<html lang="{{ locale }}">
+<head>
+<meta charset="UTF-8">
+<style>
+  @page { margin: 3mm 3mm 4mm 3mm; }
+  * { box-sizing: border-box; }
+  body { font-family: 'DejaVu Sans', sans-serif; font-size: {{ narrow ? '7.2pt' : '8pt' }}; color: #111; margin: 0; line-height: 1.32; }
+  .center { text-align: center; }
+  .logo { max-height: 18mm; max-width: 40mm; margin: 0 auto 1.5mm auto; display: block; }
+  .shop { font-size: {{ narrow ? '9pt' : '10.5pt' }}; font-weight: bold; }
+  .small { font-size: {{ narrow ? '6.2pt' : '6.8pt' }}; color: #333; }
+  .rule { border-top: 1px dashed #555; margin: 2mm 0; }
+  .rule-strong { border-top: 1.4px solid #111; margin: 2mm 0; }
+  .title { font-size: {{ narrow ? '8.5pt' : '9.5pt' }}; font-weight: bold; text-transform: uppercase; letter-spacing: .4pt; }
+  .stamp { font-size: {{ narrow ? '9pt' : '11pt' }}; font-weight: bold; border: 1.2px solid #111; padding: 1mm 0; margin: 1.5mm 0; }
+  table { width: 100%; border-collapse: collapse; }
+  td { padding: .35mm 0; vertical-align: top; }
+  td.num { text-align: right; white-space: nowrap; padding-left: 1.5mm; }
+  td.qty { width: 7mm; white-space: nowrap; }
+  .note { font-size: {{ narrow ? '6.2pt' : '6.8pt' }}; color: #444; font-style: italic; }
+  .unit { font-size: {{ narrow ? '6.2pt' : '6.8pt' }}; color: #444; }
+  tr.strong td { font-weight: bold; font-size: {{ narrow ? '8.5pt' : '9.5pt' }}; padding-top: .8mm; }
+  .section-title { font-weight: bold; margin-top: 1mm; }
+  .change { font-weight: bold; font-size: {{ narrow ? '8.5pt' : '9.5pt' }}; }
+  .headline { font-size: {{ narrow ? '10pt' : '12pt' }}; font-weight: bold; margin: 1.5mm 0 .5mm 0; }
+  .qr { width: {{ narrow ? '30mm' : '38mm' }}; height: {{ narrow ? '30mm' : '38mm' }}; margin: 1.5mm auto .5mm auto; display: block; }
+  .qr-caption { font-family: 'DejaVu Sans Mono', monospace; font-size: {{ narrow ? '9pt' : '11pt' }}; font-weight: bold; letter-spacing: 1.2pt; }
+  .page { page-break-after: always; }
+  .page:last-child { page-break-after: auto; }
+</style>
+</head>
+<body>
+{% for item in receipts %}
+{% set receipt = item.receipt %}{% set printedDate = item.printedDate %}
+<div class="page">
+<div class="center">
+  {% if logo %}<img class="logo" src="{{ logo }}" alt="">{% endif %}
+  {% if company %}<div class="shop">{{ company.name }}</div>{% endif %}
+  {% if receipt.header %}<div class="small">{{ receipt.header|nl2br }}</div>{% elseif company %}
+    <div class="small">
+      {% if company.address %}{{ company.address }}<br>{% endif %}
+      {% if company.city or companyCountry %}{{ [company.city, companyCountry]|filter(v => v)|join(', ') }}<br>{% endif %}
+      {% if company.phone %}{{ ('contact.phone')|trans({}, 'documents', locale) }} {{ company.phone }}<br>{% endif %}
+    </div>
+  {% endif %}
+  {% if legal %}<div class="small">{{ legal|join(' · ') }}</div>{% endif %}
+</div>
+<div class="rule"></div>
+<div class="center">
+  <div class="title">{{ receipt.title }}</div>
+  {% if receipt.stamp %}<div class="stamp">{{ receipt.stamp }}</div>{% endif %}
+  {% if receipt.headline %}<div class="headline">{{ receipt.headline }}</div>{% endif %}
+  {% if receipt.qr %}<img class="qr" src="{{ receipt.qr }}" alt="">{% if receipt.qrCaption %}<div class="qr-caption">{{ receipt.qrCaption }}</div>{% endif %}{% endif %}
+  <div>{{ receipt.numberLabel ?? ('ticket.number')|trans({}, 'documents', locale) }} {{ receipt.number }}</div>
+  <div class="small">{{ printedDate }}</div>
+</div>
+{% if receipt.meta %}
+<table class="small">
+  {% for m in receipt.meta %}<tr><td>{{ m.label }}</td><td class="num">{{ m.value }}</td></tr>{% endfor %}
+</table>
+{% endif %}
+{% if receipt.lines %}
+<div class="rule"></div>
+<table>
+  {% for line in receipt.lines %}
+  <tr>
+    {% if line.quantity is not null %}<td class="qty">{{ line.quantity|number_format(line.quantity == line.quantity|round ? 0 : (line.quantity * 100 == (line.quantity * 100)|round ? 2 : 3), decimalPoint, thousandsSep) }}×</td>{% endif %}
+    <td{% if line.quantity is null %} colspan="2"{% endif %}>{{ line.label }}
+      {% if line.unitPrice is not null and line.quantity is not null and line.quantity != 1 %}<br><span class="unit">{{ fmt.money(line.unitPrice, decimals, decimalPoint, thousandsSep) }}</span>{% endif %}
+      {% if line.note %}<br><span class="note">{{ line.note }}</span>{% endif %}
+    </td>
+    <td class="num">{{ fmt.money(line.total, decimals, decimalPoint, thousandsSep) }}</td>
+  </tr>
+  {% endfor %}
+</table>
+{% endif %}
+{% for section in receipt.sections %}
+<div class="rule"></div>
+<div class="section-title">{{ section.title }}</div>
+<table>
+  {% for row in section.rows %}<tr><td>{{ row.label }}</td><td class="num">{{ row.value }}</td></tr>{% endfor %}
+</table>
+{% endfor %}
+{% if receipt.totals %}
+<div class="rule-strong"></div>
+<table>
+  {% for total in receipt.totals %}
+  <tr{% if total.strong %} class="strong"{% endif %}><td>{{ total.label }}</td><td class="num">{{ fmt.money(total.amount, decimals, decimalPoint, thousandsSep) }} {{ receipt.currency }}</td></tr>
+  {% endfor %}
+</table>
+{% endif %}
+{% if receipt.payments %}
+<div class="rule"></div>
+<table>
+  {% for payment in receipt.payments %}<tr><td>{{ payment.label }}</td><td class="num">{{ fmt.money(payment.amount, decimals, decimalPoint, thousandsSep) }}</td></tr>{% endfor %}
+</table>
+{% endif %}
+{% if receipt.change is not null and receipt.change > 0 %}
+<table><tr class="change"><td>{{ ('ticket.change')|trans({}, 'documents', locale) }}</td><td class="num">{{ fmt.money(receipt.change, decimals, decimalPoint, thousandsSep) }} {{ receipt.currency }}</td></tr></table>
+{% endif %}
+<div class="rule"></div>
+<div class="center small">
+  {% if receipt.footer %}{{ receipt.footer|nl2br }}<br>{% endif %}
+  {{ ('ticket.thanks')|trans({}, 'documents', locale) }}
+</div>
+</div>
+{% endfor %}
+</body>
+</html>

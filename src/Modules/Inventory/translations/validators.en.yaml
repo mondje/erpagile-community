@@ -1,0 +1,6 @@
+inventory:
+  count:
+    locked: 'A validated or cancelled stock count can no longer be changed.'
+    duplicate: 'This item is already in the stock count.'
+    lot_tracked: 'This medicine is tracked by lots: adjust its stock from the Pharmacy (lot receipt or removal).'
+    nothing_counted: 'Enter at least one counted quantity before validating.'

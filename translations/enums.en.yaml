@@ -1,0 +1,483 @@
+# Business enumeration labels, served inside view descriptors.
+#
+# The frontend engine only displays what the server describes: without these
+# labels it fell back to humanising the raw value ('prospecting' →
+# 'Prospecting'). The key is the enum name in snake_case, then the value.
+campaign_status:
+    draft: Draft
+    active: Active
+    paused: Paused
+    completed: Completed
+
+customer_type:
+    company: Company
+    individual: Individual
+
+gender_type:
+    female: Female
+    male: Male
+
+interaction_type:
+    call: Call
+    email: Email
+    meeting: Meeting
+    note: Note
+    task: Task
+
+lead_status:
+    new: New
+    contacted: Contacted
+    qualified: Qualified
+    unqualified: Unqualified
+    converted: Converted
+
+opportunity_stage:
+    prospecting: Prospecting
+    qualification: Qualification
+    proposal: Proposal
+    negotiation: Negotiation
+    won: Won
+    lost: Lost
+
+opportunity_status:
+    open: Open
+    won: Won
+    lost: Lost
+
+quote_status:
+    draft: Draft
+    sent: Sent
+    accepted: Accepted
+    rejected: Rejected
+    expired: Expired
+
+sales_order_status:
+    draft: Draft
+    confirmed: Confirmed
+    processing: Processing
+    shipped: Shipped
+    delivered: Delivered
+    cancelled: Cancelled
+
+user_type:
+    admin: Administrator
+    user: User
+    guest: Guest
+
+hr_contract_type:
+    permanent: Permanent
+    fixed_term: Fixed-term
+    internship: Internship
+    apprenticeship: Apprenticeship
+    freelance: Contractor
+
+hr_employee_status:
+    active: Active
+    on_leave: On leave
+    suspended: Suspended
+    terminated: Left
+
+hr_leave_status:
+    draft: Draft
+    submitted: To approve
+    approved: Approved
+    refused: Refused
+    cancelled: Cancelled
+
+hr_job_status:
+    open: Open
+    on_hold: On hold
+    closed: Filled / closed
+
+hr_applicant_stage:
+    new: New
+    screening: Screening
+    interview: Interview
+    offer: Offer
+    hired: Hired
+    refused: Refused
+
+hr_expense_status:
+    draft: Draft
+    submitted: To approve
+    approved: Approved
+    refused: Refused
+    paid: Reimbursed
+
+hr_expense_category:
+    travel: Travel
+    meals: Meals
+    accommodation: Accommodation
+    transport: Transport
+    supplies: Supplies
+    training: Training
+    other: Other
+inventory_move_type:
+  receipt: 'Receipt'
+  delivery: 'Delivery'
+  internal: 'Internal transfer'
+  adjustment: 'Adjustment'
+inventory_move_status:
+  draft: 'Draft'
+  done: 'Done'
+  cancelled: 'Cancelled'
+purchase_order_status:
+  draft: 'Draft'
+  sent: 'Sent'
+  confirmed: 'Confirmed'
+  received: 'Received'
+  cancelled: 'Cancelled'
+accounting_account_type:
+  asset: 'Asset'
+  liability: 'Liability'
+  equity: 'Equity'
+  income: 'Income'
+  expense: 'Expense'
+accounting_journal_type:
+  sale: 'Sales'
+  purchase: 'Purchases'
+  bank: 'Bank'
+  cash: 'Cash'
+  general: 'Miscellaneous'
+accounting_invoice_type:
+  customer_invoice: 'Customer invoice'
+  supplier_bill: 'Vendor bill'
+  customer_refund: 'Customer credit note'
+  supplier_refund: 'Vendor credit note'
+accounting_invoice_status:
+  draft: 'Draft'
+  posted: 'Posted'
+  paid: 'Paid'
+  cancelled: 'Cancelled'
+chatter_activity_kind:
+  todo: To do
+  call: Call
+  meeting: Meeting
+  email: Email
+  deadline: Deadline
+audit_action:
+  create: Created
+  update: Updated
+  delete: Deleted
+  login: Sign-in
+  login_failed: Failed sign-in
+  backup: Backup
+  restore: Restore
+  maintenance: Maintenance
+  import: Data import
+accounting_fiscal_year_status:
+  open: Open
+  closed: Closed
+accounting_bank_statement_status:
+  open: Open
+  closed: Closed
+accounting_recurring_frequency:
+  monthly: Monthly
+  quarterly: Quarterly
+  semiannual: Half-yearly
+  yearly: Yearly
+accounting_recurring_status:
+  draft: Draft
+  active: Active
+  paused: Paused
+  ended: Ended
+accounting_bank_line_status:
+  unmatched: To match
+  matched: Matched
+  ignored: Set aside
+accounting_entry_status:
+  draft: 'Draft'
+  posted: 'Posted'
+accounting_payment_method:
+  cash: 'Cash'
+  bank_transfer: 'Bank transfer'
+  check: 'Check'
+  mobile_money: 'Mobile Money'
+  card: 'Card'
+accounting_tax_scope:
+  sale: 'Sales'
+  purchase: 'Purchases'
+  both: 'Sales and purchases'
+project_status:
+  planned: 'Planned'
+  active: 'Active'
+  on_hold: 'On hold'
+  completed: 'Completed'
+  cancelled: 'Cancelled'
+project_task_stage:
+  todo: 'To do'
+  in_progress: 'In progress'
+  review: 'Review'
+  done: 'Done'
+project_task_priority:
+  low: 'Low'
+  normal: 'Normal'
+  high: 'High'
+  urgent: 'Urgent'
+payroll_marital_status:
+  single: 'Single'
+  married: 'Married'
+  divorced: 'Divorced'
+  widowed: 'Widowed'
+payroll_pay_method:
+  bank_transfer: 'Bank transfer'
+  mobile_money: 'Mobile money'
+  cash: 'Cash'
+  cheque: 'Cheque'
+payroll_exit_reason:
+  dismissal: 'Dismissal'
+  resignation: 'Resignation'
+  end_of_contract: 'End of fixed-term contract'
+  retirement: 'Retirement'
+  gross_misconduct: 'Dismissal for gross misconduct'
+  other: 'Other reason'
+payroll_run_status:
+  draft: 'Draft'
+  validated: 'Validated'
+  paid: 'Paid'
+  cancelled: 'Cancelled'
+payroll_line_kind:
+  earning: 'Earning'
+  deduction: 'Deduction'
+  employer: 'Employer charge'
+  info: 'Intermediate value'
+payroll_rule_method:
+  input: 'Entered on payslip'
+  fixed: 'Amount'
+  rate: 'Base × rate'
+  scale: 'Progressive scale'
+  formula: 'Formula'
+payroll_rule_category:
+  tax: 'Tax'
+  social: 'Social contribution'
+  other: 'Other'
+hotel_reservation_status:
+  tentative: 'Tentative'
+  confirmed: 'Confirmed'
+  checked_in: 'In house'
+  checked_out: 'Checked out'
+  cancelled: 'Cancelled'
+  no_show: 'No-show'
+hotel_booking_source:
+  direct: 'Direct'
+  phone: 'Phone'
+  email: 'Email'
+  website: 'Hotel website'
+  online_agency: 'Online travel agency'
+  travel_agency: 'Travel agency'
+  corporate: 'Corporate'
+  walk_in: 'Walk-in'
+hotel_housekeeping_status:
+  clean: 'Clean'
+  dirty: 'Dirty'
+  in_progress: 'Cleaning'
+  inspected: 'Inspected'
+  out_of_order: 'Out of order'
+hotel_charge_category:
+  restaurant: 'Restaurant'
+  bar: 'Bar'
+  minibar: 'Minibar'
+  laundry: 'Laundry'
+  telephone: 'Telephone'
+  transport: 'Transfer'
+  spa: 'Spa and wellness'
+  extra_bed: 'Extra bed'
+  meeting_room: 'Meeting room'
+  leisure: 'Leisure'
+  other: 'Other'
+hotel_payment_method:
+  cash: 'Cash'
+  card: 'Card'
+  mobile_money: 'Mobile money'
+  bank_transfer: 'Bank transfer'
+  cheque: 'Cheque'
+  company_account: 'Company account'
+hotel_task_type:
+  departure_cleaning: 'Departure cleaning'
+  stayover_cleaning: 'Stayover cleaning'
+  inspection: 'Inspection'
+  maintenance: 'Maintenance'
+  turndown: 'Turndown service'
+hotel_task_status:
+  todo: 'To do'
+  in_progress: 'In progress'
+  done: 'Done'
+hotel_task_priority:
+  low: 'Low'
+  normal: 'Normal'
+  high: 'High'
+  urgent: 'Urgent'
+pos_session_status:
+  open: 'Open'
+  closed: 'Closed'
+  posted: 'Posted'
+pos_payment_method:
+  cash: 'Cash'
+  card: 'Bank card'
+  mobile_money: 'Mobile money'
+  cheque: 'Cheque'
+  voucher: 'Voucher'
+  bank_transfer: 'Bank transfer'
+pos_payment_kind:
+  sale: 'Sale'
+  refund: 'Refund'
+pos_movement_type:
+  deposit: 'Cash in'
+  withdrawal: 'Cash out'
+  expense: 'Expense'
+pos_payment_source:
+  pos: 'Counter'
+  restaurant: 'Restaurant'
+  hotel: 'Hotel'
+  ticketing: 'Ticketing'
+  retail: 'Point of sale'
+restaurant_order_type:
+  dine_in: 'Dine in'
+  takeaway: 'Takeaway'
+  delivery: 'Delivery'
+  room_service: 'Room service'
+restaurant_order_status:
+  open: 'Open'
+  billed: 'Bill presented'
+  paid: 'Paid'
+  charged: 'Charged to room'
+  cancelled: 'Cancelled'
+restaurant_line_status:
+  pending: 'To send'
+  sent: 'To prepare'
+  preparing: 'Preparing'
+  ready: 'Ready'
+  served: 'Served'
+  cancelled: 'Cancelled'
+restaurant_station:
+  kitchen: 'Kitchen'
+  bar: 'Bar'
+  pastry: 'Pastry'
+restaurant_table_shape:
+  square: 'Square'
+  round: 'Round'
+  rectangle: 'Rectangular'
+restaurant_booking_status:
+  requested: 'Requested'
+  confirmed: 'Confirmed'
+  seated: 'Seated'
+  completed: 'Completed'
+  cancelled: 'Cancelled'
+  no_show: 'No-show'
+restaurant_table_status:
+  free: 'Free'
+  occupied: 'Occupied'
+  billed: 'Bill presented'
+product_unit:
+  unit: 'Piece'
+  kg: 'Kilogram'
+  g: 'Gram'
+  l: 'Litre'
+  m: 'Metre'
+  m2: 'Square metre'
+  box: 'Box'
+  pack: 'Pack'
+retail_sale_status:
+  open: 'Open'
+  held: 'On hold'
+  paid: 'Paid'
+  cancelled: 'Cancelled'
+retail_scale_value:
+  weight: 'Weight'
+  price: 'Price'
+ticketing_attraction_category:
+  pool: 'Pool'
+  ride: 'Ride'
+  attraction: 'Attraction'
+  playground: 'Playground'
+  spa: 'Spa and wellness'
+  sport: 'Sport'
+  show: 'Show'
+  other: 'Other'
+ticketing_offer_kind:
+  single: 'Single entry'
+  day_pass: 'Day pass'
+  multi: 'Multi-entry pass'
+  credit: 'Credit card'
+  subscription: 'Subscription'
+ticketing_order_status:
+  open: 'Open'
+  paid: 'Paid'
+  charged: 'Charged to room'
+  cancelled: 'Cancelled'
+  refunded: 'Refunded'
+ticketing_ticket_status:
+  valid: 'Valid'
+  used: 'Used'
+  cancelled: 'Cancelled'
+ticketing_ticket_state:
+  valid: 'Valid'
+  upcoming: 'Upcoming'
+  used: 'Used'
+  expired: 'Expired'
+  cancelled: 'Cancelled'
+ticketing_scan_result:
+  accepted: 'Entry'
+  refused: 'Refused'
+ticketing_booking_status:
+  requested: 'Requested'
+  confirmed: 'Confirmed'
+  arrived: 'Arrived'
+  completed: 'Completed'
+  cancelled: 'Cancelled'
+ticketing_refusal:
+  unknown: 'Unknown ticket'
+  attraction_closed: 'Attraction closed'
+  cancelled: 'Ticket cancelled'
+  not_yet: 'Not valid yet'
+  expired: 'Expired'
+  wrong_attraction: 'Other attraction'
+  wrong_slot: 'Other slot'
+  already_used: 'Already used'
+  no_uses_left: 'No entries left'
+  insufficient_credit: 'Not enough credit'
+  passback: 'Passback'
+pharmacy_dosage_form:
+  tablet: 'Tablet'
+  capsule: 'Capsule'
+  syrup: 'Syrup'
+  suspension: 'Oral suspension'
+  solution: 'Oral solution'
+  injection: 'Injection'
+  infusion: 'Infusion'
+  cream: 'Cream'
+  ointment: 'Ointment'
+  gel: 'Gel'
+  drops: 'Drops'
+  eye_drops: 'Eye drops'
+  suppository: 'Suppository'
+  sachet: 'Sachet'
+  inhaler: 'Inhaler'
+  spray: 'Spray'
+  patch: 'Patch'
+  device: 'Medical device'
+  other: 'Other'
+pharmacy_schedule:
+  otc: 'Over the counter'
+  list_ii: 'List II'
+  list_i: 'List I'
+  narcotic: 'Narcotic'
+pharmacy_sale_status:
+  open: 'Open'
+  paid: 'Paid'
+  cancelled: 'Cancelled'
+pharmacy_prescription_status:
+  pending: 'To dispense'
+  partial: 'Partly dispensed'
+  dispensed: 'Dispensed'
+  cancelled: 'Cancelled'
+pharmacy_claim_status:
+  pending: 'To submit'
+  submitted: 'Submitted'
+  paid: 'Paid'
+  rejected: 'Rejected'
+pharmacy_lot_state:
+  ok: 'In stock'
+  near_expiry: 'Expiring soon'
+  expired: 'Expired'
+  depleted: 'Depleted'

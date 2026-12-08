@@ -1,0 +1,32 @@
+# see https://symfony.com/doc/current/reference/configuration/framework.html
+framework:
+    secret: '%env(APP_SECRET)%'
+    # Derrière un proxy HTTPS (nginx, Caddy, Traefik) : adresses du proxy, pour
+    # que l'adresse réelle du client serve à la limitation des connexions.
+    trusted_proxies: '%env(TRUSTED_PROXIES)%'
+    trusted_headers: ['x-forwarded-for', 'x-forwarded-proto', 'x-forwarded-port', 'x-forwarded-host']
+    default_locale: en
+    translator:
+        default_path: '%kernel.project_dir%/translations'
+        fallbacks: [en]
+    # Note that the session will be started ONLY if you read or write from it.
+    session: true
+
+    #esi: true
+    #fragments: true
+    
+    php_errors:
+        log: true
+
+    serializer:
+        default_context:
+            groups: ['details']
+            enable_max_depth: true
+            skip_null_values: true
+            preserve_empty_objects: true
+
+when@test:
+    framework:
+        test: true
+        session:
+            storage_factory_id: session.storage.factory.mock_file

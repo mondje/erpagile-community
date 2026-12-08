@@ -1,0 +1,7 @@
+main:
+    resource: '../src/Controller/'
+    type: attribute
+
+module:
+    resource: '../src/Modules/*/UI/Controller/'
+    type: attribute

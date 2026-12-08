@@ -1,0 +1,65 @@
+LICENCE FREEMIUM ERP AGILE — version 1.0
+Copyright (C) 2025-2026 N'guessan N'cho N'tamon Stéphane (Mondje), « l'Éditeur ».
+
+Cette licence couvre le module dans le dossier duquel elle se trouve
+(« le Module »). Le Module est fourni avec son code source. Il comprend des
+applications gratuites et des applications premium, désignées dans son
+manifeste (module.php) par 'premium' => true, ainsi que le code qui les sert
+(contrôleurs, services, entités, écrans et chemins d'API déclarés dans la clé
+'api' de ces applications).
+
+1. CE QUI VOUS EST PERMIS, GRATUITEMENT
+   a) Installer et utiliser le Module, sans limite de durée ni de nombre
+      d'utilisateurs, dans une installation d'ERP Agile, pour vous-même ou
+      pour vos clients.
+   b) Lire le code et le modifier pour les besoins d'une installation.
+   c) Écrire et distribuer, sous la licence de votre choix, vos propres
+      modules qui utilisent le Module ou en dépendent.
+   d) Utiliser les applications premium pendant l'essai gratuit prévu par
+      le logiciel, puis avec une licence ERP Agile valide (abonnement ou
+      acquisition) pour cette installation.
+
+2. CE QUI VOUS EST INTERDIT
+   a) Utiliser une application premium au-delà de l'essai sans licence
+      valide pour l'installation concernée.
+   b) Retirer, désactiver ou contourner le contrôle de licence, ou aider
+      quiconque à le faire.
+   c) Distribuer le Module, modifié ou non, en dehors d'une installation
+      d'ERP Agile (le revendre, le publier comme produit séparé ou le
+      proposer sur une autre place de marché), ou l'intégrer à un logiciel
+      concurrent d'ERP Agile.
+   d) Retirer les mentions de copyright, de licence ou d'attribution.
+
+3. INTÉGRATEURS ET PARTENAIRES
+   Vous pouvez installer, paramétrer et adapter le Module chez vos clients.
+   L'usage des applications premium reste soumis à une licence au nom de
+   chaque installation.
+
+4. CONTRIBUTIONS
+   Les modifications que vous proposez à l'Éditeur sont régies par l'accord
+   de contribution (CONTRIBUTING.md).
+
+5. GARANTIE ET RESPONSABILITÉ
+   Le Module est fourni « en l'état », sans garantie d'aucune sorte. Sauf
+   faute lourde ou dolosive, l'Éditeur n'est pas responsable des dommages
+   indirects (perte de données, de chiffre d'affaires ou d'exploitation).
+   Sa responsabilité est en tout état de cause limitée aux sommes payées
+   pour la licence de l'installation au cours des douze derniers mois.
+
+6. FIN DE LA LICENCE
+   Toute violation met fin de plein droit aux droits accordés par cette
+   licence, sans préjudice des actions de l'Éditeur.
+
+7. DROIT APPLICABLE
+   Cette licence est régie par le droit ivoirien. Tout litige relève des
+   juridictions compétentes d'Abidjan (Côte d'Ivoire).
+
+------------------------------------------------------------------------
+ENGLISH SUMMARY (for information; the French text prevails)
+Free to install, use, read, modify for an installation and extend with your
+own modules, for yourself or your clients. Premium applications (marked
+'premium' => true in module.php) require a valid ERP Agile licence for the
+installation after the free trial. Do not remove or circumvent the licence
+check, do not distribute the module outside an ERP Agile installation or in
+a competing product, keep all notices. Provided "as is". Ivorian law,
+courts of Abidjan.

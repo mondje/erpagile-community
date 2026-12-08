@@ -1,0 +1,54 @@
+job:
+  notifications:
+    purge:
+      label: "Notifications clean-up"
+      help: "Deletes notifications older than the chosen period."
+      option:
+        days: "Keep for (days)"
+  license:
+    sync:
+      label: "Licence retrieval"
+      help: "Fetches the licence from the Marketplace: a renewal paid online applies by itself."
+  backup:
+    daily:
+      label: "Daily backup"
+      help: "Full backup of the database and files. Regularly copy the backups off the server."
+      option:
+        keep: "Backups kept"
+  audit:
+    purge:
+      label: "Audit log purge"
+      help: "Deletes audit log entries older than the chosen retention period."
+      option:
+        days: "Retention (days)"
+  demo:
+    reset:
+      label: "Demo reset"
+      help: "Public demo instance only (DEMO_MODE): restores the base installation and reloads the demo company, dated today. Everything visitors entered disappears."
+  unknown: "Unknown task."
+run:
+  error: "Error during execution."
+  locked: "Another run is in progress: try again in a moment."
+  module_missing: "Module “%module%” not installed: task skipped."
+  read_only: "Module “%module%” is read-only (licence): task skipped."
+license:
+  not_configured: "Marketplace not configured: nothing to fetch."
+  updated: "Licence updated (%modules%)."
+  unchanged: "Licence already up to date."
+  none: "No licence published for this installation."
+backup:
+  created: "Backup %file% created; %removed% old one(s) removed."
+audit:
+  purged: "%count% entry(ies) older than %days% days deleted."
+  nothing: "No entry older than %days% days."
+rule:
+  invalid: "Unreadable frequency."
+option:
+  unknown: "Unknown setting for this task."
+  range: "Value outside the allowed range."
+notifications:
+  purged: "%count% notification(s) older than %days% days deleted."
+  nothing: "No notification older than %days% days."
+demo:
+  started: "Reset started: the demo will be back in a few minutes."
+  disabled: "Not a demo instance: nothing to do."

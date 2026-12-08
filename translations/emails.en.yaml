@@ -1,0 +1,34 @@
+signature: 'Automatic message sent by ERP Agile. Please do not reply.'
+password_reset:
+  subject: 'Reset your password'
+  greeting: 'Hello %name%,'
+  intro: 'A password reset was requested for your ERP Agile account. Click the button below to choose a new password.'
+  button: 'Choose a new password'
+  expiry: 'This link is valid for %minutes% minutes and can be used only once.'
+  ignore: 'If you did not request this, ignore this message: your current password stays valid.'
+invoice:
+  subject: '%title% %number% — %company%'
+  greeting: 'Hello,'
+  intro: 'Please find attached our %title% no. %number%.'
+  amount: 'Amount incl. tax'
+  due: 'Due date'
+  bank: 'Payment by bank transfer:'
+  closing: 'Please do not hesitate to contact us with any questions.'
+  footer: 'Sent from ERP Agile. You can reply directly to this message.'
+  reminder:
+    subject: 'Reminder: %subject%'
+    intro: 'Unless we are mistaken, our %title% no. %number%, due on %due%, has not been paid yet. We would be grateful if you could settle it.'
+    balance: 'Balance due'
+    already_paid: 'If you have already sent your payment, please disregard this message.'
+portal:
+  greeting: 'Hello %name%,'
+  button: 'Open my customer space'
+  ignore: 'If you were not expecting this message, ignore it: nobody can sign in without this link.'
+  invite:
+    subject: '%company% has opened your customer space'
+    intro: '%company% gives you access to the customer space of %customer%: your quotes, orders, invoices and support requests, online, at any time. No password to remember: click the button below.'
+    expiry: 'This link is valid for %days% days and works only once. After that, request a new link from the sign-in page with your email address.'
+  login:
+    subject: 'Your sign-in link — %company%'
+    intro: 'Here is your link to sign in to your %company% customer space.'
+    expiry: 'This link is valid for %minutes% minutes and works only once.'

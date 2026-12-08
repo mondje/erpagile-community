@@ -1,0 +1,28 @@
+documents:
+  folder:
+    not_found: Folder not found.
+    name_required: Give the folder a name.
+    duplicate: A folder already has this name here.
+    loop: A folder cannot be put inside itself or one of its subfolders.
+    not_empty: This folder contains documents or subfolders; empty it first.
+    not_yours: Only the folder's owner (or a folder manager) can change it.
+  document:
+    not_found: Document not found.
+  name:
+    required: Give the document a name.
+  text:
+    too_long: This text is too long.
+  file:
+    missing: Choose at least one file.
+    invalid: This file could not be received.
+    too_large: File too large (50 MB at most).
+    too_many: "%max% files at most at a time."
+  record:
+    not_found: Record not found or not accessible.
+  version:
+    unknown: Unknown version.
+    missing: This version's file cannot be found on the server.
+    restored: "Version %number% restored"
+  share:
+    expiry: "Choose an expiry date between today and %days% days from now."
+    unavailable: This share link is no longer valid.

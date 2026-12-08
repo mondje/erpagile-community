@@ -1,0 +1,21 @@
+section:
+  quotes: 'Quotes'
+  orders: 'Orders'
+pending:
+  quotes: '{0} No quote waiting|{1} 1 quote to accept|]1,Inf[ %count% quotes to accept'
+  orders: ''
+field:
+  valid_until: 'Valid until'
+  delivery: 'Expected delivery'
+  due: 'Due date'
+  next_invoice: 'Next invoice'
+  frequency: 'Frequency'
+  end: 'Contract end'
+status:
+  overdue: 'Overdue'
+action:
+  accept_quote: 'Accept the quote'
+  accept_quote_confirm: 'Accept this quote? The company will be notified and can start the order.'
+  reject_quote: 'Decline'
+  reject_quote_confirm: 'Decline this quote?'
+  rate_ticket: 'Rate the service'

@@ -1,0 +1,24 @@
+pos:
+  register:
+    inactive: 'Cette caisse n''est plus en service.'
+    paper_width: 'Le rouleau mesure 58 ou 80 mm.'
+  session:
+    already_open: 'Cette caisse a déjà une session ouverte : fermez-la avant d''en ouvrir une autre.'
+    negative_float: 'Le fond de caisse ne peut pas être négatif.'
+    negative_count: 'Le montant compté ne peut pas être négatif.'
+    not_open: 'Cette session de caisse est fermée.'
+    not_closed: 'Seule une session fermée peut être rouverte ou comptabilisée.'
+    none_open: 'Aucune session de caisse ouverte : ouvrez la caisse avant d''encaisser.'
+    already_posted: 'Cette session est déjà comptabilisée.'
+    no_accounting: 'Le module Comptabilité n''est pas installé.'
+    no_cash_journal: 'Aucun journal de caisse actif en comptabilité.'
+  payment:
+    amount_positive: 'Le montant doit être supérieur à zéro.'
+    tendered_too_low: 'Le montant remis ne couvre pas le montant à payer.'
+    refund_of_refund: 'Un remboursement ne se rembourse pas.'
+    refund_exceeds: 'Le montant dépasse ce qui reste à rembourser sur ce ticket.'
+    locked: 'Un encaissement enregistré ne se modifie pas : remboursez-le puis encaissez de nouveau.'
+    use_refund: 'Un encaissement ne se supprime pas : remboursez-le.'
+    tax_exceeds: 'La TVA ne peut pas dépasser le montant.'
+  entry:
+    label: 'Ventes %register% · session %number%'

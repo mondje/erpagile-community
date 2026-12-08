@@ -1,0 +1,67 @@
+LICENCE COMMERCIALE ERP AGILE — version 1.0
+Copyright (C) 2025-2026 N'guessan N'cho N'tamon Stéphane (Mondje), « l'Éditeur ».
+
+Cette licence couvre le module dans le dossier duquel elle se trouve
+(« le Module »). Le Module n'est pas un logiciel libre. Il est distribué
+uniquement par le Marketplace ERP Agile.
+
+1. DROIT D'UTILISATION
+   L'Éditeur vous accorde un droit d'utilisation non exclusif et non
+   transférable du Module, pour une seule installation d'ERP Agile,
+   identifiée par son identifiant d'installation :
+   a) pendant l'essai gratuit prévu par le logiciel ;
+   b) pendant la durée de l'abonnement payé, délai de grâce compris ;
+   c) ou sans limite de durée en cas d'acquisition du logiciel ; les mises
+      à jour publiées après la fin de la maintenance souscrite ne sont alors
+      plus comprises.
+   La licence est matérialisée par une clé signée par l'Éditeur.
+
+2. CE QUI VOUS EST PERMIS
+   a) Installer le Module dans l'installation licenciée et en faire les
+      copies de sauvegarde nécessaires.
+   b) Adapter sa configuration et l'étendre par vos propres modules.
+   c) Si vous êtes partenaire ou intégrateur : installer et paramétrer le
+      Module chez un client qui détient sa propre licence.
+
+3. CE QUI VOUS EST INTERDIT
+   a) Utiliser le Module dans une autre installation, ou au-delà de la
+      durée de la licence.
+   b) Copier, distribuer, louer, vendre ou publier le Module, modifié ou
+      non, ou en extraire des parties pour un autre logiciel.
+   c) Retirer, désactiver ou contourner le contrôle de licence.
+   d) Retirer les mentions de copyright, de licence ou d'attribution.
+
+4. PROPRIÉTÉ
+   Le Module reste la propriété de l'Éditeur. Seul un droit d'utilisation
+   vous est consenti.
+
+5. GARANTIE ET RESPONSABILITÉ
+   L'Éditeur s'engage à corriger les défauts reproductibles signalés
+   pendant la durée de l'abonnement ou de la maintenance. Pour le reste, le
+   Module est fourni « en l'état ». Sauf faute lourde ou dolosive, l'Éditeur
+   n'est pas responsable des dommages indirects (perte de données, de
+   chiffre d'affaires ou d'exploitation) ; sa responsabilité est limitée aux
+   sommes payées pour la licence de l'installation au cours des douze
+   derniers mois.
+
+6. FIN DE LA LICENCE
+   À l'échéance non renouvelée, le Module passe en lecture seule : vos
+   données restent consultables et exportables. Toute violation met fin de
+   plein droit à la licence.
+
+7. DROIT APPLICABLE
+   Cette licence est régie par le droit ivoirien. Tout litige relève des
+   juridictions compétentes d'Abidjan (Côte d'Ivoire).
+
+------------------------------------------------------------------------
+ENGLISH SUMMARY (for information; the French text prevails)
+Proprietary module, distributed only through the ERP Agile Marketplace.
+Non-exclusive, non-transferable right of use for one ERP Agile installation,
+during the free trial, the paid subscription (grace period included), or
+without time limit after purchase of the software (updates released after
+the end of maintenance are not included). You may install it, back it up,
+configure and extend it; partners may set it up for clients who hold their
+own licence. No copying, redistribution, resale, extraction or circumvention
+of the licence check. After expiry the module becomes read-only and your
+data stays available. Provided "as is" beyond the correction of reported
+defects. Ivorian law, courts of Abidjan.

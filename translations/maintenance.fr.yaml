@@ -1,0 +1,48 @@
+# Écran Administration › Maintenance (opérations d'entretien en boutons).
+maintenance:
+  action:
+    update_server: 'Mettre à jour ERP Agile'
+    update_source: 'Mettre à jour depuis le dépôt'
+    migrate: 'Appliquer les migrations'
+    sync_modules: 'Synchroniser les modules'
+    module_migrate: 'Migrer un module'
+    reseed_ui: 'Rejouer les écrans et menus'
+    cache_clear: 'Vider le cache'
+    backup: 'Sauvegarder maintenant'
+    license_sync: 'Récupérer les licences'
+    demo_load: 'Charger la société de démonstration'
+  step:
+    upgrade: 'Mise à niveau de la base et des modules (migrations, modules mis à jour, écrans)'
+    migrate_core: 'Migrations du socle'
+    sync_modules: 'Synchronisation des modules (disque → base)'
+    migrate_modules: 'Migrations de tous les modules installés'
+    migrate_module: 'Migrations du module %module%'
+    reseed_module: 'Écrans et menus du module %module%'
+    cache_clear: 'Reconstruction du cache'
+    backup: 'Sauvegarde de la base et des fichiers'
+    license_sync: 'Licences depuis le Marketplace'
+    demo_load: 'Chargement de la démonstration'
+    git_pull: 'Récupération du code (git pull --rebase)'
+    composer: 'Dépendances PHP (composer install)'
+  hint:
+    git_pull: "Si l'accès au dépôt est refusé (dépôt privé, aucun identifiant dans le conteneur) ou si des modifications locales bloquent, lancez la mise à jour sur l'ordinateur qui contient le code : bin/erp update."
+    composer: "Vérifiez la connexion à Internet du serveur, puis relancez. Sur l'ordinateur qui contient le code : bin/erp update."
+  log:
+    done: 'Terminé'
+    failed: 'Échec'
+  reason:
+    source_install: 'Installation depuis le dépôt : utilisez « Mettre à jour depuis le dépôt ».'
+    image_install: 'Installation par images Docker : utilisez « Mettre à jour ERP Agile ».'
+    no_updater: 'Le conteneur de mise à jour n''est pas actif sur ce serveur : mettez à jour depuis l''application « ERP Agile Serveur », ou sur le serveur avec « sh erpagile.sh update ».'
+    no_git: 'Ce dossier n''est pas un dépôt git (ou git est absent du serveur).'
+    code_readonly: "Le serveur n'a pas le droit de modifier le dossier du code (il appartient au compte de l'ordinateur, c'est normal en développement). Mettez à jour sur l'ordinateur qui contient le code, avec la commande bin/erp update : elle récupère le code, installe les dépendances et met la base à niveau."
+    no_composer: 'Composer est absent du serveur.'
+  unknown_action: 'Opération inconnue.'
+  unknown_module: 'Ce module n''est pas installé.'
+  unknown_country: 'Aucune démonstration pour ce pays.'
+  company_name_too_long: 'Le nom de la société ne doit pas dépasser 100 caractères.'
+  busy: 'Une opération est déjà en cours : attendez sa fin.'
+  backup_downloaded: 'Sauvegarde téléchargée'
+  updater:
+    busy: 'Une mise à jour est déjà en cours.'
+    bad_version: 'Version demandée invalide.'

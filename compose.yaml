@@ -1,0 +1,90 @@
+services:
+
+  php:
+    # Une seule image pour php, worker et scheduler : déjà construite, elle sert
+    # aux trois sans rien télécharger (« docker compose build » après un changement du Dockerfile).
+    image: erpagile-backend-php
+    build:
+      context: .
+      dockerfile: docker/php/Dockerfile
+    volumes:
+      - .:/var/www/app
+    working_dir: /var/www/app
+    depends_on:
+      - database
+      - redis
+    networks:
+      - erp
+    environment:
+      DATABASE_URL: postgresql://erp:secret@database:5432/erpagile?serverVersion=16&charset=utf8
+
+  nginx:
+    image: nginx:alpine
+    ports:
+      - "8080:80"
+    volumes:
+      - .:/var/www/app
+      - ./docker/nginx/default.conf:/etc/nginx/conf.d/default.conf
+    depends_on:
+      - php
+    networks:
+      - erp
+
+  database:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: erpagile
+      POSTGRES_USER: erp
+      POSTGRES_PASSWORD: secret
+    volumes:
+      - database_data:/var/lib/postgresql/data
+    ports:
+      - "5433:5432"
+    networks:
+      - erp
+
+  redis:
+    image: redis:7-alpine
+    networks:
+      - erp
+
+  worker:
+    image: erpagile-backend-php
+    build:
+      context: .
+      dockerfile: docker/php/Dockerfile
+    command: php bin/console messenger:consume async -vv
+    volumes:
+      - .:/var/www/app
+    depends_on:
+      - redis
+      - database
+    networks:
+      - erp
+    environment:
+      DATABASE_URL: postgresql://erp:secret@database:5432/erpagile?serverVersion=16&charset=utf8
+
+  scheduler:
+    image: erpagile-backend-php
+    build:
+      context: .
+      dockerfile: docker/php/Dockerfile
+    command: php bin/console erpagile:scheduler:work -v
+    volumes:
+      - .:/var/www/app
+    depends_on:
+      - redis
+      - database
+    networks:
+      - erp
+    environment:
+      DATABASE_URL: postgresql://erp:secret@database:5432/erpagile?serverVersion=16&charset=utf8
+
+volumes:
+  # Nom fixe : reprend la base de l'ancien projet « erp_project » si elle existe,
+  # sinon le volume est créé (pas de « external », qui échouerait sur une machine neuve).
+  database_data:
+    name: erp_project_database_data
+
+networks:
+  erp:

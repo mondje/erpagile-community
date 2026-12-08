@@ -1,0 +1,11 @@
+chatter:
+  mention: '%actor% vous a mentionné sur %record% : « %excerpt% »'
+  activity: '%actor% vous a confié une activité sur %record% : %excerpt%'
+scheduler:
+  failed: 'La tâche automatique « %job% » a échoué : %reason%'
+portal:
+  quote_accepted: '%customer% a accepté le devis %number% depuis son espace client.'
+  quote_rejected: '%customer% a refusé le devis %number% depuis son espace client.'
+  ticket_created: '%customer% a ouvert la demande %number% depuis son espace client : « %subject% »'
+recurring:
+  incident: 'Contrat %number% (%name%) : %reason%'

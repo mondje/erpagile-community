@@ -1,0 +1,40 @@
+http_error:
+    bad_request: 'Les paramêtres fournis pour la requête ne sont pas valides.'
+    forbidden: 'Vous n''avez pas les droits d''accéder à cette ressource.'
+    not_found: 'La ressource demandée est introuvable à partir de l''identifiant "%id%" fournit.'
+    initial_user_already_exist: 'Un utilisateur initial existe déjà, vous ne pouvez pas en créer un nouveau.'
+    unexpected_error: 'Une erreur inattendue est survenue pendant le traitement de la requête.'
+    service_unavailable: 'La demande n''a pas pu être traitée en raison d''un problème système.'
+    request_cannot_be_processed: 'La requête ne peut être traitée en l’état actuel, verifiez que la ressource avec l''identifiant "%id%" n''est rattaché à aucune autres ressources.'
+    request_cannot_be_processed_with_status: 'La requête ne peut être traitée en l’état actuel, verifiez que la ressource avec l''identifiant "%id%" n''est rattaché à aucune autres ressources et que son statut est "%status%".'
+    request_cannot_be_processed_with_status_and_position: 'La requête ne peut être traitée en l’état actuel, verifiez que la ressource avec l''identifiant "%id%" n''est rattaché à aucune autres ressources et que son statut est "%status%" et sa position est "%position%".'
+    unauthorized: 'Vous n''êtes pas autorisé à accéder à cette ressource.'
+    default_company_process: 'L''entreprise par défaut doit être définie avant d''attribuer l''accès au module.'
+    access_denied_creation: 'Accès interdit: Vous ne disposez pas de droit de création pour le module présent.'
+    access_denied_company: 'Vous n''êtes pas autorisé à accéder à cette entreprise.'
+    company_required: 'Identifiant de la compagnie requis.'
+    company_not_found: 'Compagnie avec l''Id ''%id%'' non trouvée.'
+security:
+  too_many_attempts: 'Trop de tentatives de connexion. Réessayez dans %minutes% minutes.'
+  account_disabled: 'Ce compte est désactivé. Contactez votre administrateur.'
+  current_password: 'Le mot de passe actuel est incorrect.'
+password_reset:
+  invalid_token: 'Ce lien de réinitialisation est invalide ou a expiré. Demandez-en un nouveau.'
+access:
+  self: 'Vous ne pouvez pas modifier vos propres droits.'
+  invalid_level: 'Niveau d''accès inconnu : %level%.'
+  unknown_module: 'Module inconnu ou non installé : %code%.'
+  above_own: 'Vous ne pouvez pas accorder sur « %module% » un niveau supérieur au vôtre.'
+  grants_need_level: 'Accordez d''abord au moins la lecture sur « %module% ».'
+  unknown_permission: 'Permission inconnue : %permission%.'
+  permission_above_own: 'Vous ne pouvez pas accorder une permission que vous n''avez pas : %permission%.'
+  unknown_role: 'Rôle inconnu : %role%.'
+two_factor:
+  invalid: 'Code incorrect. Saisissez le code à 6 chiffres affiché par votre application, ou un code de secours.'
+  expired: 'La vérification a expiré : reconnectez-vous avec votre mot de passe.'
+  locked: 'Trop de codes incorrects : réessayez dans 15 minutes.'
+  already_enabled: 'La double authentification est déjà active sur ce compte.'
+  wrong_password: 'Mot de passe incorrect.'
+  required_for_admins: 'La double authentification est exigée pour les administrateurs : elle ne peut pas être désactivée.'
+demo:
+  forbidden: "Instance de démonstration : cette action est désactivée (comptes, serveur, envoi d'emails, dépôt de fichiers)."

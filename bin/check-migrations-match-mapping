@@ -1,0 +1,39 @@
+#!/usr/bin/env bash
+# Vérifie que les migrations reconstruisent exactement le schéma décrit par le mapping.
+#
+# C'est la garantie que le test SchemaSyncTest ne peut pas donner : sa base est
+# créée depuis le mapping, donc l'accord y est vrai par construction. Ici la base
+# est bâtie par les migrations du noyau puis par l'installation des modules —
+# le chemin qu'emprunte une instance réelle — et c'est ce résultat qu'on compare
+# au mapping.
+#
+# Une divergence signifie qu'une migration manque, ou qu'une entité a changé sans
+# que la migration correspondante soit écrite.
+#
+# Usage : bin/check-migrations-match-mapping   (dans le conteneur php)
+set -euo pipefail
+
+cd "$(dirname "$0")/.."
+
+echo "→ Base de test : recréation"
+php bin/console --env=test doctrine:database:drop --force --if-exists >/dev/null
+php bin/console --env=test doctrine:database:create >/dev/null
+
+echo "→ Migrations du noyau"
+php bin/console --env=test doctrine:migrations:migrate --no-interaction >/dev/null
+
+echo "→ Découverte et installation des modules"
+php bin/console --env=test erpagile:modules:sync >/dev/null
+# L'ordre respecte les dépendances déclarées : CRM exige HR.
+php bin/console --env=test erpagile:module:install hr >/dev/null
+php bin/console --env=test erpagile:module:install crm >/dev/null
+
+echo "→ Comparaison au mapping"
+if php bin/console --env=test doctrine:schema:validate >/dev/null 2>&1; then
+    echo "✓ Les migrations produisent le schéma du mapping."
+    exit 0
+fi
+
+echo "✗ Écart entre le schéma construit par les migrations et le mapping :"
+php bin/console --env=test doctrine:schema:update --dump-sql
+exit 1

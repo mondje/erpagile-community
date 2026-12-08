@@ -1,0 +1,48 @@
+discuss:
+  channel:
+    name_too_long: 'A channel name is at most 80 characters.'
+    name_taken: 'A channel already has this name.'
+    not_member: 'You are not part of this conversation.'
+  direct:
+    people_required: 'Choose at least one person.'
+    too_many: 'A direct conversation brings together at most %max% people: create a channel instead.'
+    cannot_leave: 'A direct conversation cannot be left: mute it instead.'
+    no_invite: 'Nobody can be added to a direct conversation: open one with the group you want.'
+  message:
+    empty: 'Write a message or attach a file.'
+    too_long: 'A message is at most %max% characters.'
+    parent_invalid: 'The message you are replying to is not in this conversation.'
+    not_yours: 'You can only edit or delete your own messages.'
+  reaction:
+    invalid: 'Choose an emoji.'
+    not_allowed: 'This message cannot receive reactions.'
+  file:
+    too_large: 'The file "%name%" exceeds %max% MB.'
+    too_many: 'Attach at most %max% files per message.'
+    empty: 'The file "%name%" is empty.'
+    invalid: 'The file "%name%" could not be received.'
+    missing: 'File not found.'
+  voice:
+    too_large: 'The voice note exceeds %max% MB.'
+    invalid: 'The voice note is not an audio recording.'
+  document:
+    unavailable: "This document is not available (deleted, private or too large: 25 MB at most)."
+  dnd:
+    invalid: "Choose a duration between one minute and seven days."
+  pin:
+    not_allowed: "This message cannot be pinned."
+  star:
+    not_allowed: "This message cannot be starred."
+  forward:
+    not_allowed: "This message cannot be forwarded."
+    target_required: "Choose the conversation to forward the message to."
+    record_not_found: "Record not found or not accessible."
+    record_header: "↪ Forwarded from Discuss — %origin%"
+  poll:
+    question_required: "Ask the poll's question."
+    question_too_long: "The question is 300 characters at most."
+    options_count: "Offer between %min% and %max% different choices."
+    closed: "This poll is closed."
+    option_invalid: "This choice does not exist."
+    single_choice: "Only one choice is allowed in this poll."
+    not_yours: "Only the poll's author or the conversation's owner can close it."

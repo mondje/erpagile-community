@@ -1,0 +1,26 @@
+{# Relance d'un loyer impayé, avis d'échéance joint. Styles en ligne : les clients de messagerie ignorent les feuilles de style. #}
+{% set t = 'emails' %}
+<!doctype html>
+<html lang="{{ locale }}">
+<body style="margin:0;padding:24px;background:#f4f6f5;font-family:Arial,Helvetica,sans-serif;color:#1f2933;">
+  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:560px;margin:0 auto;background:#ffffff;border-radius:10px;border:1px solid #e3e8e6;">
+    <tr><td style="padding:28px 32px 8px;font-size:18px;font-weight:bold;color:#0f766e;">{% if logo|default(null) %}<img src="{{ logo }}" alt="{{ company.name }}" style="display:block;max-height:56px;max-width:200px;border:0;">{% else %}{{ company.name }}{% endif %}</td></tr>
+    <tr><td style="padding:8px 32px;font-size:15px;line-height:1.6;">
+      <p>{{ ('estate.reminder.greeting')|trans({'%tenant%': tenant}, t, locale) }}</p>
+      <p>{{ ('estate.reminder.intro')|trans({'%period%': period, '%unit%': unit, '%due%': due}, t, locale) }}</p>
+      {% if message %}<p style="white-space:pre-line;">{{ message }}</p>{% endif %}
+      <table role="presentation" cellpadding="0" cellspacing="0" style="margin:18px 0;font-size:14px;">
+        <tr><td style="padding:4px 18px 4px 0;color:#52606d;">{{ ('estate.reminder.number')|trans({}, t, locale) }}</td><td style="font-weight:bold;">{{ number }}</td></tr>
+        <tr><td style="padding:4px 18px 4px 0;color:#52606d;">{{ ('estate.reminder.amount')|trans({}, t, locale) }}</td><td style="font-weight:bold;">{{ total }}</td></tr>
+        <tr><td style="padding:4px 18px 4px 0;color:#52606d;">{{ ('estate.reminder.balance')|trans({}, t, locale) }}</td><td style="font-weight:bold;color:#b42318;">{{ balance }}</td></tr>
+        {% if due %}<tr><td style="padding:4px 18px 4px 0;color:#52606d;">{{ ('estate.reminder.due')|trans({}, t, locale) }}</td><td style="font-weight:bold;">{{ due }}{% if daysLate > 0 %} <span style="color:#b42318;font-weight:normal;">({{ ('estate.reminder.days_late')|trans({'%count%': daysLate}, t, locale) }})</span>{% endif %}</td></tr>{% endif %}
+      </table>
+      {% if company.bankDetails %}<p style="font-size:13px;color:#52606d;white-space:pre-line;"><b>{{ ('invoice.bank')|trans({}, t, locale) }}</b><br>{{ company.bankDetails }}</p>{% endif %}
+      <p style="font-size:13px;color:#52606d;">{{ ('estate.reminder.already_paid')|trans({}, t, locale) }}</p>
+      <p>{{ ('invoice.closing')|trans({}, t, locale) }}</p>
+      <p>{{ company.name }}{% if company.phone %}<br><span style="font-size:13px;color:#52606d;">{{ company.phone }}</span>{% endif %}</p>
+    </td></tr>
+    <tr><td style="padding:16px 32px 28px;font-size:12px;color:#9aa5b1;">{{ ('invoice.footer')|trans({}, t, locale) }}</td></tr>
+  </table>
+</body>
+</html>

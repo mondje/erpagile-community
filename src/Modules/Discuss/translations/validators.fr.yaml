@@ -1,0 +1,48 @@
+discuss:
+  channel:
+    name_too_long: 'Le nom d''un canal ne dépasse pas 80 caractères.'
+    name_taken: 'Un canal porte déjà ce nom.'
+    not_member: 'Vous ne faites pas partie de cette conversation.'
+  direct:
+    people_required: 'Choisissez au moins une personne.'
+    too_many: 'Une conversation directe réunit au plus %max% personnes : créez plutôt un canal.'
+    cannot_leave: 'Une conversation directe ne se quitte pas : mettez-la en sourdine.'
+    no_invite: 'On n''ajoute personne à une conversation directe : ouvrez-en une avec le groupe voulu.'
+  message:
+    empty: 'Écrivez un message ou joignez un fichier.'
+    too_long: 'Un message ne dépasse pas %max% caractères.'
+    parent_invalid: 'Le message auquel vous répondez n''est pas dans cette conversation.'
+    not_yours: 'Vous ne pouvez modifier ou supprimer que vos propres messages.'
+  reaction:
+    invalid: 'Choisissez un émoji.'
+    not_allowed: 'On ne réagit pas à ce message.'
+  file:
+    too_large: 'Le fichier « %name% » dépasse %max% Mo.'
+    too_many: 'Joignez au plus %max% fichiers par message.'
+    empty: 'Le fichier « %name% » est vide.'
+    invalid: 'Le fichier « %name% » n''a pas pu être reçu.'
+    missing: 'Fichier introuvable.'
+  voice:
+    too_large: 'La note vocale dépasse %max% Mo.'
+    invalid: 'La note vocale n''est pas un enregistrement audio.'
+  document:
+    unavailable: "Ce document n'est pas accessible (supprimé, privé ou trop volumineux : 25 Mo au plus)."
+  dnd:
+    invalid: "Choisissez une durée entre une minute et sept jours."
+  pin:
+    not_allowed: "Ce message ne s'épingle pas."
+  star:
+    not_allowed: "Ce message ne se met pas en favori."
+  forward:
+    not_allowed: "Ce message ne se transfère pas."
+    target_required: "Choisissez la conversation où transférer le message."
+    record_not_found: "Fiche introuvable ou inaccessible."
+    record_header: "↪ Transféré de la Discussion — %origin%"
+  poll:
+    question_required: "Posez la question du sondage."
+    question_too_long: "La question ne dépasse pas 300 caractères."
+    options_count: "Proposez entre %min% et %max% choix différents."
+    closed: "Ce sondage est clos."
+    option_invalid: "Ce choix n'existe pas."
+    single_choice: "Un seul choix est permis dans ce sondage."
+    not_yours: "Seul l'auteur du sondage ou le responsable de la conversation peut le clore."

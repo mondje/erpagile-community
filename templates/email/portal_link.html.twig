@@ -1,0 +1,29 @@
+{# Lien de connexion au portail client (invitation ou demande). Styles en ligne : les clients de messagerie ignorent les feuilles de style. #}
+{% set t = 'emails' %}
+<!doctype html>
+<html lang="{{ locale }}">
+<body style="margin:0;padding:24px;background:#f4f6f5;font-family:Arial,Helvetica,sans-serif;color:#1f2933;">
+  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:560px;margin:0 auto;background:#ffffff;border-radius:10px;border:1px solid #e3e8e6;">
+    <tr><td style="padding:28px 32px 8px;font-size:18px;font-weight:bold;color:#0f766e;">{% if logo|default(null) %}<img src="{{ logo }}" alt="{{ company.name }}" style="display:block;max-height:56px;max-width:200px;border:0;">{% else %}{{ company.name }}{% endif %}</td></tr>
+    <tr><td style="padding:8px 32px;font-size:15px;line-height:1.6;">
+      <p>{{ ('portal.greeting')|trans({'%name%': name}, t, locale) }}</p>
+      {% if invitation %}
+      <p>{{ ('portal.invite.intro')|trans({'%company%': company.name, '%customer%': customer}, t, locale) }}</p>
+      {% else %}
+      <p>{{ ('portal.login.intro')|trans({'%company%': company.name}, t, locale) }}</p>
+      {% endif %}
+      <p style="text-align:center;margin:28px 0;">
+        <a href="{{ link }}" style="display:inline-block;background:#0f766e;color:#ffffff;text-decoration:none;padding:12px 22px;border-radius:8px;font-weight:bold;">{{ ('portal.button')|trans({}, t, locale) }}</a>
+      </p>
+      {% if invitation %}
+      <p style="font-size:13px;color:#52606d;">{{ ('portal.invite.expiry')|trans({'%days%': (hours / 24)|round}, t, locale) }}</p>
+      {% else %}
+      <p style="font-size:13px;color:#52606d;">{{ ('portal.login.expiry')|trans({'%minutes%': minutes}, t, locale) }}</p>
+      {% endif %}
+      <p style="font-size:13px;color:#52606d;">{{ ('portal.ignore')|trans({}, t, locale) }}</p>
+      <p style="font-size:12px;color:#7b8794;word-break:break-all;">{{ link }}</p>
+    </td></tr>
+    <tr><td style="padding:16px 32px 28px;font-size:12px;color:#9aa5b1;">{{ company.name }}</td></tr>
+  </table>
+</body>
+</html>

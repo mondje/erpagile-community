@@ -1,0 +1,93 @@
+ERP Agile
+Copyright (C) 2025-2026 N'guessan N'cho N'tamon Stéphane (Mondje).
+Tous droits réservés sur la marque « ERP Agile » et son logo.
+
+========================================================================
+1. QUELLE LICENCE POUR QUEL CODE
+========================================================================
+
+ERP Agile est distribué en « open core » :
+
+  a) Le socle (tout le dépôt hors du dossier src/Modules) et les modules
+     dont le manifeste porte 'license' => 'LGPL-3.0-or-later' sont des
+     logiciels libres : vous pouvez les redistribuer et les modifier
+     selon les termes de la GNU Lesser General Public License, version 3
+     ou ultérieure (fichier LICENSE), qui s'appuie sur la GNU General
+     Public License, version 3 (fichier COPYING), complétées par les
+     conditions additionnelles de la section 2 ci-dessous.
+
+  b) Les modules dont le manifeste porte
+     'license' => 'LicenseRef-ERPAgile-Freemium' (Ressources humaines,
+     CRM, Comptabilité) sont distribués avec leur code source, sous la
+     Licence Freemium ERP Agile (fichier LICENSE.txt du module et
+     licenses/FREEMIUM.txt) : usage gratuit, applications premium
+     soumises à une licence valide.
+
+  c) Les modules dont le manifeste porte
+     'license' => 'LicenseRef-ERPAgile-Commercial' (modules Premium :
+     Paie, Hôtel, Restaurant, Point de vente, Pharmacie, etc.) relèvent
+     de la Licence commerciale ERP Agile (fichier LICENSE.txt du module
+     et licenses/COMMERCIAL.txt). Ils ne font pas partie de l'édition
+     Communauté et ne sont distribués que par le Marketplace ERP Agile.
+
+Le fichier LICENSE.txt présent dans le dossier d'un module fait foi pour
+ce module.
+
+========================================================================
+2. CONDITIONS ADDITIONNELLES (article 7 de la GNU GPL v3)
+========================================================================
+
+Ces conditions s'appliquent au code sous LGPL-3.0-or-later (1.a) :
+
+  a) Attribution (article 7, b) : toute version, modifiée ou non, qui
+     offre une interface utilisateur doit conserver, de façon visible
+     sur l'écran de connexion et dans la page « À propos », la mention
+     « Propulsé par ERP Agile » accompagnée d'un lien vers le site
+     officiel du projet, ainsi que les mentions de copyright présentes
+     dans le code source.
+
+  b) Versions modifiées (article 7, c) : une version modifiée doit être
+     signalée comme telle et ne pas être présentée comme la version
+     officielle d'ERP Agile.
+
+  c) Marque (article 7, e) : ces licences n'accordent aucun droit
+     d'utiliser le nom « ERP Agile », son logo ou ses marques, sauf
+     pour indiquer de manière exacte l'origine du logiciel (« basé sur
+     ERP Agile »). Vendre ou publier un produit sous le nom
+     « ERP Agile » demande l'accord écrit de l'éditeur.
+
+========================================================================
+3. CONTRIBUTIONS
+========================================================================
+
+Les contributions au dépôt officiel sont acceptées sous l'accord de
+contribution décrit dans CONTRIBUTING.md (cession d'une licence permettant
+à l'éditeur de distribuer la contribution dans toutes les éditions).
+
+========================================================================
+ENGLISH (for information; the French text above prevails)
+========================================================================
+
+ERP Agile is distributed as open core:
+
+  a) The core (everything outside src/Modules) and the modules whose
+     manifest says 'license' => 'LGPL-3.0-or-later' are free software
+     under the GNU Lesser General Public License v3 or later (LICENSE),
+     which relies on the GNU General Public License v3 (COPYING), with
+     the additional terms below.
+  b) Modules marked 'LicenseRef-ERPAgile-Freemium' (HR, CRM, Accounting)
+     are source-available under the ERP Agile Freemium Licence: free to
+     use, premium applications require a valid licence.
+  c) Modules marked 'LicenseRef-ERPAgile-Commercial' (Premium modules)
+     are under the ERP Agile Commercial Licence, are not part of the
+     Community edition and are only distributed through the ERP Agile
+     Marketplace.
+
+Additional terms (GPL v3 section 7) for the LGPL code: (b) any version
+with a user interface must keep, visible on the login screen and on the
+"About" page, the notice "Powered by ERP Agile" with a link to the
+official website, and the copyright notices of the source code;
+(c) modified versions must be marked as such and not presented as the
+official ERP Agile; (e) no right is granted to use the "ERP Agile" name,
+logo or trademarks, except to state accurately the origin of the
+software ("based on ERP Agile").

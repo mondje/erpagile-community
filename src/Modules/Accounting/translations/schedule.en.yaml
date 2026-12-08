@@ -1,0 +1,18 @@
+job:
+  accounting:
+    invoice_reminders:
+      label: "Unpaid invoice reminders"
+      help: "Emails a reminder for overdue unpaid customer invoices, PDF attached. Off until you turn it on: it writes to your customers."
+      option:
+        afterDays: "First reminder (days after due date)"
+        everyDays: "Then every (days)"
+        maxReminders: "Reminders at most"
+    recurring_invoices:
+      label: "Recurring invoices"
+      help: "Every morning, issues the invoices of active recurring contracts that are due, then posts and sends them if the contract says so."
+accounting:
+  recurring_issued: "%count% invoice(s) issued for %contracts% contract(s); %problems% issue(s) to check on the contracts."
+  recurring_none: "No recurring invoice to issue."
+  reminders_sent: "%count% reminder(s) sent; %missing% customer(s) without email."
+  reminders_none: "No invoice to remind."
+  reminders_no_email: "Invoices to remind, but %missing% customer(s) without email."

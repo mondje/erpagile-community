@@ -1,0 +1,28 @@
+documents:
+  folder:
+    not_found: Dossier introuvable.
+    name_required: Donnez un nom au dossier.
+    duplicate: Un dossier porte déjà ce nom à cet endroit.
+    loop: Un dossier ne peut pas être rangé dans lui-même ou l'un de ses sous-dossiers.
+    not_empty: Ce dossier contient des documents ou des sous-dossiers ; videz-le d'abord.
+    not_yours: Seul le propriétaire du dossier (ou un responsable des dossiers) peut le modifier.
+  document:
+    not_found: Document introuvable.
+  name:
+    required: Donnez un nom au document.
+  text:
+    too_long: Ce texte est trop long.
+  file:
+    missing: Choisissez au moins un fichier.
+    invalid: Ce fichier n'a pas pu être reçu.
+    too_large: Fichier trop volumineux (50 Mo au plus).
+    too_many: "%max% fichiers au plus à la fois."
+  record:
+    not_found: Fiche introuvable ou inaccessible.
+  version:
+    unknown: Version inconnue.
+    missing: Le fichier de cette version est introuvable sur le serveur.
+    restored: "Version %number% restaurée"
+  share:
+    expiry: "Choisissez une date d'expiration entre aujourd'hui et %days% jours."
+    unavailable: Ce lien de partage n'est plus valable.

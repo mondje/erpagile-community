@@ -1,0 +1,6 @@
+section:
+  invoices: 'Factures'
+  contracts: 'Contrats'
+pending:
+  invoices: '{0} Aucune facture à régler|{1} 1 facture à régler|]1,Inf[ %count% factures à régler'
+  contracts: ''

@@ -1,0 +1,406 @@
+user:
+  email:
+    already_used: 'There is already an account with this email'
+    required: 'Email is required'
+    invalid: 'Email is invalid'
+  phone:
+    already_used: 'There is already an account with this phone'
+    required: 'Phone is required'
+  username:
+    already_used: 'There is already an account with this username'
+    required: 'Username is required'
+  first_name:
+    required: 'First name is required'
+  last_name:
+    required: 'Last name is required'
+  password:
+    required: 'Password is required'
+    weak: 'Password is too weak'
+    too_short: 'Password must be at least 8 characters long'
+    too_long: 'Password must not exceed 100 characters'
+  company:
+  country_code:
+    invalid: 'Unknown ISO country code (e.g. CI, SN, FR).'
+  currency:
+    invalid: 'Unknown ISO 4217 currency code (e.g. XOF, EUR).'
+    at_least_one: 'At least one company is required'
+  default_company:
+    must_be_authorized: 'Default company must be authorized.'
+    must_be_part_of_authorized: 'Default company must be part of authorized companies.'
+    required: 'Default company is required'
+  department_company_not_authorized: 'The department "%department%" belongs to the company "%company%", which is not authorized for this user.'
+department:
+  name:
+    already_used: 'There is already a department with this name'
+    required: 'Name is required'
+  reference:
+    required: 'Reference is required'
+  company_missing: 'The department is not attached to any company.'
+  not_found: 'Department with identifier \"%id%\" was not found.'
+company:
+  name:
+    already_used: 'There is already a company with this name'
+    required: 'Name is required'
+  reference:
+      required: 'Company reference is required'
+  format:
+    invalid: 'Invalid company ID format.'
+contact:
+  email:
+    already_used: 'There is already a contact with this email'
+    required: 'Email is required'
+    invalid: 'Email is invalid'
+  phone:
+    already_used: 'There is already a contact with this phone'
+    required: 'Phone is required'
+  first_name:
+    required: 'First name is required'
+  last_name:
+    required: 'Last name is required'
+  note:
+    related_entity_class:
+      required: 'Related entity class is required'
+    related_entity_id:
+      required: 'Related entity id is required'
+    content:
+      required: 'Content is required'
+customer:
+  name:
+    already_used: 'There is already a customer with this name'
+    required: 'Name is required'
+  phone:
+    already_used: 'Phone is already used by another customer'
+    required: 'Phone is required'
+  email:
+    required: 'Email is required'
+    invalid: 'Email is invalid'
+    already_used: 'Email is already used by another customer'
+  type:
+    required: 'Customer type is required'
+    invalid: 'Customer type is invalid'
+opportunity:
+  title:
+    already_used: 'There is already an opportunity with this name'
+    required: 'Title is required'
+  status:
+    invalid: 'Opportunity status is invalid'
+    required: 'Opportunity status is required'
+  stage:
+    invalid: 'Opportunity stage is invalid'
+    required: 'Opportunity stage is required'
+  contact:
+    required: 'Contact is required'
+  customer:
+    required: 'Customer is required'
+activity:
+  title:
+    already_used: 'There is already an activity with this title'
+    required: 'Title is required'
+  type:
+    required: 'Type is required'
+  opportunity:
+    required: 'Opportunity is required'
+activity_type:
+  name:
+    already_used: 'There is already an activity type with this name'
+    required: 'Name is required'
+status_history:
+  status:
+    required: 'Status is required'
+  opportunity:
+    required: 'Opportunity is required'
+resource:
+  field:
+    positive: 'The value must be positive.'
+    invalid: 'Invalid value.'
+    required: 'This field is required.'
+    email: 'Invalid email address.'
+    too_long: 'Value too long.'
+    too_long_max: 'Too long: {{ limit }} characters at most.'
+    range: 'Value out of allowed range.'
+    between: 'Expected a value between {{ min }} and {{ max }}.'
+    min: 'Minimum value: {{ limit }}.'
+    max: 'Maximum value: {{ limit }}.'
+  relation:
+    required: 'This field is required.'
+    not_found: 'Linked record not found.'
+  enum:
+    invalid: 'Unknown value "%value%".'
+  dates:
+    end_before_start: 'The end date is before the start date.'
+  unique: 'A record already uses this value.'
+  db:
+    required: 'A required field is empty.'
+    too_long: 'A value entered is too long.'
+    invalid: 'A value entered has the wrong format.'
+    in_use: 'This record is used elsewhere: action not possible.'
+  locked: 'This record can no longer be changed in its current state.'
+  invalid_transition: 'This action is not possible in the current state.'
+
+hr:
+  employee:
+    manager_self: 'An employee cannot be their own manager.'
+  leave:
+    too_long: 'The duration exceeds the maximum allowed for this leave type.'
+    overlap: 'Another request already covers part of this period.'
+    no_working_day: 'The period contains no working day.'
+    locked: 'A decided request can no longer be changed.'
+    invalid_transition: 'This action is not possible for the request in its current state.'
+  job:
+    salary_range: 'The maximum salary must be above the minimum.'
+  applicant:
+    use_hire: 'Use the "Hire" action to create the employee record.'
+    invalid_transition: 'This action is not possible at this stage of the application.'
+  expense:
+    locked: 'A submitted expense can no longer be changed.'
+    invalid_transition: 'This action is not possible for the expense in its current state.'
+  attendance:
+    out_before_in: 'Check-out is before check-in.'
+inventory:
+  move:
+    quantity_positive: 'Quantity must be positive.'
+    quantity_zero: 'An adjustment cannot be zero.'
+    same_warehouse: 'Destination warehouse must differ.'
+    insufficient_stock: 'Insufficient stock for this move.'
+    locked: 'A validated move cannot be changed.'
+    invalid_transition: 'Action not allowed in the current state.'
+  delivery:
+    invalid_status: 'Only a confirmed or in-progress order can be shipped.'
+    no_warehouse: 'No warehouse available to ship from.'
+    insufficient: 'Not enough stock for "%product%": %available% available, %required% requested.'
+purchase:
+  order:
+    lots_required: 'This order contains medicines: receive it from the pharmacy, lot by lot (number and expiry date).'
+    locked: 'A confirmed order cannot be changed.'
+    invalid_transition: 'Action not allowed in the current order state.'
+    no_warehouse: 'No receiving warehouse available.'
+    empty: 'The order has no lines.'
+accounting:
+  analytic:
+    code_taken: 'This code is already used by another analytic account.'
+  budget:
+    period: 'The budget must end after it starts.'
+  bank:
+    account:
+      journal_type: 'Choose a bank or cash journal.'
+      no_ledger: 'The chosen journal has no default account: set it in Configuration › Journals.'
+    line:
+      zero: 'The amount cannot be zero.'
+      already_matched: 'This line is already matched or set aside.'
+    statement:
+      closed: 'This statement is closed: reopen it to change it.'
+      period: 'The period start must come before the statement date.'
+      empty: 'The statement has no lines.'
+      unmatched: 'Some lines are still to match or set aside.'
+      unbalanced: 'The closing balance does not equal the opening balance plus movements: check the lines or the balances.'
+      delete_matched: 'A closed statement, or one with matched lines, cannot be deleted.'
+    match:
+      empty: 'Tick at least one entry.'
+      wrong_account: 'Entry not found on this bank''s account.'
+      not_posted: 'Only posted entries can be matched.'
+      taken: 'One of these entries is already matched with another statement line.'
+      amount: 'The total of the ticked entries must equal the bank movement.'
+    entry:
+      counterpart: 'Choose a counterpart account other than the bank account.'
+    import:
+      columns: 'Statement columns not recognised: at least a date and an amount (or debit and credit) are needed.'
+      empty: 'No movement found in this file.'
+      done: '%added% line(s) imported, %skipped% already present, %matched% matched automatically.'
+    auto:
+      done: '%count% line(s) matched automatically.'
+  journal_missing: 'Accounting journal not found.'
+  account_missing: 'Account not found in the chart.'
+  invoice:
+    invalid_transition: 'Action not allowed in the current invoice state.'
+    empty: 'The invoice has no lines.'
+    locked: 'A posted invoice cannot be changed.'
+    cancel_posted: 'A posted invoice is cancelled with a credit note.'
+    partner_required: 'Customer or vendor is required.'
+    from_order_status: 'Only a confirmed, shipped or delivered order can be invoiced.'
+    already_invoiced: 'This order is already invoiced (%number%).'
+    order_no_customer: 'The order has no customer: set one before invoicing.'
+    draft_label: 'draft'
+    send_draft: 'Only a posted invoice can be sent.'
+    send_no_email: 'No valid email address: fill in the customer''s, or enter one.'
+    remind_not_due: 'Only a posted customer invoice with a balance due can be reminded.'
+    send_failed: 'Sending failed: check the mail server configuration.'
+  einvoice:
+    not_available: 'Electronic invoice certification is not provided for this company''s country.'
+    not_configured: 'Electronic certification not configured: turn it on and fill in the address, API key, point of sale and establishment (Accounting › Configuration › Electronic invoicing).'
+    enable_incomplete: 'Fill in the platform address, API key, point of sale and establishment before turning certification on.'
+    already: 'This invoice is already certified.'
+    not_posted: 'Only a posted invoice can be certified.'
+    client_phone: 'The customer''s phone number is required to certify the invoice: complete their record.'
+    client_email: 'The customer''s email address is required to certify the invoice: complete their record.'
+    currency: 'Currency %currency% is not accepted by the certification platform.'
+    tax_rate: 'VAT rate %rate% % is unknown to the certification platform.'
+    refund_origin: 'Credit note: enter the original invoice number as reference; that invoice must be certified.'
+    refund_line: 'Credit note: line “%line%” matches no line of the original invoice.'
+    unreachable: 'Certification platform unreachable: %detail%'
+    unauthorized: 'API key refused by the certification platform.'
+    refused: 'Certification refused by the platform (%status%): %detail%'
+  recurring:
+    period: 'Period from %from% to %to%.'
+    send_needs_post: 'Automatic sending requires automatic posting.'
+    ended: 'This contract has ended: it can no longer be changed.'
+    schedule_locked: 'Invoices have already been issued: the start date and frequency can no longer change. End this contract and create a new one.'
+    invalid_transition: 'Action not allowed in the current contract state.'
+    empty: 'Add at least one line with an amount before activating the contract.'
+    past_end: 'The contract end date has passed: there is nothing left to invoice.'
+    not_active: 'Activate the contract before invoicing.'
+    generated: '{1} Invoice issued.|]1,Inf[ %count% invoices issued.'
+    post_failed: 'Invoice left as a draft: %reason%'
+    delete_issued: 'This contract has already issued invoices: end it instead of deleting it.'
+    send_failed: 'Invoice not sent: %reason%'
+  payment:
+    invoice_not_posted: 'The invoice must be posted before payment.'
+    exceeds_due: 'Amount exceeds the amount due.'
+    immutable: 'A payment cannot be edited: delete and re-enter it.'
+  entry:
+    unbalanced: 'The entry is unbalanced (debit ≠ credit).'
+    locked: 'A posted entry cannot be changed.'
+    debit_or_credit: 'A line has either a debit or a credit.'
+  fx:
+    rate_missing: 'No exchange rate for this currency at this date: enter it in Accounting › Configuration › Exchange rates.'
+    rate_positive: 'The rate must be positive.'
+    currency_invalid: 'Unknown currency code (ISO 4217, e.g. USD).'
+    same_currency: 'The company currency has no rate: choose a foreign currency.'
+  period:
+    closed: 'This date belongs to a closed fiscal year: no entry can be posted to it.'
+    locked: 'This period is locked: no entry can be posted to it any more.'
+  fiscal_year:
+    already_closed: 'This fiscal year is already closed.'
+    not_ended: 'A fiscal year can only be closed after its last day.'
+    previous_open: 'Close the earlier fiscal years first.'
+    drafts: 'Draft entries remain to be posted or deleted in this period.'
+    end_before_start: 'The fiscal year must end after it starts.'
+    lock_outside: 'The lock date must fall within the fiscal year.'
+    overlap: 'This fiscal year overlaps an existing one.'
+    lock_permission: 'Locking or unlocking a period requires accounting administration rights.'
+    closed_locked: 'A closed fiscal year can no longer be changed.'
+  reconcile:
+    too_few: 'Select at least two lines to reconcile.'
+    not_posted: 'Only posted entries can be reconciled.'
+    not_reconcilable: 'This account cannot be reconciled.'
+    mixed_accounts: 'Lines to reconcile must be on the same account.'
+    already: 'One of the lines is already reconciled.'
+    unbalanced: 'The selected lines do not balance (debit ≠ credit).'
+    not_found: 'One of the lines cannot be found.'
+module:
+  core_locked: 'This module is part of the core and cannot be uninstalled.'
+  required_by: 'Uninstall the modules that depend on it first: %modules%.'
+
+crm:
+  sales_order:
+    invalid_transition: 'This action is not possible in the current state of the order.'
+    empty: 'The order has no lines.'
+    locked: 'A confirmed order can no longer be changed: cancel it and reset it to draft to change its lines.'
+upload:
+  image:
+    invalid: 'Unrecognised image: upload a PNG or JPEG file.'
+    too_large: 'Image too large (2 MB at most).'
+    not_writable: "The server cannot save the image: the public/uploads folder is not writable. Your administrator must fix this (see the deployment guide)."
+
+marketplace:
+  disabled: 'This module is not on the server and the Marketplace is not configured (MARKETPLACE_URL).'
+  invalid_code: 'Invalid module code: "%code%".'
+  module_not_found: 'The Marketplace does not offer a "%code%" module.'
+  unavailable: 'The Marketplace returned an error (HTTP %status%). Try again later.'
+  unreachable: "The Marketplace cannot be reached. Check the server's Internet access, then try again."
+  subscription_required: 'The "%code%" module needs an active subscription to be downloaded or updated: subscribe from your Marketplace customer area.'
+  maintenance_required: 'A version of the "%code%" module was released after your maintenance ended: renew the maintenance from your Marketplace customer area to receive it.'
+  token_refused: 'The Marketplace refuses the token of this installation (MARKETPLACE_TOKEN): check it in your customer area.'
+  not_configured: 'The Marketplace is not configured (MARKETPLACE_URL, MARKETPLACE_TOKEN, MARKETPLACE_PUBLIC_KEYS).'
+  not_installed: 'The "%code%" module is not installed.'
+  update_failed: 'Updating the "%code%" module failed: the previous version was put back. Details in the server log.'
+  install:
+    restart: "Module downloaded and verified: finishing the installation…"
+  config:
+    no_key: 'No trusted public key is configured (MARKETPLACE_PUBLIC_KEYS): no module can be authenticated, so downloads are refused.'
+    invalid_key: 'A key in MARKETPLACE_PUBLIC_KEYS is malformed: downloads are refused until it is fixed.'
+    insecure_url: 'The Marketplace address must use HTTPS.'
+  package:
+    unsigned: 'The archive received is not signed: it is refused.'
+    tampered: 'The archive received does not match its checksum: it was altered in transit. It is refused.'
+    bad_signature: 'The archive signature is not recognized: it does not come from the trusted Marketplace. It is refused.'
+    manifest_mismatch: 'The archive does not contain the announced "%code%" module: it is refused.'
+    unsafe_path: 'The archive contains a forbidden path ("%path%"): it is refused.'
+    several_roots: 'The archive must contain a single module folder: it is refused.'
+    too_many_entries: 'The archive contains too many files (%max% at most): it is refused.'
+    too_large: 'The archive is too large: it is refused.'
+    unreadable: 'The archive cannot be read: it is refused.'
+    already_present: 'The "%code%" module is already on the server: it will not be overwritten.'
+    not_newer: 'The published version of "%code%" (%version%) is not newer than the installed one.'
+    install_failed: 'The module could not be placed on the server: check that the modules folder is writable.'
+
+license:
+  malformed: 'This license key cannot be read: copy it in full, from "EAL1." to the last character.'
+  no_key: 'No trusted public key is configured (MARKETPLACE_PUBLIC_KEYS): the license cannot be verified.'
+  bad_signature: 'This license key is not signed by the publisher: it is refused.'
+  other_instance: 'This license was issued for another installation. Give the publisher the identifier shown in Applications.'
+  already_active: 'This license is already active: nothing to change.'
+  older: 'A longer license is already active for these modules.'
+  read_only_missing: 'This module has no active license: it is read-only. Your data can still be viewed and exported. An administrator can activate the license in Administration › Applications.'
+  read_only_trial_ended: 'The free trial of this module ended on %date%: it is read-only. Your data can still be viewed and exported. Subscribe, then activate the key in Administration › Applications.'
+  read_only_expired: 'The license for this module has expired (grace period ended on %date%): it is read-only. Your data can still be viewed and exported. Renew the license, then activate the new key in Administration › Applications.'
+  read_only_premium_app: '"%app%" is part of this module''s Premium plan: without an active subscription it is read-only (your data can still be viewed and exported). The other apps of the module stay free. Subscribe from Administration › Applications.'
+product:
+  unit:
+    invalid: 'Unknown sales unit.'
+  plu:
+    invalid: 'The PLU code only contains digits (10 at most).'
+import:
+  file:
+    missing: 'Choose a CSV or Excel (.xlsx) file.'
+    too_large: 'File too large (10 MB at most).'
+    unsupported: 'Unsupported format: use a CSV or Excel (.xlsx) file. An old .xls workbook can be saved as .xlsx from Excel.'
+    unreadable: 'Unreadable file: is it really an Excel workbook (.xlsx) or a CSV?'
+    empty: 'The file contains no rows.'
+    too_many_rows: 'Too many rows: %max% at most per import. Split the file.'
+  request:
+    invalid: 'Incomplete import request.'
+  target:
+    unknown: 'This import does not exist or you may not write in this module.'
+  template:
+    group: 'Document no. *'
+  field:
+    unmapped: '“%field%” is required: choose its column or give a value for every row.'
+  group:
+    missing: 'Choose the column that groups the rows of one document.'
+  value:
+    required: 'Value required.'
+    number: '“%value%” is not a number.'
+    date: '“%value%” is not a date (DD/MM/YYYY or YYYY-MM-DD).'
+    time: '“%value%” is not a time (HH:MM).'
+    month: '“%value%” is not a month (YYYY-MM or MM/YYYY).'
+    boolean: '“%value%”: answer yes or no.'
+    option: '“%value%” is not one of the allowed choices.'
+    weekdays: '“%value%”: days expected from 1 (Monday) to 7 (Sunday), or their names.'
+  relation:
+    not_found: '“%value%” was not found.'
+    ambiguous: '“%value%” matches several records: be more specific (code, reference…).'
+  match:
+    ambiguous: '“%value%” matches several existing records: cannot tell which one to update.'
+  row:
+    refused: 'Row refused (error %status%).'
+  stopped: 'Import stopped at this row: %message% The following rows were not checked.'
+chatter:
+  record:
+    not_found: 'Record not found, or you may not view it.'
+  message:
+    empty: 'Write a note or attach a file.'
+    too_long: 'Note too long (10,000 characters at most).'
+    not_yours: 'Only the author of a note can edit or delete it.'
+  file:
+    too_large: 'File too large (25 MB at most).'
+    invalid: 'Unreadable or empty file.'
+    too_many: '%max% files at most per note.'
+  activity:
+    kind: 'Unknown activity type.'
+    date: 'Invalid due date.'
+    assignee: 'This person cannot receive the activity (inactive account or other company).'
+    not_yours: 'Only the author and the assignee can change the activity.'
+    done: 'This activity is already done.'
+  notify:
+    mention: '📌 You were mentioned on “%record%”: %excerpt%'
+    activity: '🗓️ Activity for you on “%record%”: %excerpt%'

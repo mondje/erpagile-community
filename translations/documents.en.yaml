@@ -1,0 +1,121 @@
+printed: 'Printed on %date%'
+title:
+  hotel_folio: Stay invoice
+  hotel_confirmation: Booking confirmation
+  invoice: Invoice
+  refund: Credit note
+  supplier_bill: Supplier bill
+  supplier_refund: Supplier credit note
+  quote: Quote
+  sales_order: Sales order
+  purchase_order: Purchase order
+number: No.
+page: Page
+subject: Subject
+no_lines: No lines.
+notes: Notes and terms
+bank_details: Bank details
+contact:
+  phone: Tel.
+meta:
+  arrival: Arrival
+  departure: Departure
+  nights: Nights
+  room: Room
+  occupants: Guests
+  date: Date
+  due_date: Due date
+  valid_until: Valid until
+  delivery_date: Delivery date
+  expected_date: Expected delivery
+  reference: Reference
+  supplier_reference: Supplier ref.
+  status: Status
+partner:
+  guest: Guest
+  bill_to: Bill to
+  customer: Customer
+  supplier: Supplier
+col:
+  amount: Amount
+  description: Description
+  quantity: Qty
+  unit_price: Unit price
+  discount: Discount
+  tax: VAT
+  total: Amount
+total:
+  total_plain: Total
+  subtotal: Subtotal
+  tax: VAT
+  total: Total
+  paid: Paid
+  due: Amount due
+amount_sentence:
+  stay: Stay amount set at
+  invoice: This invoice amounts to
+  refund: This credit note amounts to
+  quote: This quote amounts to
+  order: This order amounts to
+stamp:
+  option: Option
+  draft: Draft
+  cancelled: Cancelled
+  paid: Paid
+legal:
+  trade_register: Trade register
+  tax_id: Tax ID
+  tax_regime: Tax regime
+currency:
+  XOF: '{0,1}CFA franc|]1,Inf[CFA francs'
+  XAF: '{0,1}CFA franc|]1,Inf[CFA francs'
+  EUR: '{0,1}euro|]1,Inf[euros'
+  USD: '{0,1}dollar|]1,Inf[dollars'
+  GNF: '{0,1}Guinean franc|]1,Inf[Guinean francs'
+  MAD: '{0,1}dirham|]1,Inf[dirhams'
+and: and
+cents: '{0,1}cent|]1,Inf[cents'
+ticket:
+  number: 'Receipt no.'
+  receipt: 'Sales receipt'
+  refund: 'Refund receipt'
+  x_report: 'X report (reading)'
+  z_report: 'Z report (closing)'
+  register: 'Register'
+  cashier: 'Cashier'
+  origin: 'Document'
+  reference: 'Reference'
+  refund_of: 'Refund of receipt'
+  net: 'Net amount'
+  tax: 'VAT'
+  total: 'Total incl. VAT'
+  refunded: 'Refunded'
+  change: 'Change given'
+  thanks: 'Thank you for your visit!'
+  opened_at: 'Opened'
+  closed_at: 'Closed'
+  closed_by: 'Closed by'
+  journal: 'Journal entry'
+  sales: 'Sales'
+  payments_count: 'Payments'
+  gross_sales: 'Sales taken'
+  refunds: 'Refunds'
+  net_sales: 'Net sales'
+  of_which_tax: 'Of which VAT'
+  average_ticket: 'Average ticket'
+  by_method: 'By payment method'
+  cash_drawer: 'Cash drawer'
+  opening_float: 'Opening float'
+  cash_sales: 'Cash taken'
+  cash_in: 'Cash in'
+  cash_out: 'Cash out and expenses'
+  expected_cash: 'Expected cash'
+  counted_cash: 'Counted cash'
+  difference: 'Difference'
+  movements: 'Cash movements'
+  notes: 'Notes'
+certification:
+  title: 'Certified invoice — %provider%'
+  reference: 'Certification number'
+  date: 'Certified on'
+  verify: 'Scan the QR code to check the invoice is genuine.'

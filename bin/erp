@@ -1,0 +1,58 @@
+#!/bin/sh
+# Raccourcis du dépôt de développement (docker compose de ce dossier).
+# Les mêmes opérations existent en boutons : Administration › Maintenance.
+#
+#   bin/erp                 menu
+#   bin/erp update          git pull --rebase, composer install, mise à niveau (base, modules, écrans)
+#   bin/erp upgrade         mise à niveau seule (erpagile:upgrade)
+#   bin/erp migrate         migrations du socle et de tous les modules
+#   bin/erp migrate <code>  migrations d'un module
+#   bin/erp sync            synchroniser les modules
+#   bin/erp reseed [code]   rejouer les écrans et menus (tous les modules installés sans code)
+#   bin/erp demo [pays]     charger la société de démonstration (avec ses comptes)
+#   bin/erp backup          sauvegarde
+#   bin/erp cache           vider le cache
+#   bin/erp console …       toute commande Symfony
+
+set -eu
+cd "$(dirname "$0")/.."
+# Conteneurs arrêtés (redémarrage de la machine…) : on les relance avant d'agir.
+php_exec() {
+  if [ -z "$(docker compose ps --status running -q php 2>/dev/null)" ]; then
+    echo "Démarrage des conteneurs…" >&2
+    docker compose up -d >&2
+  fi
+  docker compose exec php "$@"
+}
+console() { php_exec php bin/console --no-interaction "$@"; }
+installed() { console dbal:run-sql "SELECT code FROM modules WHERE installed = true ORDER BY code" | sed -n 's/^ *\([a-z_][a-z0-9_]*\) *$/\1/p' | grep -v '^code$' || true; }
+
+action() {
+  case "$1" in
+    update) git pull --rebase --autostash && php_exec composer install --no-interaction && console erpagile:upgrade && console cache:clear ;;
+    upgrade) console erpagile:upgrade ;;
+    migrate) if [ -n "${2:-}" ]; then console erpagile:module:migrate "$2"; else console doctrine:migrations:migrate --allow-no-migration && console erpagile:modules:sync && console erpagile:module:migrate; fi ;;
+    sync) console erpagile:modules:sync ;;
+    reseed) if [ -n "${2:-}" ]; then console erpagile:module:reseed-ui "$2"; else for m in $(installed); do console erpagile:module:reseed-ui "$m"; done; fi ;;
+    demo) console erpagile:demo:load --country="${2:-ci}" --users ;;
+    backup) console erpagile:backup --keep=30 ;;
+    cache) console cache:clear ;;
+    console) shift; php_exec php bin/console "$@" ;;
+    *) echo "Action inconnue : $1 (bin/erp --help)" >&2; exit 2 ;;
+  esac
+}
+
+if [ $# -gt 0 ]; then
+  case "$1" in -h|--help) sed -n '2,16p' "$0"; exit 0 ;; esac
+  action "$@"; exit 0
+fi
+
+while true; do
+  printf '\n  1 Mettre à jour (git, composer, base)   5 Rejouer les écrans\n  2 Mise à niveau de la base               6 Démonstration\n  3 Migrations                             7 Sauvegarde\n  4 Synchroniser les modules               8 Vider le cache     0 Quitter\n  Choix : '
+  read -r c || exit 0
+  case "$c" in
+    1) action update ;; 2) action upgrade ;; 3) action migrate ;; 4) action sync ;;
+    5) printf '  Module (vide = tous) : '; read -r m; action reseed "$m" ;;
+    6) action demo ;; 7) action backup ;; 8) action cache ;; 0|q) exit 0 ;; *) echo '  ?' ;;
+  esac
+done

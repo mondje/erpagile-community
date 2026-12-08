@@ -1,0 +1,12 @@
+portal:
+  email_invalid: 'Saisissez une adresse email valide.'
+  link_sent: 'Si cette adresse a accès à un espace client, un lien de connexion vient de lui être envoyé. Pensez à regarder dans les indésirables.'
+  link_invalid: 'Ce lien n''est plus valable (déjà utilisé ou expiré). Demandez-en un nouveau.'
+  session_expired: 'Votre session a expiré : reconnectez-vous.'
+  not_found: 'Pièce introuvable.'
+  action_unknown: 'Action impossible.'
+  quote_closed: 'Ce devis n''attend plus de réponse (déjà traité ou expiré).'
+  ticket_required: 'Indiquez l''objet et la description de votre demande.'
+  read_only: 'Ce service est momentanément en lecture seule. Contactez l''entreprise.'
+  access_disabled: 'Cet accès est fermé : ouvrez-le avant d''inviter.'
+  send_failed: 'L''envoi a échoué : vérifiez la configuration du serveur de messagerie.'

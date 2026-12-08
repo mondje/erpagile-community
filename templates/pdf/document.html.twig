@@ -1,0 +1,205 @@
+{#
+  Modèle unique des documents commerciaux (factures, avoirs, devis, commandes).
+  Rendu par App\Core\Document\PdfRenderer avec dompdf : CSS 2.1, mise en page en tableaux.
+#}
+{%- macro money(v, decimals, dp, ts) -%}{{ v|number_format(decimals, dp, ts) }}{%- endmacro -%}
+{%- import _self as fmt -%}
+<!DOCTYPE html>
+<html lang="{{ locale }}">
+<head>
+<meta charset="UTF-8">
+<title>{{ ('title.' ~ doc.kind)|trans({}, 'documents', locale) }} {{ doc.number }}</title>
+<style>
+  @page { margin: 34px 40px 70px 40px; }
+  * { box-sizing: border-box; }
+  body { font-family: 'DejaVu Sans', sans-serif; font-size: 9.5px; color: #1F2937; line-height: 1.45; }
+  table { width: 100%; border-collapse: collapse; }
+  td, th { vertical-align: top; }
+  .muted { color: #6B7280; }
+  .accent { color: #0F766E; }
+
+  .head td { padding: 0; }
+  .company-logo { max-height: 56px; max-width: 200px; margin-bottom: 6px; }
+  .company-name { font-size: 17px; font-weight: bold; color: #0F766E; margin-bottom: 4px; }
+  .company-lines { font-size: 8.5px; color: #4B5563; }
+  .doc-title { font-size: 22px; font-weight: bold; letter-spacing: 1px; text-align: right; color: #111827; }
+  .doc-number { font-size: 11px; font-weight: bold; text-align: right; color: #0F766E; margin-bottom: 8px; }
+  .meta { width: auto; margin-left: auto; }
+  .meta td { padding: 1px 0 1px 12px; text-align: right; font-size: 8.5px; }
+  .meta td.label { color: #6B7280; }
+
+  .band { height: 3px; background: #0F766E; margin: 14px 0 16px; }
+
+  .parties td { width: 50%; }
+  .partner { border: 1px solid #E5E7EB; border-left: 3px solid #0F766E; padding: 9px 12px; }
+  .partner-title { font-size: 7.5px; text-transform: uppercase; letter-spacing: 1px; color: #6B7280; margin-bottom: 3px; }
+  .partner-name { font-size: 11px; font-weight: bold; margin-bottom: 2px; }
+  .subject { margin: 14px 0 0; font-size: 9.5px; }
+  .subject b { color: #111827; }
+
+  .lines { margin-top: 16px; }
+  .lines th { background: #F3F4F6; color: #374151; font-size: 7.8px; text-transform: uppercase; letter-spacing: .5px; padding: 7px 6px; text-align: left; border-bottom: 1px solid #D1D5DB; }
+  .lines td { padding: 7px 6px; border-bottom: 1px solid #EEF0F2; }
+  .lines tr.alt td { background: #FAFAFB; }
+  .num, .lines th.num { text-align: right; white-space: nowrap; }
+  .idx { width: 18px; color: #9CA3AF; }
+
+  .summary { margin-top: 14px; }
+  .words { padding-right: 24px; font-size: 9px; }
+  .words-label { font-size: 7.5px; text-transform: uppercase; letter-spacing: 1px; color: #6B7280; margin-bottom: 3px; }
+  .words-text { font-style: italic; color: #111827; }
+  .totals { width: 100%; }
+  .totals td { padding: 4px 8px; }
+  .totals td.label { color: #4B5563; }
+  .totals tr.grand td { background: #0F766E; color: #FFFFFF; font-weight: bold; font-size: 11px; padding: 8px; }
+  .totals tr.due td { font-weight: bold; color: #0F766E; border-top: 1px solid #D1D5DB; }
+
+  .notes { margin-top: 18px; border-top: 1px solid #E5E7EB; padding-top: 10px; }
+  .notes h4 { font-size: 7.5px; text-transform: uppercase; letter-spacing: 1px; color: #6B7280; margin: 0 0 3px; }
+  .notes p { margin: 0 0 8px; white-space: pre-line; }
+  .notes p.letter { font-size: 10px; line-height: 1.55; color: #111827; }
+
+  .certification { margin-top: 16px; border: 1px solid #0F766E; border-radius: 4px; padding: 6px; width: 100%; font-size: 8.5px; color: #111827; }
+  .certification td { vertical-align: middle; }
+  .certification .muted { color: #6B7280; }
+  .stamp { position: fixed; top: 300px; left: 60px; width: 600px; text-align: center; font-size: 78px; font-weight: bold; color: #0F766E; opacity: .08; transform: rotate(-24deg); letter-spacing: 6px; }
+  .stamp.danger { color: #B91C1C; }
+
+  .footer { position: fixed; bottom: -48px; left: 0; right: 0; height: 40px; border-top: 1px solid #E5E7EB; padding-top: 6px; font-size: 7px; color: #6B7280; text-align: center; padding-right: 90px; padding-left: 90px; }
+</style>
+</head>
+<body>
+
+{% if doc.stamp %}<div class="stamp{{ doc.stamp == 'cancelled' ? ' danger' }}">{{ ('stamp.' ~ doc.stamp)|trans({}, 'documents', locale)|upper }}</div>{% endif %}
+
+<div class="footer">
+  {% if company %}<b>{{ company.name }}</b>{% if legal %} · {{ legal|join(' · ') }}{% endif %}<br>{% endif %}
+  {% if company and company.documentFooter %}{{ company.documentFooter|nl2br }}{% endif %}
+</div>
+
+<table class="head">
+  <tr>
+    <td style="width: 55%;">
+      {% if company %}
+        {% if logo %}<img class="company-logo" src="{{ logo }}" alt="">{% endif %}
+        <div class="company-name">{{ company.name }}</div>
+        <div class="company-lines">
+          {% if company.address %}{{ company.address|nl2br }}<br>{% endif %}
+          {% if company.address2 %}{{ company.address2|nl2br }}<br>{% endif %}
+          {% if company.city or companyCountry %}{{ [company.city, companyCountry]|filter(v => v)|join(', ') }}<br>{% endif %}
+          {% if company.phone %}{{ ('contact.phone')|trans({}, 'documents', locale) }} {{ company.phone }}<br>{% endif %}
+          {% if company.email %}{{ company.email }}{% if company.website %} · {{ company.website }}{% endif %}<br>{% elseif company.website %}{{ company.website }}<br>{% endif %}
+        </div>
+      {% endif %}
+    </td>
+    <td style="width: 45%;">
+      <div class="doc-title">{{ ('title.' ~ doc.kind)|trans({}, 'documents', locale)|upper }}</div>
+      <div class="doc-number">{{ ('number')|trans({}, 'documents', locale) }} {{ doc.number }}</div>
+      {% if meta %}
+      <table class="meta">
+        {% for m in meta %}<tr><td class="label">{{ (m.label)|trans({}, 'documents', locale) }}</td><td><b>{{ m.value }}</b></td></tr>{% endfor %}
+      </table>
+      {% endif %}
+    </td>
+  </tr>
+</table>
+
+<div class="band"></div>
+
+<table class="parties">
+  <tr>
+    <td style="padding-right: 12px;">
+      <div class="partner">
+        <div class="partner-title">{{ (doc.partner.title)|trans({}, 'documents', locale) }}</div>
+        <div class="partner-name">{{ doc.partner.name ?: '—' }}</div>
+        {% for line in doc.partner.lines %}{{ line|nl2br }}<br>{% endfor %}
+      </div>
+    </td>
+    <td></td>
+  </tr>
+</table>
+
+{% if doc.subject %}<p class="subject"><span class="muted">{{ ('subject')|trans({}, 'documents', locale) }} :</span> <b>{{ doc.subject }}</b></p>{% endif %}
+
+{% if not doc.letter %}
+<table class="lines">
+  <thead>
+    <tr>
+      <th class="idx">#</th>
+      <th>{{ ('col.description')|trans({}, 'documents', locale) }}</th>
+      {% if not doc.taxFree %}
+      <th class="num">{{ ('col.quantity')|trans({}, 'documents', locale) }}</th>
+      <th class="num">{{ ('col.unit_price')|trans({}, 'documents', locale) }}</th>
+      {% endif %}
+      {% if doc.hasDiscount %}<th class="num">{{ ('col.discount')|trans({}, 'documents', locale) }}</th>{% endif %}
+      {% if doc.hasLineTax %}<th class="num">{{ ('col.tax')|trans({}, 'documents', locale) }}</th>{% endif %}
+      <th class="num">{{ (doc.taxFree ? 'col.amount' : 'col.total')|trans({}, 'documents', locale) }}</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for line in doc.lines %}
+      <tr class="{{ loop.index is even ? 'alt' }}">
+        <td class="idx">{{ loop.index }}</td>
+        <td>{{ line.description|nl2br }}</td>
+        {% if not doc.taxFree %}
+        <td class="num">{{ line.quantity|number_format(line.quantity == line.quantity|round ? 0 : 2, decimalPoint, thousandsSep) }}</td>
+        <td class="num">{{ fmt.money(line.unitPrice, decimals, decimalPoint, thousandsSep) }}</td>
+        {% endif %}
+        {% if doc.hasDiscount %}<td class="num">{{ line.discount > 0 ? line.discount|number_format(0) ~ ' %' : '—' }}</td>{% endif %}
+        {% if doc.hasLineTax %}<td class="num">{{ line.taxRate is not null ? line.taxRate|number_format(line.taxRate == line.taxRate|round ? 0 : 2, decimalPoint) ~ ' %' : '—' }}</td>{% endif %}
+        <td class="num"><b>{{ fmt.money(line.total, decimals, decimalPoint, thousandsSep) }}</b></td>
+      </tr>
+    {% else %}
+      <tr><td colspan="7" class="muted" style="text-align: center; padding: 18px;">{{ ('no_lines')|trans({}, 'documents', locale) }}</td></tr>
+    {% endfor %}
+  </tbody>
+</table>
+
+<table class="summary">
+  <tr>
+    <td style="width: 55%;" class="words">
+      {% if amountInWords %}
+        <div class="words-label">{{ ('amount_sentence.' ~ doc.amountSentence)|trans({}, 'documents', locale) }}</div>
+        <div class="words-text">{{ amountInWords }}</div>
+      {% endif %}
+    </td>
+    <td style="width: 45%;">
+      <table class="totals">
+{% if not doc.taxFree %}
+        <tr><td class="label">{{ ('total.subtotal')|trans({}, 'documents', locale) }}</td><td class="num">{{ fmt.money(doc.subtotal, decimals, decimalPoint, thousandsSep) }} {{ doc.currency }}</td></tr>
+        <tr><td class="label">{{ ('total.tax')|trans({}, 'documents', locale) }}{% if doc.globalTaxRate is not null %} ({{ doc.globalTaxRate|number_format(doc.globalTaxRate == doc.globalTaxRate|round ? 0 : 2, decimalPoint) }} %){% endif %}</td><td class="num">{{ fmt.money(doc.taxAmount, decimals, decimalPoint, thousandsSep) }} {{ doc.currency }}</td></tr>
+        {% endif %}
+        {% for extra in doc.extraTotals %}<tr><td class="label">{{ extra.label }}</td><td class="num">{{ fmt.money(extra.amount, decimals, decimalPoint, thousandsSep) }} {{ doc.currency }}</td></tr>{% endfor %}
+        <tr class="grand"><td>{{ (doc.taxFree ? 'total.total_plain' : 'total.total')|trans({}, 'documents', locale) }}</td><td class="num">{{ fmt.money(doc.total, decimals, decimalPoint, thousandsSep) }} {{ doc.currency }}</td></tr>
+        {% if doc.paid is not null %}
+          <tr><td class="label">{{ ('total.paid')|trans({}, 'documents', locale) }}</td><td class="num">{{ fmt.money(doc.paid, decimals, decimalPoint, thousandsSep) }} {{ doc.currency }}</td></tr>
+          <tr class="due"><td>{{ ('total.due')|trans({}, 'documents', locale) }}</td><td class="num">{{ fmt.money(doc.total - doc.paid, decimals, decimalPoint, thousandsSep) }} {{ doc.currency }}</td></tr>
+        {% endif %}
+      </table>
+    </td>
+  </tr>
+</table>
+
+{% endif %}
+
+{% if doc.certification %}
+<table class="certification"><tr>
+  {% if doc.certification.qr %}<td style="width: 78px;"><img src="{{ doc.certification.qr }}" alt="" style="width: 70px; height: 70px;"></td>{% endif %}
+  <td>
+    <strong>{{ ('certification.title')|trans({'%provider%': doc.certification.provider}, 'documents', locale) }}</strong><br>
+    {{ ('certification.reference')|trans({}, 'documents', locale) }} : <strong>{{ doc.certification.reference }}</strong>
+    {% if doc.certification.date %}<br>{{ ('certification.date')|trans({}, 'documents', locale) }} : {{ doc.certification.date|date('fr' == locale ? 'd/m/Y H:i' : 'Y-m-d H:i') }}{% endif %}
+    <br><span class="muted">{{ ('certification.verify')|trans({}, 'documents', locale) }}</span>
+  </td>
+</tr></table>
+{% endif %}
+
+{% if doc.notes or (company and company.bankDetails) %}
+<div class="notes">
+  {% if doc.notes %}{% if not doc.letter %}<h4>{{ ('notes')|trans({}, 'documents', locale) }}</h4>{% endif %}<p{% if doc.letter %} class="letter"{% endif %}>{{ doc.notes }}</p>{% endif %}
+  {% if company and company.bankDetails %}<h4>{{ ('bank_details')|trans({}, 'documents', locale) }}</h4><p>{{ company.bankDetails }}</p>{% endif %}
+</div>
+{% endif %}
+
+</body>
+</html>

@@ -1,0 +1,11 @@
+chatter:
+  mention: '%actor% mentioned you on %record%: “%excerpt%”'
+  activity: '%actor% assigned you an activity on %record%: %excerpt%'
+scheduler:
+  failed: 'The scheduled task “%job%” failed: %reason%'
+portal:
+  quote_accepted: '%customer% accepted quote %number% from their customer space.'
+  quote_rejected: '%customer% declined quote %number% from their customer space.'
+  ticket_created: '%customer% opened request %number% from their customer space: “%subject%”'
+recurring:
+  incident: 'Contract %number% (%name%): %reason%'

@@ -1,0 +1,192 @@
+{#
+  Bulletin de paie (Côte d'Ivoire). Rendu par PdfRenderer::templateResponse.
+  Variables : slip, run, employee, earnings, deductions, employer, ytd, netInWords.
+  simulation (facultatif) : bulletin calculé à blanc, sans numéro ni cumuls.
+  leave (facultatif) : congés payés {acquired, taken, balance} en jours.
+#}
+{%- macro money(v, decimals, dp, ts) -%}{{ v is null ? '' : v|number_format(decimals, dp, ts) }}{%- endmacro -%}
+{%- macro rate(v, dp) -%}{{ v is null ? '' : (v|number_format(v == v|round ? 0 : (v * 10 == (v * 10)|round ? 1 : 2), dp) ~ ' %') }}{%- endmacro -%}
+{%- macro days(v, dp) -%}{{ (v ?? 0)|number_format(v == v|round ? 0 : (v * 10 == (v * 10)|round ? 1 : 2), dp, '') }}{%- endmacro -%}
+{%- import _self as fmt -%}
+{%- set t = 'payroll' -%}
+<!DOCTYPE html>
+<html lang="{{ locale }}">
+<head>
+<meta charset="UTF-8">
+<title>{{ ('pdf.title')|trans({}, t, locale) }} {{ simulation|default(false) ? ('pdf.simulation')|trans({}, t, locale) : slip.number }}</title>
+<style>
+  @page { margin: 30px 34px 56px 34px; }
+  body { font-family: 'DejaVu Sans', sans-serif; font-size: 8.6px; color: #1F2937; line-height: 1.4; }
+  table { width: 100%; border-collapse: collapse; }
+  td, th { vertical-align: top; }
+  .muted { color: #6B7280; }
+  .company { font-size: 14px; font-weight: bold; color: #0F766E; }
+  .company-lines { font-size: 7.6px; color: #4B5563; }
+  .title { font-size: 18px; font-weight: bold; text-align: right; letter-spacing: .5px; }
+  .period { font-size: 10px; font-weight: bold; color: #0F766E; text-align: right; }
+  .number { font-size: 8px; text-align: right; color: #6B7280; }
+  .band { height: 3px; background: #0F766E; margin: 10px 0 10px; }
+
+  .info td { padding: 0; width: 50%; }
+  .box { border: 1px solid #E5E7EB; border-left: 3px solid #0F766E; padding: 7px 10px; }
+  .box h4 { font-size: 7px; text-transform: uppercase; letter-spacing: 1px; color: #6B7280; margin: 0 0 3px; }
+  .box .name { font-size: 11px; font-weight: bold; margin-bottom: 2px; }
+  .kv td { padding: 1px 0; }
+  .kv td.k { color: #6B7280; width: 46%; }
+
+  .grid { margin-top: 10px; }
+  .grid th { background: #F3F4F6; color: #374151; font-size: 7px; text-transform: uppercase; letter-spacing: .4px; padding: 5px; text-align: left; border-bottom: 1px solid #D1D5DB; }
+  .grid td { padding: 4px 5px; border-bottom: 1px solid #F0F1F3; }
+  .num, .grid th.num { text-align: right; white-space: nowrap; }
+  .grid tr.sub td { font-weight: bold; background: #F0FDFA; color: #134E4A; border-top: 1px solid #99F6E4; }
+  .section { font-size: 8px; font-weight: bold; color: #0F766E; text-transform: uppercase; letter-spacing: .8px; margin: 12px 0 0; }
+
+  .net { margin-top: 12px; }
+  .net td { padding: 0; }
+  .net-box { background: #0F766E; color: #FFFFFF; padding: 9px 12px; }
+  .net-box small { display: block; font-size: 7px; text-transform: uppercase; letter-spacing: 1px; color: #CCFBF1; }
+  .net-box b { font-size: 16px; }
+  .words { padding: 6px 12px 0 0; font-style: italic; font-size: 8.4px; }
+
+  .ytd { margin-top: 12px; }
+  .ytd th { font-size: 7px; text-transform: uppercase; color: #6B7280; text-align: right; padding: 3px 5px; border-bottom: 1px solid #E5E7EB; }
+  .ytd th:first-child, .ytd td:first-child { text-align: left; }
+  .ytd td { text-align: right; padding: 3px 5px; }
+
+  .legal { margin-top: 12px; font-size: 7px; color: #6B7280; }
+  .footer { position: fixed; bottom: -38px; left: 0; right: 0; border-top: 1px solid #E5E7EB; padding-top: 5px; font-size: 6.8px; color: #6B7280; text-align: center; }
+  .stamp { position: fixed; top: 320px; left: 80px; width: 560px; text-align: center; font-size: 70px; font-weight: bold; color: #0F766E; opacity: .07; transform: rotate(-24deg); }
+</style>
+</head>
+<body>
+{% if simulation|default(false) %}<div class="stamp">{{ ('pdf.simulation')|trans({}, t, locale)|upper }}</div>{% elseif slip.status == 'draft' %}<div class="stamp">{{ ('pdf.draft')|trans({}, t, locale)|upper }}</div>{% endif %}
+<div class="footer">{% if company %}<b>{{ company.name }}</b>{% if legal %} · {{ legal|join(' · ') }}{% endif %} · {% endif %}{{ ('pdf.keep')|trans({}, t, locale) }}</div>
+
+<table>
+  <tr>
+    <td style="width: 55%;">
+      {% if company %}
+        {% if logo %}<img src="{{ logo }}" alt="" style="max-height: 40px; max-width: 160px; margin-bottom: 4px;"><br>{% endif %}
+        <div class="company">{{ company.name }}</div>
+        <div class="company-lines">
+          {{ [company.address, company.city, companyCountry]|filter(v => v)|join(' · ') }}<br>
+          {% if legal %}{{ legal|join(' · ') }}{% endif %}
+        </div>
+      {% endif %}
+    </td>
+    <td style="width: 45%;">
+      <div class="title">{{ ('pdf.title')|trans({}, t, locale)|upper }}</div>
+      <div class="period">{{ run.label }}</div>
+      {% if simulation|default(false) %}<div class="number">{{ ('pdf.simulation_note')|trans({}, t, locale) }}</div>{% else %}<div class="number">{{ ('pdf.number')|trans({}, t, locale) }} {{ slip.number }}{% if run.payDate %} · {{ ('pdf.pay_date')|trans({}, t, locale) }} {{ run.payDate|date('d/m/Y') }}{% endif %}</div>{% endif %}
+    </td>
+  </tr>
+</table>
+<div class="band"></div>
+
+<table class="info">
+  <tr>
+    <td style="padding-right: 8px;">
+      <div class="box">
+        <h4>{{ ('pdf.employee')|trans({}, t, locale) }}</h4>
+        <div class="name">{{ slip.employeeName }}</div>
+        <table class="kv">
+          {% if employee and employee.employeeNumber %}<tr><td class="k">{{ ('pdf.matricule')|trans({}, t, locale) }}</td><td>{{ employee.employeeNumber }}</td></tr>{% endif %}
+          {% if slip.jobTitle %}<tr><td class="k">{{ ('pdf.job')|trans({}, t, locale) }}</td><td>{{ slip.jobTitle }}</td></tr>{% endif %}
+          {% if employee and employee.department %}<tr><td class="k">{{ ('pdf.department')|trans({}, t, locale) }}</td><td>{{ employee.department.name }}</td></tr>{% endif %}
+          {% if slip.socialSecurityNumber %}<tr><td class="k">{{ ('pdf.social_number')|trans({'%organization%': policy.socialLabel}, t, locale) }}</td><td>{{ slip.socialSecurityNumber }}</td></tr>{% endif %}
+        </table>
+      </div>
+    </td>
+    <td style="padding-left: 8px;">
+      <div class="box">
+        <h4>{{ ('pdf.contract')|trans({}, t, locale) }}</h4>
+        <table class="kv">
+          {% if employee and employee.hireDate %}<tr><td class="k">{{ ('pdf.hire_date')|trans({}, t, locale) }}</td><td>{{ employee.hireDate|date('d/m/Y') }}</td></tr>{% endif %}
+          <tr><td class="k">{{ ('pdf.seniority')|trans({}, t, locale) }}</td><td>{{ ('pdf.years')|trans({'%count%': slip.seniorityYears}, t, locale) }}</td></tr>
+          {% if slip.taxParts is not null %}<tr><td class="k">{{ ('pdf.parts')|trans({}, t, locale) }}</td><td>{{ slip.taxParts|number_format(slip.taxParts == slip.taxParts|round ? 0 : 1, decimalPoint) }}</td></tr>{% endif %}
+          {% if slip.presenceRate < 100 %}<tr><td class="k">{{ ('pdf.presence')|trans({}, t, locale) }}</td><td>{{ fmt.rate(slip.presenceRate, decimalPoint) }}</td></tr>{% endif %}
+          {% if slip.payMethod %}<tr><td class="k">{{ ('pdf.pay_method')|trans({}, t, locale) }}</td><td>{{ ('method.' ~ slip.payMethod.value)|trans({}, t, locale) }}</td></tr>{% endif %}
+          {% if leave is defined and leave and (leave.acquired or leave.taken or leave.balance) %}<tr><td class="k">{{ ('pdf.leave')|trans({}, t, locale) }}</td><td>{{ ('pdf.leave_detail')|trans({'%acquired%': fmt.days(leave.acquired, decimalPoint), '%taken%': fmt.days(leave.taken, decimalPoint), '%balance%': fmt.days(leave.balance, decimalPoint)}, t, locale) }}</td></tr>{% endif %}
+        </table>
+      </div>
+    </td>
+  </tr>
+</table>
+
+<table class="grid">
+  <thead>
+    <tr>
+      <th>{{ ('pdf.col.item')|trans({}, t, locale) }}</th>
+      <th class="num">{{ ('pdf.col.base')|trans({}, t, locale) }}</th>
+      <th class="num">{{ ('pdf.col.rate')|trans({}, t, locale) }}</th>
+      <th class="num">{{ ('pdf.col.earning')|trans({}, t, locale) }}</th>
+      <th class="num">{{ ('pdf.col.deduction')|trans({}, t, locale) }}</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for l in earnings %}
+      <tr><td>{{ l.label }}</td><td class="num">{{ fmt.money(l.base, decimals, decimalPoint, thousandsSep) }}</td><td class="num">{{ fmt.rate(l.rate, decimalPoint) }}</td><td class="num">{{ fmt.money(l.amount, decimals, decimalPoint, thousandsSep) }}</td><td></td></tr>
+    {% endfor %}
+    <tr class="sub"><td>{{ ('pdf.gross')|trans({}, t, locale) }}</td><td></td><td></td><td class="num">{{ fmt.money(slip.grossSalary, decimals, decimalPoint, thousandsSep) }}</td><td></td></tr>
+    <tr><td class="muted">{{ ('pdf.taxable')|trans({}, t, locale) }}</td><td class="num muted">{{ fmt.money(slip.taxableGross, decimals, decimalPoint, thousandsSep) }}</td><td></td><td></td><td></td></tr>
+    {% for l in deductions %}
+      <tr><td>{{ l.label }}</td><td class="num">{{ fmt.money(l.base, decimals, decimalPoint, thousandsSep) }}</td><td class="num">{{ fmt.rate(l.rate, decimalPoint) }}</td><td></td><td class="num">{{ fmt.money(l.amount, decimals, decimalPoint, thousandsSep) }}</td></tr>
+    {% endfor %}
+    <tr class="sub"><td>{{ ('pdf.total_deductions')|trans({}, t, locale) }}</td><td></td><td></td><td></td><td class="num">{{ fmt.money(slip.totalDeductions, decimals, decimalPoint, thousandsSep) }}</td></tr>
+  </tbody>
+</table>
+
+<table class="net">
+  <tr>
+    <td style="width: 60%;" class="words">
+      {% if netInWords %}<span class="muted">{{ ('pdf.net_words')|trans({}, t, locale) }}</span><br>{{ netInWords }}{% endif %}
+    </td>
+    <td style="width: 40%;">
+      <div class="net-box"><small>{{ ('pdf.net')|trans({}, t, locale) }}</small><b>{{ fmt.money(slip.netSalary, decimals, decimalPoint, thousandsSep) }} {{ currency }}</b></div>
+    </td>
+  </tr>
+</table>
+
+<div class="section">{{ ('pdf.employer')|trans({}, t, locale) }}</div>
+<table class="grid" style="margin-top: 4px;">
+  <thead>
+    <tr>
+      <th>{{ ('pdf.col.item')|trans({}, t, locale) }}</th>
+      <th class="num">{{ ('pdf.col.base')|trans({}, t, locale) }}</th>
+      <th class="num">{{ ('pdf.col.rate')|trans({}, t, locale) }}</th>
+      <th class="num">{{ ('pdf.col.amount')|trans({}, t, locale) }}</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for l in employer %}
+      <tr><td>{{ l.label }}</td><td class="num">{{ fmt.money(l.base, decimals, decimalPoint, thousandsSep) }}</td><td class="num">{{ fmt.rate(l.rate, decimalPoint) }}</td><td class="num">{{ fmt.money(l.amount, decimals, decimalPoint, thousandsSep) }}</td></tr>
+    {% endfor %}
+    <tr class="sub"><td>{{ ('pdf.employer_total')|trans({}, t, locale) }}</td><td></td><td></td><td class="num">{{ fmt.money(slip.employerCharges, decimals, decimalPoint, thousandsSep) }}</td></tr>
+    <tr class="sub"><td>{{ ('pdf.total_cost')|trans({}, t, locale) }}</td><td></td><td></td><td class="num">{{ fmt.money(slip.totalCost, decimals, decimalPoint, thousandsSep) }}</td></tr>
+  </tbody>
+</table>
+
+{% if ytd %}
+<table class="ytd">
+  <thead><tr>
+    <th>{{ ('pdf.ytd')|trans({'%year%': run.periodStart|date('Y')}, t, locale) }}</th>
+    <th>{{ ('pdf.gross')|trans({}, t, locale) }}</th>
+    <th>{{ ('pdf.taxable')|trans({}, t, locale) }}</th>
+    <th>{{ policy.incomeTaxLabel }}</th>
+    <th>{{ policy.socialLabel }}</th>
+    <th>{{ ('pdf.net')|trans({}, t, locale) }}</th>
+  </tr></thead>
+  <tbody><tr>
+    <td></td>
+    <td>{{ fmt.money(ytd.gross, decimals, decimalPoint, thousandsSep) }}</td>
+    <td>{{ fmt.money(ytd.taxable, decimals, decimalPoint, thousandsSep) }}</td>
+    <td>{{ fmt.money(ytd.tax, decimals, decimalPoint, thousandsSep) }}</td>
+    <td>{{ fmt.money(ytd.social, decimals, decimalPoint, thousandsSep) }}</td>
+    <td>{{ fmt.money(ytd.net, decimals, decimalPoint, thousandsSep) }}</td>
+  </tr></tbody>
+</table>
+{% endif %}
+
+<p class="legal">{{ ('pdf.printed')|trans({'%date%': printedAt}, t, locale) }}</p>
+</body>
+</html>

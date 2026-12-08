@@ -1,0 +1,26 @@
+agenda:
+  busy: Busy
+  event:
+    not_found: Event not found.
+  title:
+    required: Give the event a title.
+  text:
+    too_long: This text is too long.
+  video:
+    invalid: The video call link must be a web address (https://…).
+  period:
+    invalid: The end must come after the start.
+    too_long: An event lasts %max% days at most.
+  recurrence:
+    invalid: Unknown repetition.
+    until: The repetition must end after the first day.
+  occurrence:
+    unknown: This occurrence does not exist.
+  response:
+    invalid: Unknown answer (accept, maybe or decline).
+  record:
+    not_found: Record not found or not accessible.
+  notify:
+    invited: "I'm inviting you: %title%, on %when%."
+    moved: "New time for “%title%”: %when%."
+    cancelled: "“%title%” (%when%) is cancelled."

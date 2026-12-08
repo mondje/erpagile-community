@@ -1,0 +1,27 @@
+# Contexte des images : ni secrets, ni dépendances locales, ni données.
+.git
+.github
+vendor
+var
+node_modules
+config/jwt/*.pem
+.env.local
+.env.*.local
+.env.prod
+*.key
+public/uploads
+tests/_output
+deploy/.env
+# Developer-only files: never shipped in images
+tests
+CLAUDE.md
+*.md
+!docs/**
+!src/**/Guide/*.md
+!src/Core/Guide/Content/*.md
+.php-cs-fixer*
+phpunit.xml.dist
+.phpunit.result.cache
+qodana.yaml
+.idea
+.claude
