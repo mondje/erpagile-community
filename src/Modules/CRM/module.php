@@ -5,7 +5,7 @@ return [
     'name' => 'CRM',
     'description' => 'Prospects, contacts, clients, pipeline d\'opportunités, devis, commandes et catalogue',
     'version_code' => '2026.04.09',
-    'version' => '1.4.2',
+    'version' => '1.4.3',
     'license' => 'LicenseRef-ERPAgile-Freemium',
 
     'distribution' => [
@@ -14,8 +14,8 @@ return [
 
     'author' => [
         'name' => 'ERP Agile',
-        'email' => 'contact@erp-agile.com',
-        'website' => 'https://erp-agile.com',
+        'email' => 'contact@erpagile.com',
+        'website' => 'https://erpagile.com',
         'logo' => '/assets/authors/erp-agile.png',
     ],
 

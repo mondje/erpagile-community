@@ -162,7 +162,11 @@ final class BackupService
             $this->run(['pg_restore', '--no-owner', '--no-privileges', '--single-transaction', '--exit-on-error', '--dbname='.$db['dbname'], ...$this->connectionArgs($db, false), $work.'/database.dump'], $db['password'], 3600);
 
             if (is_dir($work.'/uploads')) {
-                $this->fs->remove($this->uploadsPath);
+                // Empty the folder rather than delete it: in Docker it is a
+                // mounted volume, which cannot be removed ("resource busy").
+                if (is_dir($this->uploadsPath)) {
+                    $this->fs->remove(new \FilesystemIterator($this->uploadsPath));
+                }
                 $this->fs->mirror($work.'/uploads', $this->uploadsPath);
             }
 

@@ -14,7 +14,7 @@ x-app-env: &app-env
   MAILER_FROM: ${MAILER_FROM:-ERP Agile <no-reply@localhost>}
   APP_FRONTEND_URL: ${PUBLIC_URL:-http://localhost}
   APP_DOWNLOADS_URL: ${DOWNLOADS_URL:-https://github.com/mondje/erpagile/releases/latest}
-  APP_PRODUCT_SITE: ${PRODUCT_SITE:-https://github.com/mondje/erpagile}
+  APP_PRODUCT_SITE: ${PRODUCT_SITE:-https://erpagile.com}
   CORS_ALLOW_ORIGIN: ${CORS_ALLOW_ORIGIN:-^$}
   TRUSTED_PROXIES: 127.0.0.1,10.0.0.0/8,172.16.0.0/12,192.168.0.0/16
   MARKETPLACE_URL: ${MARKETPLACE_URL:-}
