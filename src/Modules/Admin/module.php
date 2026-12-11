@@ -17,7 +17,7 @@
 return [
     'code' => 'admin',
     'name' => 'Administration',
-    'version' => '1.3.1',
+    'version' => '1.3.2',
     'license' => 'LGPL-3.0-or-later',
     'icon' => 'shield',
     'route' => '/admin',

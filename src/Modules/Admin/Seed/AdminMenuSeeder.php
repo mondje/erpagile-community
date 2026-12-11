@@ -26,6 +26,7 @@ class AdminMenuSeeder
             ['code' => 'devices', 'label' => 'Connecter un appareil', 'route' => '/admin/devices', 'permission' => 'view_users', 'icon' => 'device-mobile'],
             ['code' => 'maintenance', 'label' => 'Maintenance', 'route' => '/admin/maintenance', 'permission' => 'manage_maintenance', 'icon' => 'tool'],
             ['code' => 'schedule', 'label' => 'Tâches automatiques', 'route' => '/admin/schedule', 'permission' => 'manage_maintenance', 'icon' => 'clock'],
+            ['code' => 'integrations', 'label' => 'API et webhooks', 'route' => '/admin/api', 'permission' => 'manage_integrations', 'icon' => 'api'],
         ]],
     ];
 

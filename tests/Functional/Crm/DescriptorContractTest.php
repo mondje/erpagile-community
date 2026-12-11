@@ -22,7 +22,7 @@ use App\Tests\Functional\ApiTestCase;
 final class DescriptorContractTest extends ApiTestCase
 {
     /** Écrans du socle frontend, hors moteur de vues (pas de descripteur attendu). */
-    private const FRONTEND_PAGES = ['/admin/apps', '/admin/devices', '/admin/maintenance', '/admin/schedule', '/admin/import', '/accounting/bank-reconciliation', '/accounting/reconciliation', '/payroll/simulation', '/restaurant/pos', '/restaurant/kitchen', '/retail/checkout', '/ticketing/sell', '/ticketing/gate', '/pharmacy/counter', '/pharmacy/reorder', '/pharmacy/receive', '/discuss', '/agenda', '/documents'];
+    private const FRONTEND_PAGES = ['/admin/apps', '/admin/devices', '/admin/maintenance', '/admin/schedule', '/admin/api', '/admin/import', '/accounting/bank-reconciliation', '/accounting/reconciliation', '/payroll/simulation', '/restaurant/pos', '/restaurant/kitchen', '/retail/checkout', '/ticketing/sell', '/ticketing/gate', '/pharmacy/counter', '/pharmacy/reorder', '/pharmacy/receive', '/discuss', '/agenda', '/documents'];
 
     /** Route de menu → [module, ressource, type de vue]. */
     private static function target(string $route): array

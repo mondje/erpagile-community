@@ -28,6 +28,10 @@ security:
             stateless: true
             user_checker: App\Security\UserChecker
             jwt: ~
+            # Public API: X-Api-Key header (eak_…), the request runs as the key's user.
+            custom_authenticators:
+                - App\Security\ApiKeyAuthenticator
+            entry_point: jwt
 
         dev:
             pattern: ^/(_(profiler|wdt)|css|images|js)/

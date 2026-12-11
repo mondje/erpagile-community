@@ -9,3 +9,5 @@ portal:
   ticket_created: '%customer% a ouvert la demande %number% depuis son espace client : « %subject% »'
 recurring:
   incident: 'Contrat %number% (%name%) : %reason%'
+webhook:
+  disabled: '⚠️ Le webhook « %name% » a été désactivé après des échecs répétés. Vérifiez l''adresse puis réactivez-le.'

@@ -405,3 +405,19 @@ chatter:
   notify:
     mention: '📌 You were mentioned on “%record%”: %excerpt%'
     activity: '🗓️ Activity for you on “%record%”: %excerpt%'
+api:
+  key_refused: 'API key refused: unknown, revoked or expired key, or deactivated account.'
+  key_not_allowed: 'This operation is not allowed with an API key.'
+  key_read_only: 'This API key is read-only.'
+  rate_limited: 'Too many requests with this API key: try again in a minute.'
+  name_required: 'Give the key a name (120 characters at most).'
+  user_required: 'Choose an active user: the key acts with their rights.'
+  expiry_invalid: 'The expiry date must be today or later.'
+webhook:
+  name_required: 'Give the webhook a name (120 characters at most).'
+  url_required: 'Enter the address that will receive the events (500 characters at most).'
+  url_invalid: 'Unreadable address: it must start with https:// (no user name or password).'
+  url_https: 'Use an https:// address. Plain http:// is only allowed towards this server or the local network.'
+  events_required: 'Choose at least one event.'
+  event_invalid: 'Unknown event: {{ event }}.'
+  disabled_test: 'This webhook is disabled: enable it again to test it.'

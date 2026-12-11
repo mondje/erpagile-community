@@ -406,3 +406,19 @@ chatter:
   notify:
     mention: '📌 Vous êtes mentionné sur « %record% » : %excerpt%'
     activity: '🗓️ Activité pour vous sur « %record% » : %excerpt%'
+api:
+  key_refused: 'Clé d''API refusée : inconnue, révoquée, expirée, ou compte désactivé.'
+  key_not_allowed: 'Cette opération n''est pas permise avec une clé d''API.'
+  key_read_only: 'Cette clé d''API est en lecture seule.'
+  rate_limited: 'Trop de requêtes avec cette clé d''API : réessayez dans une minute.'
+  name_required: 'Donnez un nom à la clé (120 caractères au plus).'
+  user_required: 'Choisissez un utilisateur actif : la clé agit avec ses droits.'
+  expiry_invalid: 'La date d''expiration doit être aujourd''hui ou plus tard.'
+webhook:
+  name_required: 'Donnez un nom au webhook (120 caractères au plus).'
+  url_required: 'Saisissez l''adresse qui recevra les événements (500 caractères au plus).'
+  url_invalid: 'Adresse illisible : elle doit commencer par https:// (sans identifiant ni mot de passe).'
+  url_https: 'Utilisez une adresse en https://. Le http:// n''est permis que vers ce serveur ou le réseau local.'
+  events_required: 'Choisissez au moins un événement.'
+  event_invalid: 'Événement inconnu : {{ event }}.'
+  disabled_test: 'Ce webhook est désactivé : réactivez-le pour l''essayer.'

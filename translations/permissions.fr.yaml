@@ -77,6 +77,7 @@ resource:
   attendances: 'Présences'
   audit: 'Journal d''audit'
   maintenance: 'Maintenance du serveur'
+  integrations: 'API et webhooks'
   imports: 'Import de données'
   campaigns: 'Campagnes'
   companies: 'Sociétés'

@@ -1,4 +1,8 @@
 job:
+  webhooks:
+    deliver:
+      label: "Webhook delivery"
+      help: "Sends again the events a webhook did not accept (retries up to 24 h), and removes history older than 30 days."
   notifications:
     purge:
       label: "Notifications clean-up"
@@ -52,3 +56,6 @@ notifications:
 demo:
   started: "Reset started: the demo will be back in a few minutes."
   disabled: "Not a demo instance: nothing to do."
+webhooks:
+  sent: "%delivered% delivered, %retried% to retry, %failed% failed."
+  nothing: "No webhook delivery to retry."

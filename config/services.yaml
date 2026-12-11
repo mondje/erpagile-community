@@ -7,6 +7,8 @@ parameters:
     doctrine_behaviors_blameable_user_class: App\Entity\User
     doctrine_behaviors_bserlameable_user_entity: App\Entity\User
     app.modules_path: '%kernel.project_dir%/src/Modules'
+    # Public API: requests per minute and per key (X-Api-Key).
+    api_rate_limit: 120
     # Fichiers déposés par les utilisateurs (sauvegardés par erpagile:backup).
     app.uploads_path: '%kernel.project_dir%/public/uploads'
     profile_photos_directory: '%app.uploads_path%/profile_photos'
@@ -92,3 +94,15 @@ services:
         arguments:
             - '@security.token_storage'
             - '@doctrine.orm.entity_manager'
+
+when@test:
+    services:
+        # Webhooks are never sent over the network by the tests.
+        app.webhook_test_client:
+            class: Symfony\Component\HttpClient\MockHttpClient
+            factory: ['App\Tests\Support\WebhookReceiver', 'client']
+        App\Core\Webhook\WebhookDispatcher:
+            autowire: true
+            autoconfigure: true
+            arguments:
+                $http: '@app.webhook_test_client'

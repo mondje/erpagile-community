@@ -1,4 +1,8 @@
 job:
+  webhooks:
+    deliver:
+      label: "Envoi des webhooks"
+      help: "Renvoie les événements dont le webhook n'a pas répondu (relances jusqu'à 24 h), et supprime l'historique de plus de 30 jours."
   notifications:
     purge:
       label: "Ménage des notifications"
@@ -52,3 +56,6 @@ notifications:
 demo:
   started: "Remise à zéro lancée : la démonstration revient dans quelques minutes."
   disabled: "Instance hors mode démonstration : rien à faire."
+webhooks:
+  sent: "%delivered% envoyé(s), %retried% à relancer, %failed% en échec."
+  nothing: "Aucun webhook à relancer."
