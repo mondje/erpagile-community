@@ -310,6 +310,7 @@ marketplace:
   subscription_required: 'The "%code%" module needs an active subscription to be downloaded or updated: subscribe from your Marketplace customer area.'
   maintenance_required: 'A version of the "%code%" module was released after your maintenance ended: renew the maintenance from your Marketplace customer area to receive it.'
   token_refused: 'The Marketplace refuses the token of this installation (MARKETPLACE_TOKEN): check it in your customer area.'
+  trial_limit: 'Too many free trials were requested from this address: contact the publisher to extend your trial.'
   not_configured: 'The Marketplace is not configured (MARKETPLACE_URL, MARKETPLACE_TOKEN, MARKETPLACE_PUBLIC_KEYS).'
   not_installed: 'The "%code%" module is not installed.'
   update_failed: 'Updating the "%code%" module failed: the previous version was put back. Details in the server log.'

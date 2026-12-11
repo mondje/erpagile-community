@@ -41,7 +41,10 @@ RUN composer install --no-dev --no-scripts --no-autoloader --prefer-dist --no-in
 COPY . .
 # --optimize-autoloader, jamais --classmap-authoritative : un module téléchargé
 # depuis le Marketplace ajoute des classes que seul le chargement PSR-4 trouve.
-RUN composer dump-autoload --no-dev --optimize \
+# Publisher tools (key generation, licence issuing, module packaging) never
+# ship to customers: they belong to the publisher's own checkout.
+RUN rm -f src/Command/LicenseIssueCommand.php src/Command/MarketplaceKeygenCommand.php src/Command/PackageModuleCommand.php \
+    && composer dump-autoload --no-dev --optimize \
     && rm -rf var/* tests docker/php .env.dev .env.test \
     && mkdir -p var public/uploads config/jwt
 # Official Marketplace known at build time: Premium modules (commercial licence)
@@ -63,6 +66,13 @@ ENV APP_ENV=prod APP_DEBUG=0 ERPAGILE_IMAGE=1 \
     ERPAGILE_MARKETPLACE_URL=$ERPAGILE_MARKETPLACE_URL \
     ERPAGILE_MARKETPLACE_PUBLIC_KEYS=$ERPAGILE_MARKETPLACE_PUBLIC_KEYS
 COPY --from=build /var/www/app /var/www/app
+# Official keys pinned in the image, outside the environment and the volumes:
+# licences are only accepted when signed by the publisher (MarketplaceConfig).
+RUN if [ -n "$ERPAGILE_MARKETPLACE_PUBLIC_KEYS" ]; then \
+        mkdir -p /usr/local/etc/erpagile \
+        && echo "$ERPAGILE_MARKETPLACE_PUBLIC_KEYS" | tr ',' '\n' | sed 's/^ *//;s/ *$//' > /usr/local/etc/erpagile/official-keys \
+        && chmod 444 /usr/local/etc/erpagile/official-keys; \
+    fi
 # Modules livrés avec cette version : recopiés au démarrage dans le volume des
 # modules (src/Modules), qui garde aussi ceux téléchargés depuis le Marketplace.
 RUN mkdir -p /opt/erpagile && cp -a src/Modules /opt/erpagile/modules \

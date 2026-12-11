@@ -22,6 +22,7 @@ final class MarketplaceContractTest extends TestCase
     private const LICENSE = 'EAL1.eyJpZCI6IkxJQy1DT05UUkFDVC0xIiwiaW5zdGFuY2UiOiIzZjBjNWQyZS04YTQxLTRjN2UtOWIxYS0yZDVlNmY3YThiOWMiLCJjdXN0b21lciI6IlNvY2nDqXTDqSBJdm9pcmllbm5lIGRlIE7DqWdvY2UiLCJpc3N1ZWRBdCI6IjIwMjYtMTAtMDYiLCJncmFjZURheXMiOjE1LCJtb2R1bGVzIjpbeyJjb2RlIjoiY3JtIiwiZXhwaXJlc0F0IjoiMjAyNy0wNC0wMSJ9LHsiY29kZSI6InBheXJvbGwiLCJleHBpcmVzQXQiOiIyMDI3LTEwLTA2In1dfQ.JGSyiZ-K2j23HzbOosulrc_ohw41e7bQi6hs3ZTXZSIm4N0c9rvgIDmQe-BpfV6yRcygponG6EgPpjjG6qtfCQ';
     private const OWNERSHIP_DATED = 'EAL1.eyJpZCI6IkxJQy1DT05UUkFDVC0yIiwiaW5zdGFuY2UiOiIzZjBjNWQyZS04YTQxLTRjN2UtOWIxYS0yZDVlNmY3YThiOWMiLCJjdXN0b21lciI6IkjDtHRlbCBMYWd1bmUiLCJpc3N1ZWRBdCI6IjIwMjYtMTAtMjkiLCJncmFjZURheXMiOjE1LCJtb2R1bGVzIjpbXSwib3duZXJzaGlwIjp7InVudGlsIjoiMjAyNy0wNi0zMCJ9fQ._-7JKzFUuFcIaLIKQipSdshUyxaVZysUmap3vyAvT7c0GXUnKolK3ZVaEzH9AWlpGRPIouO3jguNGssxjBlEBA';
     private const OWNERSHIP_PERPETUAL = 'EAL1.eyJpZCI6IkxJQy1DT05UUkFDVC0zIiwiaW5zdGFuY2UiOiIzZjBjNWQyZS04YTQxLTRjN2UtOWIxYS0yZDVlNmY3YThiOWMiLCJjdXN0b21lciI6IkjDtHRlbCBMYWd1bmUiLCJpc3N1ZWRBdCI6IjIwMjYtMTAtMjkiLCJncmFjZURheXMiOjE1LCJtb2R1bGVzIjpbeyJjb2RlIjoicGF5cm9sbCIsImV4cGlyZXNBdCI6IjIwMjctMTAtMDYifV0sIm93bmVyc2hpcCI6eyJ1bnRpbCI6bnVsbH19.XPo_pitdD9Y00KlEmBK4HjWpytzjK11-seYRachzt-BPrzD0IXWF6av6ocBgg5qGoxRDvgwiKv98qFKPGReeDw';
+    private const TRIAL_RENEWABLE = 'EAL1.eyJpZCI6IkxJQy1DT05UUkFDVC00IiwiaW5zdGFuY2UiOiIzZjBjNWQyZS04YTQxLTRjN2UtOWIxYS0yZDVlNmY3YThiOWMiLCJjdXN0b21lciI6IkjDtHRlbCBMYWd1bmUiLCJpc3N1ZWRBdCI6IjIwMjYtMTAtMDYiLCJncmFjZURheXMiOjE1LCJtb2R1bGVzIjpbeyJjb2RlIjoiaG90ZWwiLCJleHBpcmVzQXQiOiIyMDI2LTExLTA1IiwidHJpYWwiOnRydWV9LHsiY29kZSI6InBheXJvbGwiLCJleHBpcmVzQXQiOiIyMDI3LTEwLTA2In1dLCJ2YWxpZFVudGlsIjoiMjAyNi0xMS0xMCJ9.Or-_DBeYxw98a4HaYa1d7WYHsGpmOaalGqsu3GwMDwvQB-TbIZa3CaZELS5QXPl3wQwEw7Ya2IObJ55lFYF4Bw';
     private const PACKAGE_SHA256 = 'bf79cb3bcc4cc78875404ba70306f017f3a3e3fefd0002e38daec5c8b1e9e82a';
     private const PACKAGE_SIGNATURE = 'eE218c5MbkawrbGid6ZN/dTT+pMmjJqfe+iQjKUA/X2P1rwWFPiIdzsTiUFdBDsc3uWTshpzQdfN92otT5/+DA==';
 
@@ -47,6 +48,14 @@ final class MarketplaceContractTest extends TestCase
         $perpetual = LicenseToken::verify(self::OWNERSHIP_PERPETUAL, [base64_decode(self::PUBLIC_KEY)]);
         self::assertSame(['until' => null], $perpetual['ownership']);
         self::assertSame(['payroll'], array_keys($perpetual['modules']));
+    }
+
+    public function testUneLicenceEnLigneAvecEssaiSeRelit(): void
+    {
+        $payload = LicenseToken::verify(self::TRIAL_RENEWABLE, [base64_decode(self::PUBLIC_KEY)]);
+        self::assertSame(['hotel'], $payload['trials']);
+        self::assertSame(['hotel' => '2026-11-05', 'payroll' => '2027-10-06'], array_map(static fn (\DateTimeImmutable $d) => $d->format('Y-m-d'), $payload['modules']));
+        self::assertSame('2026-11-10', $payload['validUntil']?->format('Y-m-d'));
     }
 
     public function testUneArchiveSigneeParLeMarketplaceEstAcceptee(): void

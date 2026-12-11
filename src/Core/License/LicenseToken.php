@@ -20,8 +20,16 @@ namespace App\Core\License;
  *     "issuedAt": "2026-10-06",
  *     "graceDays": 15,                    délai après l'échéance avant la lecture seule
  *     "modules": [{"code": "payroll", "expiresAt": "2027-10-06"}],
- *     "ownership": {"until": "2027-06-30"}    facultatif : licence d'acquisition
+ *     "ownership": {"until": "2027-06-30"},   facultatif : licence d'acquisition
+ *     "validUntil": "2026-11-10"              facultatif : the token itself stops here
  *   }
+ *
+ * `validUntil` (optional): licences served online are short-lived and renewed
+ * automatically (LicenseSync); past this date the token no longer opens
+ * anything, whatever its modules' expiry, until a fresh one is fetched. Keys
+ * handed over offline carry none. A module entry may carry `"trial": true`:
+ * a free trial started on the Marketplace (expiresAt = end of the trial, no
+ * grace).
  *
  * Licence d'acquisition (`ownership`) : le logiciel est acheté, tous les
  * modules payants présents et à venir sont ouverts sans abonnement, pour
@@ -42,7 +50,7 @@ final class LicenseToken
     /**
      * @param list<string> $publicKeys clés publiques brutes de confiance
      *
-     * @return array{id: string, instance: string, customer: ?string, issuedAt: \DateTimeImmutable, graceDays: int, modules: array<string, \DateTimeImmutable>, ownership: array{until: ?\DateTimeImmutable}|null}
+     * @return array{id: string, instance: string, customer: ?string, issuedAt: \DateTimeImmutable, graceDays: int, modules: array<string, \DateTimeImmutable>, ownership: array{until: ?\DateTimeImmutable}|null, validUntil: ?\DateTimeImmutable, trials: list<string>}
      */
     public static function verify(string $token, array $publicKeys): array
     {
@@ -91,7 +99,16 @@ final class LicenseToken
             throw new LicenseException('license.malformed');
         }
 
+        $validUntil = null;
+        if (null !== ($data['validUntil'] ?? null)) {
+            $validUntil = self::date($data['validUntil']);
+            if (null === $validUntil || $validUntil < $issuedAt) {
+                throw new LicenseException('license.malformed');
+            }
+        }
+
         $modules = [];
+        $trials = [];
         foreach ($data['modules'] as $module) {
             $code = is_array($module) ? (string) ($module['code'] ?? '') : '';
             $expires = is_array($module) ? self::date($module['expiresAt'] ?? null) : null;
@@ -99,11 +116,14 @@ final class LicenseToken
                 throw new LicenseException('license.malformed');
             }
             $modules[$code] = $expires;
+            if (true === ($module['trial'] ?? false)) {
+                $trials[] = $code;
+            }
         }
 
         $customer = isset($data['customer']) ? mb_substr(trim((string) $data['customer']), 0, 255) : null;
 
-        return ['id' => $id, 'instance' => $instance, 'customer' => '' === $customer ? null : $customer, 'issuedAt' => $issuedAt, 'graceDays' => $grace, 'modules' => $modules, 'ownership' => $ownership];
+        return ['id' => $id, 'instance' => $instance, 'customer' => '' === $customer ? null : $customer, 'issuedAt' => $issuedAt, 'graceDays' => $grace, 'modules' => $modules, 'ownership' => $ownership, 'validUntil' => $validUntil, 'trials' => $trials];
     }
 
     /**
@@ -112,8 +132,9 @@ final class LicenseToken
      * @param array<string, string> $modules   code => date d'échéance (AAAA-MM-JJ)
      * @param string|false|null     $ownership licence d'acquisition : échéance AAAA-MM-JJ, null = sans
      *                                         échéance, false = pas d'acquisition (abonnements seuls)
+     * @param list<string>          $trials    modules whose entry is a free trial
      */
-    public static function issue(string $secretKeyBase64, string $id, string $instance, array $modules, ?string $customer = null, ?string $issuedAt = null, int $graceDays = 15, string|false|null $ownership = false): string
+    public static function issue(string $secretKeyBase64, string $id, string $instance, array $modules, ?string $customer = null, ?string $issuedAt = null, int $graceDays = 15, string|false|null $ownership = false, ?string $validUntil = null, array $trials = []): string
     {
         $secret = base64_decode(trim($secretKeyBase64), true);
         if (false === $secret || SODIUM_CRYPTO_SIGN_SECRETKEYBYTES !== strlen($secret)) {
@@ -126,10 +147,13 @@ final class LicenseToken
             'customer' => $customer,
             'issuedAt' => $issuedAt ?? (new \DateTimeImmutable('today'))->format('Y-m-d'),
             'graceDays' => $graceDays,
-            'modules' => array_map(static fn (string $code, string $expires) => ['code' => $code, 'expiresAt' => $expires], array_keys($modules), array_values($modules)),
+            'modules' => array_map(static fn (string $code, string $expires) => ['code' => $code, 'expiresAt' => $expires] + (in_array($code, $trials, true) ? ['trial' => true] : []), array_keys($modules), array_values($modules)),
         ];
         if (false !== $ownership) {
             $payload['ownership'] = ['until' => $ownership];
+        }
+        if (null !== $validUntil) {
+            $payload['validUntil'] = $validUntil;
         }
         $body = self::encode((string) json_encode($payload, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_THROW_ON_ERROR));
 

@@ -24,12 +24,26 @@ use Symfony\Component\DependencyInjection\Attribute\Autowire;
  * time): an installation is connected out of the box, its own MARKETPLACE_*
  * settings win, and MARKETPLACE_URL=off disconnects it (offline sites).
  *
+ * Licences are verified with the publisher's official keys only, when the
+ * image carries them (OFFICIAL_KEYS_FILE, written at build time, outside the
+ * environment): an installation can point to another Marketplace for module
+ * archives, but cannot trust a key of its own to issue itself licences.
+ * Without that file (development, self-built server), MARKETPLACE_PUBLIC_KEYS
+ * is used for both.
+ *
  * @author N'guessan N'cho N'tamon Stéphane <lazapap2018@gmail.com>
  */
 final class MarketplaceConfig
 {
+    /** Official public keys of the publisher, written by the image build (one base64 key per line). */
+    public const OFFICIAL_KEYS_FILE = '/usr/local/etc/erpagile/official-keys';
+
     /** @var list<string> clés publiques brutes (32 octets) */
     public readonly array $publicKeys;
+    /** @var list<string> keys trusted for licences (the official ones when the image pins them) */
+    public readonly array $licenseKeys;
+    /** The image pins the official keys: licences can only come from the publisher. */
+    public readonly bool $pinned;
     public readonly string $url;
     public readonly ?string $token;
     /** Une clé mal formée bloque le téléchargement, sans empêcher le reste de l'application de démarrer. */
@@ -41,6 +55,7 @@ final class MarketplaceConfig
         #[Autowire('%env(default::MARKETPLACE_PUBLIC_KEYS)%')] ?string $publicKeys = null,
         #[Autowire('%env(default::ERPAGILE_MARKETPLACE_URL)%')] ?string $defaultUrl = null,
         #[Autowire('%env(default::ERPAGILE_MARKETPLACE_PUBLIC_KEYS)%')] ?string $defaultPublicKeys = null,
+        string $officialKeysFile = self::OFFICIAL_KEYS_FILE,
     ) {
         $url = trim((string) $url);
         if ('off' === strtolower($url)) {
@@ -56,20 +71,35 @@ final class MarketplaceConfig
         $this->url = rtrim($url, '/');
         $this->token = '' === trim((string) $token) ? null : trim((string) $token);
 
+        $keys = self::parseKeys((string) $publicKeys, $invalid);
+        $this->invalidKey = $invalid;
+
+        $official = is_file($officialKeysFile) ? self::parseKeys(str_replace("\n", ',', (string) file_get_contents($officialKeysFile)), $ignored) : [];
+        $this->pinned = [] !== $official;
+        // Official keys always sign the official modules, whatever Marketplace is set.
+        $this->publicKeys = array_values(array_unique([...$official, ...$keys]));
+        $this->licenseKeys = $this->pinned ? $official : $keys;
+    }
+
+    /** @return list<string> raw keys; $invalid tells whether a malformed key was met */
+    private static function parseKeys(string $list, ?bool &$invalid = null): array
+    {
+        $invalid = false;
         $keys = [];
-        foreach (explode(',', (string) $publicKeys) as $encoded) {
+        foreach (explode(',', $list) as $encoded) {
             $encoded = trim($encoded);
             if ('' === $encoded) {
                 continue;
             }
             $raw = base64_decode($encoded, true);
             if (false === $raw || SODIUM_CRYPTO_SIGN_PUBLICKEYBYTES !== strlen($raw)) {
-                $this->invalidKey = true;
+                $invalid = true;
                 continue;
             }
             $keys[] = $raw;
         }
-        $this->publicKeys = $keys;
+
+        return $keys;
     }
 
     /**

@@ -40,6 +40,12 @@ class MarketplaceClient
         return $this->config->isEnabled();
     }
 
+    /** Access token of this installation (null: not registered on the Marketplace). */
+    public function token(): ?string
+    {
+        return $this->config->token;
+    }
+
     public function download(string $code): ModulePackage
     {
         self::assertCode($code);
@@ -122,6 +128,40 @@ class MarketplaceClient
             }
             if (401 === $status) {
                 throw new MarketplaceException('marketplace.token_refused', status: 502);
+            }
+            if (200 !== $status) {
+                throw new MarketplaceException('marketplace.unavailable', ['%status%' => $status], 502);
+            }
+            $token = $response->toArray()['token'] ?? null;
+
+            return is_string($token) && '' !== $token ? $token : null;
+        } catch (ExceptionInterface $e) {
+            throw new MarketplaceException('marketplace.unreachable', status: 502, previous: $e);
+        }
+    }
+
+    /**
+     * Asks the Marketplace to start (or recall) the free trial of these modules
+     * for this installation: it remembers the start and answers with a signed
+     * licence whose entries are marked `trial`. Null: no trial granted.
+     *
+     * @param list<string> $modules
+     */
+    public function requestTrials(string $instanceId, array $modules, float $timeout = 30): ?string
+    {
+        $this->config->assertUsable();
+        try {
+            $options = $this->options('application/json');
+            $options['timeout'] = $timeout;
+            $options['max_duration'] = $timeout * 2;
+            $options['json'] = ['instance' => $instanceId, 'modules' => array_values($modules)];
+            $response = $this->http->request('POST', $this->config->url.'/trials', $options);
+            $status = $response->getStatusCode();
+            if (in_array($status, [404, 409], true)) {
+                return null;
+            }
+            if (429 === $status) {
+                throw new MarketplaceException('marketplace.trial_limit', status: 429);
             }
             if (200 !== $status) {
                 throw new MarketplaceException('marketplace.unavailable', ['%status%' => $status], 502);

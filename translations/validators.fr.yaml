@@ -311,6 +311,7 @@ marketplace:
   subscription_required: "Le module « %code% » demande un abonnement en cours pour être téléchargé ou mis à jour : souscrivez-le depuis votre espace client du Marketplace."
   maintenance_required: "Le module « %code% » a une version publiée après la fin de votre maintenance : renouvelez la maintenance depuis votre espace client du Marketplace pour la recevoir."
   token_refused: "Le Marketplace refuse le jeton de cette installation (MARKETPLACE_TOKEN) : vérifiez-le dans votre espace client."
+  trial_limit: "Trop d'essais gratuits demandés depuis cette adresse : contactez l'éditeur pour prolonger votre essai."
   not_configured: "Le Marketplace n'est pas configuré (MARKETPLACE_URL, MARKETPLACE_TOKEN, MARKETPLACE_PUBLIC_KEYS)."
   not_installed: "Le module « %code% » n'est pas installé."
   update_failed: "La mise à jour du module « %code% » a échoué : l'ancienne version a été remise en place. Détail dans le journal du serveur."

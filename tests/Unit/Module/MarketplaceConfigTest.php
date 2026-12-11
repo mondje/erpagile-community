@@ -45,4 +45,32 @@ final class MarketplaceConfigTest extends TestCase
         self::assertFalse($config->isEnabled());
         self::assertNull($config->publicUrl());
     }
+
+    public function testLaCleOfficielleDeLImageSeuleSigneLesLicences(): void
+    {
+        $file = tempnam(sys_get_temp_dir(), 'keys');
+        file_put_contents($file, $this->key."\n");
+        $own = base64_encode(sodium_crypto_sign_publickey(sodium_crypto_sign_keypair()));
+
+        try {
+            // The installation trusts a key of its own: archives may use it, licences may not.
+            $config = new MarketplaceConfig('https://mine.example', null, $own, 'https://official.example', $this->key, $file);
+            self::assertTrue($config->pinned);
+            self::assertSame([base64_decode($this->key)], $config->licenseKeys);
+            self::assertContains(base64_decode($own), $config->publicKeys);
+            self::assertContains(base64_decode($this->key), $config->publicKeys);
+
+            // Disconnected (offline site): licences still verify against the official key.
+            $offline = new MarketplaceConfig('off', null, '', '', '', $file);
+            self::assertFalse($offline->isEnabled());
+            self::assertSame([base64_decode($this->key)], $offline->licenseKeys);
+        } finally {
+            unlink($file);
+        }
+
+        // No official file (self-built server): the configured keys serve for both.
+        $config = new MarketplaceConfig('https://mine.example', null, $own, officialKeysFile: '/nonexistent');
+        self::assertFalse($config->pinned);
+        self::assertSame([base64_decode($own)], $config->licenseKeys);
+    }
 }

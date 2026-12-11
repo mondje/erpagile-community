@@ -6,6 +6,7 @@ namespace App\Core\Demo;
 
 use App\Core\Backup\BackupService;
 use App\Entity\User;
+use App\Security\PasswordPolicy;
 use App\Shared\Enum\UserType;
 use Doctrine\DBAL\Connection;
 use Doctrine\ORM\EntityManagerInterface;
@@ -39,6 +40,7 @@ final class PublicDemo
         #[Autowire('%env(bool:default::DEMO_MODE)%')] private readonly ?bool $enabled = null,
         #[Autowire('%env(default::DEMO_PASSWORD)%')] private readonly ?string $password = null,
         #[Autowire('%env(default::DEMO_RESET_AT)%')] private readonly ?string $resetAt = null,
+        private readonly ?PasswordPolicy $passwords = null,
     ) {
     }
 
@@ -150,6 +152,11 @@ final class PublicDemo
         }
         if (null === $this->password()) {
             throw new \RuntimeException('DEMO_PASSWORD manque (8 caractères au moins).');
+        }
+        // Checked before anything is erased: the profiles are created with this
+        // password, and the user rules refuse a weak one halfway through the reset.
+        if (null !== $this->passwords && [] !== $violations = $this->passwords->violations($this->password())) {
+            throw new \RuntimeException(\sprintf('DEMO_PASSWORD refusé (%s) : choisissez un mot de passe plus robuste, par exemple trois mots et un chiffre (Lagune-Demo-2026).', implode(' ', $violations)));
         }
     }
 }

@@ -185,7 +185,7 @@ Un module livré n'a rien à faire reconnaître pour être mis à jour ou pour q
 
 > N'utilisez pas `composer install --classmap-authoritative` pour l'ERP : un module téléchargé ajoute des classes que seul le chargement PSR-4 trouve. `--optimize-autoloader` convient.
 
-Côté éditeur : `erpagile:marketplace:keygen --out=/chemin/hors/du/projet/signing.key` crée la paire de clés (la clé secrète ne quitte pas ce fichier) ; `erpagile:module:package <code> --key-file=…` construit l'archive signée d'un module et sa fiche (`.json` : version, empreinte, signature, à servir dans les en-têtes `X-Module-Version`, `X-Module-Sha256`, `X-Module-Signature`).
+Côté éditeur (depuis le dépôt de l'éditeur : ces outils ne sont livrés ni dans l'image ni dans l'édition Communauté) : `erpagile:marketplace:keygen --out=/chemin/hors/du/projet/signing.key` crée la paire de clés (la clé secrète ne quitte pas ce fichier) ; `erpagile:module:package <code> --key-file=…` construit l'archive signée d'un module et sa fiche (`.json` : version, empreinte, signature, à servir dans les en-têtes `X-Module-Version`, `X-Module-Sha256`, `X-Module-Signature`).
 
 ### Licences des modules sur abonnement
 
@@ -238,8 +238,8 @@ Hors Docker : `* * * * * php bin/console erpagile:scheduler:run` dans la crontab
 Réservé à la vitrine de l'éditeur : **toutes les données sont effacées chaque nuit**.
 
 1. Installez une instance comme ci-dessus, avec tous les modules, et créez l'administrateur (gardé secret).
-2. Activez une licence d'acquisition émise pour cette installation (`erpagile:instance:id`, puis `erpagile:license:issue … --ownership=perpetual` côté éditeur et `erpagile:license:activate`) : les modules Premium restent ouverts.
-3. Dans `.env` : `DEMO_MODE=1`, `DEMO_PASSWORD=<mot de passe public, 8 caractères au moins>`, `DEMO_RESET_AT=03:00` (facultatif) et `MAILER_DSN=null://null` (aucun email ne part).
+2. Activez une licence d'acquisition émise pour cette installation (`erpagile:instance:id`, puis back-office du Marketplace › fiche du client › « Vendre le logiciel » sans échéance, et `erpagile:license:sync` ou `erpagile:license:activate`) : les modules Premium restent ouverts.
+3. Dans `.env` : `DEMO_MODE=1`, `DEMO_PASSWORD=<mot de passe public, 8 caractères au moins et assez robuste, par exemple Lagune-Demo-2026>`, `DEMO_RESET_AT=03:00` (facultatif) et `MAILER_DSN=null://null` (aucun email ne part).
 4. `bin/console erpagile:demo:reset --save-base` : enregistre l'installation de base (administrateur, modules, licence) dans `var/demo/base.tar.gz`.
 5. `bin/console erpagile:demo:reset` : restaure la base et charge la société de démonstration avec ses profils (direction, comptable, commercial, caisse, RH). Ensuite la tâche automatique « Remise à zéro de la démonstration » le refait chaque nuit, datée du jour.
 

@@ -20,10 +20,17 @@ use Symfony\Component\DependencyInjection\Attribute\Autowire;
  *                  sans licence, leurs écritures (chemins `api`) sont refusées,
  *                  le reste du module reste gratuit.
  *
- * Un module peut offrir un essai gratuit (`pricing.trialDays`). L'essai démarre
- * la première fois que l'état du module est lu alors qu'il est installé, une
- * seule fois par installation (désinstaller puis réinstaller ne le relance
- * pas), et se compte sur l'horloge de confiance (InstanceIdentity::today).
+ * Un module peut offrir un essai gratuit (`pricing.trialDays`). Official
+ * image (keys pinned, MarketplaceConfig::$pinned): the trial is started and
+ * remembered by the Marketplace, which signs it as a licence entry marked
+ * `trial` (LicenseSync asks for it as soon as the module is installed);
+ * nothing kept on this server can restart it. Elsewhere (development,
+ * self-built server), the trial is local: it starts the first time the state
+ * is read while the module is installed, once per installation, counted on
+ * the trusted clock (InstanceIdentity::today).
+ *
+ * Short-lived licences (`validUntil` of the token): past that date, the
+ * module turns read-only (`renewalRequired`) until a fresh token is fetched.
  *
  * États d'un module sur abonnement :
  * - trial    : essai gratuit en cours, sans licence (tout fonctionne) ;
@@ -188,13 +195,18 @@ class LicenseRegistry
         }
 
         $out = ['module' => $code, 'state' => 'free', 'writable' => true, 'expiresAt' => null, 'graceUntil' => null, 'daysLeft' => null, 'licenseId' => null, 'customer' => null, 'trialDays' => 0, 'trialEndsAt' => null, 'kind' => null, 'perpetual' => false,
+            'renewalRequired' => false, 'trialPending' => false,
             'edition' => $this->edition($code),
             'premiumApps' => array_map(static fn (array $a) => ['code' => $a['code'], 'label' => $a['label'], 'route' => $a['route']], $this->premiumApps($code)),
         ];
         if ($this->requiresLicense($code)) {
             $out['trialDays'] = $this->trialDays($code);
             $license = $this->em->getRepository(ModuleLicense::class)->findOneBy(['moduleCode' => $code]);
-            if (null === $license) {
+            if (null === $license && $this->config->pinned) {
+                // The Marketplace starts the trial (LicenseSync): until its licence arrives, nothing opens.
+                $out['state'] = 'missing';
+                $out['trialPending'] = $out['trialDays'] > 0 && $this->isInstalled($code);
+            } elseif (null === $license) {
                 $out['state'] = 'missing';
                 if ($out['trialDays'] > 0) {
                     $today = $this->instance->today($clock);
@@ -212,6 +224,14 @@ class LicenseRegistry
                         }
                     }
                 }
+            } elseif ($license->isTrial()) {
+                // Trial granted by the Marketplace: open until its end, no grace.
+                $today = $this->instance->today($clock);
+                $ends = $license->getExpiresAt();
+                $out['trialEndsAt'] = $ends->format('Y-m-d');
+                $out['daysLeft'] = (int) $today->diff($ends)->format('%r%a');
+                $out['state'] = $today < $ends ? 'trial' : 'missing';
+                $this->checkValidity($out, $license, $today);
             } else {
                 $today = $this->instance->today($clock);
                 $expires = $license->getExpiresAt();
@@ -227,6 +247,7 @@ class LicenseRegistry
                     $today <= $graceUntil => 'grace',
                     default => 'expired',
                 };
+                $this->checkValidity($out, $license, $today);
             }
             if (null !== $out['licenseId']) {
                 $out['kind'] = 'subscription';
@@ -252,7 +273,7 @@ class LicenseRegistry
     /**
      * Licence d'acquisition en place (null : aucune).
      *
-     * @return array{state: string, writable: bool, perpetual: bool, expiresAt: ?string, graceUntil: ?string, daysLeft: ?int, licenseId: string, customer: ?string, issuedAt: string}|null
+     * @return array{state: string, writable: bool, perpetual: bool, expiresAt: ?string, graceUntil: ?string, daysLeft: ?int, licenseId: string, customer: ?string, issuedAt: string, renewalRequired: bool}|null
      */
     public function ownership(?\DateTimeImmutable $clock = null): ?array
     {
@@ -280,12 +301,50 @@ class LicenseRegistry
                 };
                 $out['writable'] = in_array($out['state'], self::WRITABLE, true);
             }
+            $out['renewalRequired'] = false;
+            $this->checkValidity($out, $license, $this->instance->today($clock));
+            $out['writable'] = in_array($out['state'], self::WRITABLE, true);
         }
         if (null === $clock) {
             $this->cache[self::OWNERSHIP] = $out;
         }
 
         return $out;
+    }
+
+    /** A short-lived token past its validity no longer opens anything until renewed online. */
+    private function checkValidity(array &$out, ModuleLicense $license, \DateTimeImmutable $today): void
+    {
+        $validUntil = $license->getValidUntil();
+        if (null !== $validUntil && $today > $validUntil && in_array($out['state'], self::WRITABLE, true)) {
+            $out['state'] = 'expired';
+            $out['renewalRequired'] = true;
+        }
+    }
+
+    /** Trials come from the Marketplace (official image), not from this server. */
+    public function trialsFromMarketplace(): bool
+    {
+        return $this->config->pinned;
+    }
+
+    /**
+     * Installed paid modules offering a trial, without any licence yet (not even
+     * a trial): those the Marketplace is asked to start.
+     *
+     * @return list<string>
+     */
+    public function pendingTrials(): array
+    {
+        $repo = $this->em->getRepository(ModuleLicense::class);
+
+        return array_values(array_filter($this->subscriptionModules(), fn (string $code) => $this->trialDays($code) > 0
+            && $this->isInstalled($code) && null === $repo->findOneBy(['moduleCode' => $code])));
+    }
+
+    private function isInstalled(string $code): bool
+    {
+        return $this->em->getRepository(Module::class)->findOneBy(['code' => $code])?->isInstalled() ?? false;
     }
 
     /** Ordre de préférence entre deux états d'un module (le plus favorable l'emporte). */
@@ -310,7 +369,7 @@ class LicenseRegistry
      */
     public function activate(string $token): array
     {
-        $payload = LicenseToken::verify($token, $this->config->publicKeys);
+        $payload = LicenseToken::verify($token, $this->config->licenseKeys);
         if ($payload['instance'] !== strtolower($this->instance->id())) {
             throw new LicenseException('license.other_instance');
         }
@@ -323,13 +382,14 @@ class LicenseRegistry
             $entries[self::OWNERSHIP] = $payload['ownership']['until'] ?? new \DateTimeImmutable(self::PERPETUAL);
         }
         foreach ($entries as $code => $expires) {
+            $trial = in_array($code, $payload['trials'], true);
             $license = $repo->findOneBy(['moduleCode' => $code]);
-            if (null !== $license && $license->getExpiresAt() >= $expires) {
+            if (null !== $license && !self::replaces($license, $expires, $trial, $payload['validUntil'])) {
                 $same += $license->getExpiresAt() == $expires ? 1 : 0;
                 continue;
             }
             $license ??= new ModuleLicense($code);
-            $license->apply($payload['id'], $payload['customer'], $payload['issuedAt'], $expires, $payload['graceDays'], trim($token));
+            $license->apply($payload['id'], $payload['customer'], $payload['issuedAt'], $expires, $payload['graceDays'], trim($token), $trial, $payload['validUntil']);
             $this->em->persist($license);
             $applied[] = $code;
         }
@@ -340,6 +400,27 @@ class LicenseRegistry
         $this->cache = [];
 
         return $applied;
+    }
+
+    /**
+     * Does a new entry replace the one in place? A later expiry always does; a
+     * trial never replaces a real licence; at equal expiry, a real licence
+     * replaces a trial, and a fresher token renews a short-lived one.
+     */
+    private static function replaces(ModuleLicense $current, \DateTimeImmutable $expires, bool $trial, ?\DateTimeImmutable $validUntil): bool
+    {
+        if ($trial && !$current->isTrial()) {
+            return false;
+        }
+        if ($expires != $current->getExpiresAt()) {
+            return $expires > $current->getExpiresAt();
+        }
+        if ($current->isTrial() && !$trial) {
+            return true;
+        }
+        $old = $current->getValidUntil();
+
+        return null !== $old && (null === $validUntil || $validUntil > $old);
     }
 
     /**
